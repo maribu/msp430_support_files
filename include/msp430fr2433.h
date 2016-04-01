@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -47,7 +47,7 @@
 #ifndef __MSP430FR2433
 #define __MSP430FR2433
 
-#define __MSP430_HEADER_VERSION__ 1180           /* Beta-Build-Tag: #0009 */
+#define __MSP430_HEADER_VERSION__ 1188
 
 #ifdef __cplusplus
 extern "C" {
@@ -133,7 +133,7 @@ extern "C" {
 * CPU
 ************************************************************/
 #define __MSP430_HAS_MSP430XV2_CPU__                /* Definition to show that it has MSP430XV2 CPU */
-#define __MSP430FR5XX_6XX_FAMILY__
+#define __MSP430FR2XX_4XX_FAMILY__
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -387,6 +387,9 @@ sfr_b(ADCIV_H);                               /* ADC Interrupt Vector Word */
 #define __MSP430_HAS_BKMEM__                  /* Definition to show that Module is available */
 #define __MSP430_BASEADDRESS_BKMEM__ 0x0660
 #define BKMEM_BASE             __MSP430_BASEADDRESS_BKMEM__
+
+#define __MSP430_HAS_BACKUP_RAM__                /* Legacy module name */
+#define BAK_RAM_BASE           BKMEM_BASE     /* Legacy module name */
 
 sfr_w(BAKMEM0);                               /* Battery Backup Memory 0 */
 sfr_b(BAKMEM0_L);                             /* Battery Backup Memory 0 */

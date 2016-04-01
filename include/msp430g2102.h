@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -47,7 +47,7 @@
 #ifndef __MSP430G2102
 #define __MSP430G2102
 
-#define __MSP430_HEADER_VERSION__ 1180           /* Beta-Build-Tag: #0009 */
+#define __MSP430_HEADER_VERSION__ 1188
 
 #ifdef __cplusplus
 extern "C" {
@@ -547,6 +547,32 @@ sfr_b(CALDCO_1MHZ);                           /* DCOCTL  Calibration Data for 1M
 sfr_b(CALBC1_1MHZ);                           /* BCSCTL1 Calibration Data for 1MHz */
 
 #endif /* #ifndef __DisableCalData */
+
+/************************************************************
+* Calibration Data in Info Mem
+************************************************************/
+
+/* TLV Calibration Data Structure */
+#define TAG_DCO_30             (0x01)         /* Tag for DCO30  Calibration Data */
+#define TAG_EMPTY              (0xFE)         /* Tag for Empty Data Field in Calibration Data */
+
+#ifndef __DisableCalData
+sfr_w(TLV_CHECKSUM);                          /* TLV CHECK SUM */
+sfr_b(TLV_DCO_30_TAG);                        /* TLV TAG_DCO30 TAG */
+sfr_b(TLV_DCO_30_LEN);                        /* TLV TAG_DCO30 LEN */
+sfr_b(TLV_ADC10_1_TAG);                       /* TLV ADC10_1 TAG */
+sfr_b(TLV_ADC10_1_LEN);                       /* TLV ADC10_1 LEN */
+#endif
+
+#define CAL_DCO_16MHZ          (0x0000)       /* Index for DCOCTL  Calibration Data for 16MHz */
+#define CAL_BC1_16MHZ          (0x0001)       /* Index for BCSCTL1 Calibration Data for 16MHz */
+#define CAL_DCO_12MHZ          (0x0002)       /* Index for DCOCTL  Calibration Data for 12MHz */
+#define CAL_BC1_12MHZ          (0x0003)       /* Index for BCSCTL1 Calibration Data for 12MHz */
+#define CAL_DCO_8MHZ           (0x0004)       /* Index for DCOCTL  Calibration Data for 8MHz */
+#define CAL_BC1_8MHZ           (0x0005)       /* Index for BCSCTL1 Calibration Data for 8MHz */
+#define CAL_DCO_1MHZ           (0x0006)       /* Index for DCOCTL  Calibration Data for 1MHz */
+#define CAL_BC1_1MHZ           (0x0007)       /* Index for BCSCTL1 Calibration Data for 1MHz */
+
 
 /************************************************************
 * Interrupt Vectors (offset from 0xFFE0)

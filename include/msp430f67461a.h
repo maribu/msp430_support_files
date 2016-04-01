@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -49,7 +49,7 @@
 #ifndef __MSP430F67461A
 #define __MSP430F67461A
 
-#define __MSP430_HEADER_VERSION__ 1180           /* Beta-Build-Tag: #0009 */
+#define __MSP430_HEADER_VERSION__ 1188
 
 #ifdef __cplusplus
 extern "C" {
@@ -293,6 +293,7 @@ sfr_b(ADC10IV_H);                             /* ADC10 Interrupt Vector Word */
 #define ADC10PDIV_0            (0x0000)       /* ADC10 predivider /1 */
 #define ADC10PDIV_1            (0x0100)       /* ADC10 predivider /2 */
 #define ADC10PDIV_2            (0x0200)       /* ADC10 predivider /64 */
+#define ADC10PDIV_3            (0x0300)       /* ADC10 predivider reserved */
 
 #define ADC10PDIV__1           (0x0000)       /* ADC10 predivider /1 */
 #define ADC10PDIV__4           (0x0100)       /* ADC10 predivider /2 */

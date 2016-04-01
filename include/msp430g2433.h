@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -49,7 +49,7 @@
 #ifndef __MSP430G2433
 #define __MSP430G2433
 
-#define __MSP430_HEADER_VERSION__ 1180           /* Beta-Build-Tag: #0009 */
+#define __MSP430_HEADER_VERSION__ 1188
 
 #ifdef __cplusplus
 extern "C" {
@@ -845,7 +845,7 @@ sfr_b(CALBC1_1MHZ);                           /* BCSCTL1 Calibration Data for 1M
 
 /* TLV Calibration Data Structure */
 #define TAG_DCO_30             (0x01)         /* Tag for DCO30  Calibration Data */
-#define TAG_ADC10_1            (0x08)         /* Tag for ADC10_1 Calibration Data */
+#define TAG_ADC10_1            (0x10)         /* Tag for ADC10_1 Calibration Data */
 #define TAG_EMPTY              (0xFE)         /* Tag for Empty Data Field in Calibration Data */
 
 #ifndef __DisableCalData

@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430G2312 devices. */
-/* Version: 1.180    (Beta-Build-Tag: #0009) */
+/* Version: 1.188 */
 
 /************************************************************
 * STANDARD BITS
@@ -126,6 +126,14 @@ PROVIDE(CALDCO_8MHZ        = 0x10FC);
 PROVIDE(CALBC1_8MHZ        = 0x10FD);
 PROVIDE(CALDCO_1MHZ        = 0x10FE);
 PROVIDE(CALBC1_1MHZ        = 0x10FF);
+/************************************************************
+* Calibration Data in Info Mem
+************************************************************/
+PROVIDE(TLV_CHECKSUM       = 0x10C0);
+PROVIDE(TLV_DCO_30_TAG     = 0x10F6);
+PROVIDE(TLV_DCO_30_LEN     = 0x10F7);
+PROVIDE(TLV_ADC10_1_TAG    = 0x10DA);
+PROVIDE(TLV_ADC10_1_LEN    = 0x10DB);
 /************************************************************
 * Interrupt Vectors (offset from 0xFFE0)
 ************************************************************/

@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430F1611 devices. */
-/* Version: 1.180    (Beta-Build-Tag: #0009) */
+/* Version: 1.188 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -105,7 +105,6 @@ SECTIONS
     KEEP (*(.fini_array))
     KEEP (*(SORT(.fini_array.*)))
     PROVIDE (__fini_array_end = .);
-    LONG(0); /* Sentinel.  */
   } > ROM
 
   /* Note: This is a separate .rodata section for sections which are

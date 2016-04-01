@@ -1,7 +1,78 @@
 ==========================================================================================
 *                         Header and Support Files History:                              *
 ==========================================================================================
-Version: 1.180    (Beta-Build-Tag: #0009) 
+Version: 1.188
+==========================================================================================
+release Package 31.03.2016
+==========================================================================================
+31.03.2016   Fixed register definitions in GCC header files for FR5994 and FR2311 family
+31.03.2016   Removed invalid header and support files for FR5994 family devices
+==========================================================================================
+release Package 30.03.2016
+==========================================================================================
+30.03.2016   Changed 16bit access definitions for 32bit registers in GCC headers
+29.03.2016   Enhanced DEFWL macro in IAR header files
+29.03.2016   Corrected family definition for several FR2xx devices
+29.03.2016   Removed unnecessary memory allocation in GCC linker files
+29.03.2016   Added legacy definitions for FR413x BKMEM module
+==========================================================================================
+release Package 24.03.2016
+==========================================================================================
+24.03.2016   Added ADC10PDIV_3 definition to resolve backwards compatibility issues
+==========================================================================================
+release Package 02.03.2016
+==========================================================================================
+02.03.2016   Updated compiler workaround switches in CCS xml files
+==========================================================================================
+release Package 03.02.2016
+==========================================================================================
+27.01.2016   Added: MSP430FR5994, MSP430FR5992, MSP430FR5964, MSP430FR5962, MSP430FR5894, 
+                    MSP430FR5892, MSP430FR5864, MSP430FR5862
+             Added: MSP430FR2311, MSP430FR2310
+==========================================================================================
+release Package 22.12.2015
+==========================================================================================
+21.12.2015   Revised TAG_ADC10_1 values for applicable devices
+16.12.2015   Added upper bss section in GCC linker files
+15.12.2015   Removed invalid LCD definitions in CC430F514x header and support files
+02.12.2015   Removed invalid ADC10PDIV_3 definitions for MSP430F5247 and related devices
+02.12.2015   Added CAPTIVATE registers
+16.11.2015   Added mhwmult option in the GNU Compiler option with the CCS device.xml files
+09.11.2015   Fixed AESOP_2 and AESOP_3 comments mismatch and typo
+09.11.2015   Added new GCC linker symbols files
+09.11.2015   Added missing GCC linker option in CCS xml files
+04.11.2015   CCS linker file memory regions split
+==========================================================================================
+release Package 29.10.2015
+==========================================================================================
+28.10.2015   Added GCC linker heap memory support
+==========================================================================================
+release Package 27.10.2015
+==========================================================================================
+20.10.2015   Updated CCS cmd file for IPE signature
+14.10.2015   CCS linker file: fixed mapping of manual IPE configuration to right memory range
+13.10.2015   updated a comment in the GCC linker file (.noinit)
+13.10.2015   Restructured memory segment output for GCC linker files
+13.10.2015   Added: MSP430FR2532, MSP430FR2533, MSP430FR2632, MSP430FR2633
+06.10.2015   Added INFO memory tag in IAR menu files
+28.09.2015   Added BSL memory tag in IAR menu files
+24.09.2015   Fixed mirrored RAM section for F6659
+15.09.2015   Changed IAR linker files to support MPU + IPE enabled together
+15.09.2015   Corrected RAM memory range in lnk430f5359.xcl
+14.09.2015   Removed 0x400 offset for IPEEND
+14.09.2015   Add a .ipe_const section for constants in the IPE area in CCS linker files
+14.09.2015   Added new IAR menu file features requested by IAR
+14.09.2015   Added ram func feature for CCS
+==========================================================================================
+release Package 10.08.2015
+==========================================================================================
+29.07.2015   Updated comments for USCI IV Bit definitions
+==========================================================================================
+release Package 17.07.2015
+==========================================================================================
+17.07.2015   Fixed issue with BSL signature overlapping with interrupt vectors
+16.07.2015   Fixed DMA issue in msp430frxx_6xxgeneric.h
+14.07.2015   Add new definitions for Driverlib to differentiate SYSCFG2 bits	
 09.07.2015   F673xA: added missing 3rd SD24 Channel definition
 29.06.2015   FR59xx and FR69xx: removed not available defines for SYSSNIV_SVS and SYSSNIV_ACCTEIFG
 09.06.2015   F677x: fixed wrong define DMAxTSEL__USCIB3TX to DMAxTSEL__USCIA3TX

@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2015, Texas Instruments Incorporated                           */
+/* Copyright (c) 2016, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -48,7 +48,7 @@
 #ifndef __msp430FR2XX_FR4XXGENERIC
 #define __msp430FR2XX_FR4XXGENERIC
 
-#define __MSP430_HEADER_VERSION__ 1180           /* Beta-Build-Tag: #0009 */
+#define __MSP430_HEADER_VERSION__ 1188
 
 #ifdef __cplusplus
 extern "C" {
@@ -2057,6 +2057,7 @@ extern "C" {
 #define LPM5SM_L               (0x0020)       /* Manual mode for LPM3.5 switch */
 
 
+#define PMMLPRST               (0x0080)       /* Legacy: PMM Low-Power Reset Enable */
 #endif
 /************************************************************
 * DIGITAL I/O Port1/2 Pull up / Pull down Resistors
