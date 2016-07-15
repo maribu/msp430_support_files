@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430I2XXGENERIC devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 
 /************************************************************
 * STANDARD BITS
@@ -42,13 +42,6 @@
 /************************************************************
 * CPU
 ************************************************************/
- || defined(__MSP430_HAS_T0A3__) || defined(__MSP430_HAS_T1A3__) || defined(__MSP430_HAS_T2A3__) || defined(__MSP430_HAS_T3A3__)
-  #define __MSP430_HAS_TxA3__
-  #define __MSP430_HAS_USCI_Ax__
-  #define __MSP430_HAS_USCI_Bx__
-  #define __MSP430_HAS_EUSCI_Ax__
-  #define __MSP430_HAS_EUSCI_Bx__
-  #define __MSP430_HAS_EUSCI_Bx__
 /************************************************************
 * SPECIAL FUNCTION REGISTER ADDRESSES + CONTROL BITS
 ************************************************************/

@@ -32,7 +32,7 @@
 
 /* This file supports MSP430FR5992 devices. */
 
-/* Version: 1.188 */
+/* Version: 1.191 */
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -1127,9 +1127,15 @@ PROVIDE(RTCIV_H            = 0x04AF);
 PROVIDE(RTCTIM0            = 0x04B0);
 PROVIDE(RTCTIM0_L          = 0x04B0);
 PROVIDE(RTCTIM0_H          = 0x04B1);
+PROVIDE(RTCCNT12           = 0x04B0);
+PROVIDE(RTCCNT12_L         = 0x04B0);
+PROVIDE(RTCCNT12_H         = 0x04B1);
 PROVIDE(RTCTIM1            = 0x04B2);
 PROVIDE(RTCTIM1_L          = 0x04B2);
 PROVIDE(RTCTIM1_H          = 0x04B3);
+PROVIDE(RTCCNT34           = 0x04B2);
+PROVIDE(RTCCNT34_L         = 0x04B2);
+PROVIDE(RTCCNT34_H         = 0x04B3);
 PROVIDE(RTCDATE            = 0x04B4);
 PROVIDE(RTCDATE_L          = 0x04B4);
 PROVIDE(RTCDATE_H          = 0x04B5);
@@ -1151,6 +1157,14 @@ PROVIDE(BCD2BIN_H          = 0x04BF);
 PROVIDE(RT0PS              = 0x04AC);
 
 PROVIDE(RT1PS              = 0x04AD);
+
+PROVIDE(RTCCNT1            = 0x04B0);
+
+PROVIDE(RTCCNT2            = 0x04B1);
+
+PROVIDE(RTCCNT3            = 0x04B2);
+
+PROVIDE(RTCCNT4            = 0x04B3);
 
 
 

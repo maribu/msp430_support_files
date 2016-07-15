@@ -47,7 +47,7 @@
 #ifndef __RF430FRL153H_ROM
 #define __RF430FRL153H_ROM
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {

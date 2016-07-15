@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR5738 devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -45,6 +45,9 @@ MEMORY {
   INFOA            : ORIGIN = 0x1880, LENGTH = 0x0080 /* END=0x18FF, size 128 */
   INFOB            : ORIGIN = 0x1800, LENGTH = 0x0080 /* END=0x187F, size 128 */
   ROM (rx)         : ORIGIN = 0xC200, LENGTH = 0x3D80 /* END=0xFF7F, size 15744 */
+  JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
+  BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004
+  IPESIGNATURE     : ORIGIN = 0xFF88, LENGTH = 0x0008
   VECT1            : ORIGIN = 0xFF90, LENGTH = 0x0002
   VECT2            : ORIGIN = 0xFF92, LENGTH = 0x0002
   VECT3            : ORIGIN = 0xFF94, LENGTH = 0x0002
@@ -105,7 +108,13 @@ MEMORY {
 
 SECTIONS
 {
-  __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
+  .jtagsignature      : {} > JTAGSIGNATURE
+  .bslsignature       : {} > BSLSIGNATURE
+  .ipe :
+  {
+    KEEP (*(.ipesignature))
+    KEEP (*(.jtagpassword))
+  } > IPESIGNATURE  __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2 )) } > VECT2
   __interrupt_vector_3   : { KEEP (*(__interrupt_vector_3 )) } > VECT3
   __interrupt_vector_4   : { KEEP (*(__interrupt_vector_4 )) } > VECT4
@@ -327,7 +336,7 @@ SECTIONS
   .infoA     : {} > INFOA              /* MSP430 INFO FLASH MEMORY SEGMENTS */
   .infoB     : {} > INFOB
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))
@@ -359,7 +368,7 @@ SECTIONS
   /* DWARF 2 */
   .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
   .debug_abbrev   0 : { *(.debug_abbrev) }
-  .debug_line     0 : { *(.debug_line) }
+  .debug_line     0 : { *(.debug_line .debug_line.* .debug_line_end ) }
   .debug_frame    0 : { *(.debug_frame) }
   .debug_str      0 : { *(.debug_str) }
   .debug_loc      0 : { *(.debug_loc) }

@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430F423A devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -246,7 +246,7 @@ SECTIONS
   .infoA     : {} > INFOA              /* MSP430 INFO FLASH MEMORY SEGMENTS */
   .infoB     : {} > INFOB
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))
@@ -278,7 +278,7 @@ SECTIONS
   /* DWARF 2 */
   .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
   .debug_abbrev   0 : { *(.debug_abbrev) }
-  .debug_line     0 : { *(.debug_line) }
+  .debug_line     0 : { *(.debug_line .debug_line.* .debug_line_end ) }
   .debug_frame    0 : { *(.debug_frame) }
   .debug_str      0 : { *(.debug_str) }
   .debug_loc      0 : { *(.debug_loc) }

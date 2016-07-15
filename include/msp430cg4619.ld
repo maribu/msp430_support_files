@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430CG4619 devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -323,7 +323,7 @@ SECTIONS
 
   /* The rest are all not normally part of the runtime image.  */
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))

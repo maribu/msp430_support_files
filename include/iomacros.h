@@ -50,6 +50,11 @@
 #define const_sfra(x,x_) x=x_
 #define const_sfrl(x,x_) x=x_
 
+#define sfr_b(x)
+#define sfr_w(x)
+#define sfr_a(x)
+#define sfr_l(x)
+
 #else
 
 #define sfr_b(x) extern volatile unsigned char x

@@ -47,7 +47,7 @@
 #ifndef __MSP430G2302
 #define __MSP430G2302
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {
@@ -283,6 +283,11 @@ sfr_w(FCTL3);                                 /* FLASH Control 3 */
 ************************************************************/
 #define __MSP430_HAS_PORT1_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT2_R__                /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P1SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P1SEL2__                 /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL2__                 /* Define for DriverLib */
 
 sfr_b(P1IN);                                  /* Port 1 Input */
 sfr_b(P1OUT);                                 /* Port 1 Output */
@@ -564,14 +569,14 @@ sfr_b(TLV_ADC10_1_TAG);                       /* TLV ADC10_1 TAG */
 sfr_b(TLV_ADC10_1_LEN);                       /* TLV ADC10_1 LEN */
 #endif
 
-#define CAL_DCO_16MHZ          (0x0000)       /* Index for DCOCTL  Calibration Data for 16MHz */
-#define CAL_BC1_16MHZ          (0x0001)       /* Index for BCSCTL1 Calibration Data for 16MHz */
-#define CAL_DCO_12MHZ          (0x0002)       /* Index for DCOCTL  Calibration Data for 12MHz */
-#define CAL_BC1_12MHZ          (0x0003)       /* Index for BCSCTL1 Calibration Data for 12MHz */
-#define CAL_DCO_8MHZ           (0x0004)       /* Index for DCOCTL  Calibration Data for 8MHz */
-#define CAL_BC1_8MHZ           (0x0005)       /* Index for BCSCTL1 Calibration Data for 8MHz */
-#define CAL_DCO_1MHZ           (0x0006)       /* Index for DCOCTL  Calibration Data for 1MHz */
-#define CAL_BC1_1MHZ           (0x0007)       /* Index for BCSCTL1 Calibration Data for 1MHz */
+#define CAL_DCO_16MHZ          (0x0002)       /* Index for DCOCTL  Calibration Data for 16MHz */
+#define CAL_BC1_16MHZ          (0x0003)       /* Index for BCSCTL1 Calibration Data for 16MHz */
+#define CAL_DCO_12MHZ          (0x0004)       /* Index for DCOCTL  Calibration Data for 12MHz */
+#define CAL_BC1_12MHZ          (0x0005)       /* Index for BCSCTL1 Calibration Data for 12MHz */
+#define CAL_DCO_8MHZ           (0x0006)       /* Index for DCOCTL  Calibration Data for 8MHz */
+#define CAL_BC1_8MHZ           (0x0007)       /* Index for BCSCTL1 Calibration Data for 8MHz */
+#define CAL_DCO_1MHZ           (0x0008)       /* Index for DCOCTL  Calibration Data for 1MHz */
+#define CAL_BC1_1MHZ           (0x0009)       /* Index for BCSCTL1 Calibration Data for 1MHz */
 
 
 /************************************************************

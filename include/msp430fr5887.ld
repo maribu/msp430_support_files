@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR5887 devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -48,6 +48,9 @@ MEMORY {
   INFOD            : ORIGIN = 0x1800, LENGTH = 0x0080 /* END=0x187F, size 128 */
   ROM (rx)         : ORIGIN = 0x4400, LENGTH = 0xBB80 /* END=0xFF7F, size 48000 */
   HIFRAM (rxw)     : ORIGIN = 0x00010000, LENGTH = 0x00003FFF
+  JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
+  BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004
+  IPESIGNATURE     : ORIGIN = 0xFF88, LENGTH = 0x0008
   VECT1            : ORIGIN = 0xFF90, LENGTH = 0x0002
   VECT2            : ORIGIN = 0xFF92, LENGTH = 0x0002
   VECT3            : ORIGIN = 0xFF94, LENGTH = 0x0002
@@ -108,7 +111,13 @@ MEMORY {
 
 SECTIONS
 {
-  __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
+  .jtagsignature      : {} > JTAGSIGNATURE
+  .bslsignature       : {} > BSLSIGNATURE
+  .ipe :
+  {
+    KEEP (*(.ipesignature))
+    KEEP (*(.jtagpassword))
+  } > IPESIGNATURE  __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2 )) } > VECT2
   __interrupt_vector_3   : { KEEP (*(__interrupt_vector_3 )) } > VECT3
   __interrupt_vector_4   : { KEEP (*(__interrupt_vector_4 )) } > VECT4
@@ -393,7 +402,7 @@ SECTIONS
 
   /* The rest are all not normally part of the runtime image.  */
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))

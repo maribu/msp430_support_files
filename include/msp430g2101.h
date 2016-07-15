@@ -47,7 +47,7 @@
 #ifndef __MSP430G2101
 #define __MSP430G2101
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {
@@ -283,6 +283,9 @@ sfr_w(FCTL3);                                 /* FLASH Control 3 */
 ************************************************************/
 #define __MSP430_HAS_PORT1_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT2_R__                /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P1SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL__                  /* Define for DriverLib */
 
 sfr_b(P1IN);                                  /* Port 1 Input */
 sfr_b(P1OUT);                                 /* Port 1 Output */

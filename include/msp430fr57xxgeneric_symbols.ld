@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR57XXGENERIC devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 
 /************************************************************
 * STANDARD BITS
@@ -42,19 +42,6 @@
 /************************************************************
 * CPU
 ************************************************************/
- || defined(__MSP430_HAS_T0A3__) || defined(__MSP430_HAS_T1A3__) || defined(__MSP430_HAS_T2A3__) || defined(__MSP430_HAS_T3A3__) \
- || defined(__MSP430_HAS_T0A5__) || defined(__MSP430_HAS_T1A5__) || defined(__MSP430_HAS_T2A5__) || defined(__MSP430_HAS_T3A5__) \
- || defined(__MSP430_HAS_T0A7__) || defined(__MSP430_HAS_T1A7__) || defined(__MSP430_HAS_T2A7__) || defined(__MSP430_HAS_T3A7__)
-  #define __MSP430_HAS_TxA7__
- || defined(__MSP430_HAS_T1B3__) || defined(__MSP430_HAS_T1B5__) || defined(__MSP430_HAS_T1B7__)
-  #define __MSP430_HAS_TxB7__
- || defined(__MSP430_HAS_T1D3__) || defined(__MSP430_HAS_T1D5__) || defined(__MSP430_HAS_T1D7__)
-  #define __MSP430_HAS_TxD7__
-  #define __MSP430_HAS_USCI_Ax__
-  #define __MSP430_HAS_USCI_Bx__
-  #define __MSP430_HAS_EUSCI_Ax__
-  #define __MSP430_HAS_EUSCI_Bx__
-  #define __MSP430_HAS_EUSCI_Bx__
 /************************************************************
 * ADC10_B
 ************************************************************/

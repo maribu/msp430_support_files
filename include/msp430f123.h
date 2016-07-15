@@ -54,7 +54,7 @@
 #ifndef __msp430x12x
 #define __msp430x12x
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {
@@ -223,6 +223,9 @@ sfr_w(WDTCTL);                                /* Watchdog Timer Control */
 #define __MSP430_HAS_PORT1__                  /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT2__                  /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P1SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL__                  /* Define for DriverLib */
+
 sfr_b(P1IN);                                  /* Port 1 Input */
 sfr_b(P1OUT);                                 /* Port 1 Output */
 sfr_b(P1DIR);                                 /* Port 1 Direction */
@@ -243,6 +246,8 @@ sfr_b(P2SEL);                                 /* Port 2 Selection */
 * DIGITAL I/O Port3
 ************************************************************/
 #define __MSP430_HAS_PORT3__                  /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P3SEL__                  /* Define for DriverLib */
 
 sfr_b(P3IN);                                  /* Port 3 Input */
 sfr_b(P3OUT);                                 /* Port 3 Output */

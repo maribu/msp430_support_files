@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports RF430FRL154H_ROM devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -41,6 +41,8 @@ MEMORY {
   SFR              : ORIGIN = 0x0000, LENGTH = 0x0010 /* END=0x0010, size 16 */
   RAM              : ORIGIN = 0x1C00, LENGTH = 0x0200 /* END=0x1DFF, size 512 */
   ROM (rx)         : ORIGIN = 0xF840, LENGTH = 0x0790 /* END=0xFFCF, size 1936 */
+  JTAGSIGNATURE    : ORIGIN = 0xFFD0, LENGTH = 0x0004
+  BSLSIGNATURE     : ORIGIN = 0xFFD4, LENGTH = 0x0004
   VECT1            : ORIGIN = 0xFFE0, LENGTH = 0x0002
   VECT2            : ORIGIN = 0xFFE2, LENGTH = 0x0002
   VECT3            : ORIGIN = 0xFFE4, LENGTH = 0x0002
@@ -61,6 +63,8 @@ MEMORY {
 
 SECTIONS
 {
+  .jtagsignature      : {} > JTAGSIGNATURE
+  .bslsignature       : {} > BSLSIGNATURE
   __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2 )) } > VECT2
   __interrupt_vector_3   : { KEEP (*(__interrupt_vector_3 )) } > VECT3
@@ -241,7 +245,7 @@ SECTIONS
   }
 
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))
@@ -273,7 +277,7 @@ SECTIONS
   /* DWARF 2 */
   .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
   .debug_abbrev   0 : { *(.debug_abbrev) }
-  .debug_line     0 : { *(.debug_line) }
+  .debug_line     0 : { *(.debug_line .debug_line.* .debug_line_end ) }
   .debug_frame    0 : { *(.debug_frame) }
   .debug_str      0 : { *(.debug_str) }
   .debug_loc      0 : { *(.debug_loc) }

@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FG4616 devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -46,6 +46,7 @@ MEMORY {
   INFOB            : ORIGIN = 0x1000, LENGTH = 0x0080 /* END=0x107F, size 128 */
   ROM (rx)         : ORIGIN = 0x2100, LENGTH = 0xDEBE /* END=0xFFBD, size 57022 */
   HIROM (rx)       : ORIGIN = 0x00010000, LENGTH = 0x00008FFF
+  BSLSIGNATURE     : ORIGIN = 0xFFBE, LENGTH = 0x0002
   VECT1            : ORIGIN = 0xFFC0, LENGTH = 0x0002
   VECT2            : ORIGIN = 0xFFC2, LENGTH = 0x0002
   VECT3            : ORIGIN = 0xFFC4, LENGTH = 0x0002
@@ -82,6 +83,7 @@ MEMORY {
 
 SECTIONS
 {
+  .bslsignature       : {} > BSLSIGNATURE
   __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2 )) } > VECT2
   __interrupt_vector_3   : { KEEP (*(__interrupt_vector_3 )) } > VECT3
@@ -323,7 +325,7 @@ SECTIONS
 
   /* The rest are all not normally part of the runtime image.  */
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))

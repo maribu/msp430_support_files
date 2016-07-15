@@ -1,7 +1,25 @@
 ==========================================================================================
 *                         Header and Support Files History:                              *
 ==========================================================================================
-Version: 1.188
+Version: 1.191
+
+01.06.2016   Corrected TLV address offsets in header files for G2xx/F2xx devices
+==========================================================================================
+release Package 20.05.2016
+==========================================================================================
+19.05.2016   Added SIGNATURE sections in GCC linker command files
+19.05.2016   Removed invalid code from generic GCC symbol files
+18.05.2016   Added silicon errata switches to GCC compiler options in CCS device XMLs
+02.05.2016   Added missing register separator comments in header files for newer MSP430s
+28.04.2016   Changed format of multi-JSTATE bit modules in IAR menu files
+12.04.2016   Added missing alternate register definitions (RTCCNT) for devices with RTC_C
+==========================================================================================
+release Package 11.04.2016
+==========================================================================================
+11.04.2016   Added missing register definition macros to iomacros.h for GCC
+08.04.2016   Added missing __MSP430_HAS_P*SEL__ definitions in F1xx/F2xx/F4xx headers
+08.04.2016   Fixed typo in GCC linker files
+05.04.2016   Fixed debug_line option in GCC linker files for smaller memory devices
 ==========================================================================================
 release Package 31.03.2016
 ==========================================================================================
@@ -72,7 +90,7 @@ release Package 17.07.2015
 ==========================================================================================
 17.07.2015   Fixed issue with BSL signature overlapping with interrupt vectors
 16.07.2015   Fixed DMA issue in msp430frxx_6xxgeneric.h
-14.07.2015   Add new definitions for Driverlib to differentiate SYSCFG2 bits	
+14.07.2015   Add new definitions for Driverlib to differentiate SYSCFG2 bits
 09.07.2015   F673xA: added missing 3rd SD24 Channel definition
 29.06.2015   FR59xx and FR69xx: removed not available defines for SYSSNIV_SVS and SYSSNIV_ACCTEIFG
 09.06.2015   F677x: fixed wrong define DMAxTSEL__USCIB3TX to DMAxTSEL__USCIA3TX

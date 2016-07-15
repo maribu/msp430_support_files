@@ -57,7 +57,7 @@
 #ifndef __msp430x241x
 #define __msp430x241x
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {
@@ -609,6 +609,9 @@ sfr_w(SUMEXT);                                /* Sum Extend */
 #define __MSP430_HAS_PORT1_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT2_R__                /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P1SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL__                  /* Define for DriverLib */
+
 sfr_b(P1IN);                                  /* Port 1 Input */
 sfr_b(P1OUT);                                 /* Port 1 Output */
 sfr_b(P1DIR);                                 /* Port 1 Direction */
@@ -633,6 +636,9 @@ sfr_b(P2REN);                                 /* Port 2 Resistor Enable */
 #define __MSP430_HAS_PORT3_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT4_R__                /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P3SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P4SEL__                  /* Define for DriverLib */
+
 sfr_b(P3IN);                                  /* Port 3 Input */
 sfr_b(P3OUT);                                 /* Port 3 Output */
 sfr_b(P3DIR);                                 /* Port 3 Direction */
@@ -650,6 +656,9 @@ sfr_b(P4REN);                                 /* Port 4 Resistor Enable */
 ************************************************************/
 #define __MSP430_HAS_PORT5_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT6_R__                /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P5SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P6SEL__                  /* Define for DriverLib */
 
 sfr_b(P5IN);                                  /* Port 5 Input */
 sfr_b(P5OUT);                                 /* Port 5 Output */
@@ -669,6 +678,10 @@ sfr_b(P6REN);                                 /* Port 6 Resistor Enable */
 #define __MSP430_HAS_PORT7_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT8_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORTA_R__                /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P7SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P8SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_PASEL__                  /* Define for DriverLib */
 
 sfr_b(P7IN);                                  /* Port 7 Input */
 sfr_b(P7OUT);                                 /* Port 7 Output */
@@ -1242,23 +1255,23 @@ sfr_b(TLV_ADC12_1_TAG);                       /* TLV ADC12_1 TAG */
 sfr_b(TLV_ADC12_1_LEN);                       /* TLV ADC12_1 LEN */
 #endif
 
-#define CAL_ADC_25T85          (0x0007)       /* Index for 2.5V/85Deg Cal. Value */
-#define CAL_ADC_25T30          (0x0006)       /* Index for 2.5V/30Deg Cal. Value */
-#define CAL_ADC_25VREF_FACTOR  (0x0005)       /* Index for 2.5V Ref. Factor */
-#define CAL_ADC_15T85          (0x0004)       /* Index for 1.5V/85Deg Cal. Value */
-#define CAL_ADC_15T30          (0x0003)       /* Index for 1.5V/30Deg Cal. Value */
-#define CAL_ADC_15VREF_FACTOR  (0x0002)       /* Index for ADC 1.5V Ref. Factor */
-#define CAL_ADC_OFFSET         (0x0001)       /* Index for ADC Offset */
-#define CAL_ADC_GAIN_FACTOR    (0x0000)       /* Index for ADC Gain Factor */
+#define CAL_ADC_25T85          (0x0010)       /* Index for 2.5V/85Deg Cal. Value */
+#define CAL_ADC_25T30          (0x000E)       /* Index for 2.5V/30Deg Cal. Value */
+#define CAL_ADC_25VREF_FACTOR  (0x000C)       /* Index for 2.5V Ref. Factor */
+#define CAL_ADC_15T85          (0x000A)       /* Index for 1.5V/85Deg Cal. Value */
+#define CAL_ADC_15T30          (0x0008)       /* Index for 1.5V/30Deg Cal. Value */
+#define CAL_ADC_15VREF_FACTOR  (0x0006)       /* Index for ADC 1.5V Ref. Factor */
+#define CAL_ADC_OFFSET         (0x0004)       /* Index for ADC Offset */
+#define CAL_ADC_GAIN_FACTOR    (0x0002)       /* Index for ADC Gain Factor */
 
-#define CAL_DCO_16MHZ          (0x0000)       /* Index for DCOCTL  Calibration Data for 16MHz */
-#define CAL_BC1_16MHZ          (0x0001)       /* Index for BCSCTL1 Calibration Data for 16MHz */
-#define CAL_DCO_12MHZ          (0x0002)       /* Index for DCOCTL  Calibration Data for 12MHz */
-#define CAL_BC1_12MHZ          (0x0003)       /* Index for BCSCTL1 Calibration Data for 12MHz */
-#define CAL_DCO_8MHZ           (0x0004)       /* Index for DCOCTL  Calibration Data for 8MHz */
-#define CAL_BC1_8MHZ           (0x0005)       /* Index for BCSCTL1 Calibration Data for 8MHz */
-#define CAL_DCO_1MHZ           (0x0006)       /* Index for DCOCTL  Calibration Data for 1MHz */
-#define CAL_BC1_1MHZ           (0x0007)       /* Index for BCSCTL1 Calibration Data for 1MHz */
+#define CAL_DCO_16MHZ          (0x0002)       /* Index for DCOCTL  Calibration Data for 16MHz */
+#define CAL_BC1_16MHZ          (0x0003)       /* Index for BCSCTL1 Calibration Data for 16MHz */
+#define CAL_DCO_12MHZ          (0x0004)       /* Index for DCOCTL  Calibration Data for 12MHz */
+#define CAL_BC1_12MHZ          (0x0005)       /* Index for BCSCTL1 Calibration Data for 12MHz */
+#define CAL_DCO_8MHZ           (0x0006)       /* Index for DCOCTL  Calibration Data for 8MHz */
+#define CAL_BC1_8MHZ           (0x0007)       /* Index for BCSCTL1 Calibration Data for 8MHz */
+#define CAL_DCO_1MHZ           (0x0008)       /* Index for DCOCTL  Calibration Data for 1MHz */
+#define CAL_BC1_1MHZ           (0x0009)       /* Index for BCSCTL1 Calibration Data for 1MHz */
 
 
 /************************************************************

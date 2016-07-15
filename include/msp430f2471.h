@@ -49,7 +49,7 @@
 #ifndef __msp430x24x1
 #define __msp430x24x1
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {
@@ -374,6 +374,9 @@ sfr_w(SUMEXT);                                /* Sum Extend */
 #define __MSP430_HAS_PORT1_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT2_R__                /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P1SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL__                  /* Define for DriverLib */
+
 sfr_b(P1IN);                                  /* Port 1 Input */
 sfr_b(P1OUT);                                 /* Port 1 Output */
 sfr_b(P1DIR);                                 /* Port 1 Direction */
@@ -398,6 +401,9 @@ sfr_b(P2REN);                                 /* Port 2 Resistor Enable */
 #define __MSP430_HAS_PORT3_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT4_R__                /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P3SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P4SEL__                  /* Define for DriverLib */
+
 sfr_b(P3IN);                                  /* Port 3 Input */
 sfr_b(P3OUT);                                 /* Port 3 Output */
 sfr_b(P3DIR);                                 /* Port 3 Direction */
@@ -415,6 +421,9 @@ sfr_b(P4REN);                                 /* Port 4 Resistor Enable */
 ************************************************************/
 #define __MSP430_HAS_PORT5_R__                /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT6_R__                /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P5SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P6SEL__                  /* Define for DriverLib */
 
 sfr_b(P5IN);                                  /* Port 5 Input */
 sfr_b(P5OUT);                                 /* Port 5 Output */

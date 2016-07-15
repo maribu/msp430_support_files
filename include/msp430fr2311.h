@@ -44,7 +44,7 @@
 #ifndef __MSP430FR2311
 #define __MSP430FR2311
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #define __MSP430_TI_HEADERS__
 
@@ -208,6 +208,8 @@ sfr_b(ADCIV_H);
 #define OFS_ADCIV_H                      OFS_ADCIV+1
 
 /* ADC Control Bits */
+
+/* ADCCTL0 Control Bits */
 #define ADCSC                            (0x0001)        /* start conversion */
 #define ADCSC_L                          (0x0001)
 #define ADCSC_0                          (0x0000)        /* No sample-and-conversion-start */
@@ -273,6 +275,8 @@ sfr_b(ADCIV_H);
 #define ADCSHT_14_H                      (0x000e)
 #define ADCSHT_15                        (0x0f00)        /* 1024 ADCCLK cycles */
 #define ADCSHT_15_H                      (0x000f)
+
+/* ADCCTL1 Control Bits */
 #define ADCBUSY                          (0x0001)        /* ADC busy */
 #define ADCBUSY_L                        (0x0001)
 #define ADCBUSY_0                        (0x0000)        /* No operation is active. */
@@ -350,6 +354,8 @@ sfr_b(ADCIV_H);
 #define ADCSHS_2_H                       (0x0008)
 #define ADCSHS_3                         (0x0c00)        /* see the device-specific data sheet for source */
 #define ADCSHS_3_H                       (0x000c)
+
+/* ADCCTL2 Control Bits */
 #define ADCDF                            (0x0008)        /* data read-back format */
 #define ADCDF_L                          (0x0008)
 #define ADCDF_0                          (0x0000)        /* Binary unsigned. Theoretically the analog input voltage ?V(REF)
@@ -392,6 +398,8 @@ sfr_b(ADCIV_H);
 #define ADCPDIV__4_H                     (0x0001)
 #define ADCPDIV__64                      (0x0200)        /* Predivide by 64 */
 #define ADCPDIV__64_H                    (0x0002)
+
+/* ADCLO Control Bits */
 #define LOW_THRESHOLD                    (0xffff)        /* Window comparator lo threshold */
 #define LOW_THRESHOLD_L                  (0x00ff)
 #define LOW_THRESHOLD_H                  (0x00ff)
@@ -427,6 +435,8 @@ sfr_b(ADCIV_H);
 #define LOW_THRESHOLD14_H                (0x0040)
 #define LOW_THRESHOLD15                  (0x8000)        /* Window comparator lo threshold */
 #define LOW_THRESHOLD15_H                (0x0080)
+
+/* ADCHI Control Bits */
 #define HIGH_THRESHOLD                   (0xffff)        /* When ADCDF = 0, Reset Value=0x3ff; When ADCDF = 1, Reset Value
                                                             = 0x1ff */
 #define HIGH_THRESHOLD_L                 (0x00ff)
@@ -479,6 +489,8 @@ sfr_b(ADCIV_H);
 #define HIGH_THRESHOLD15                 (0x8000)        /* When ADCDF = 0, Reset Value=0x3ff; When ADCDF = 1, Reset Value
                                                             = 0x1ff */
 #define HIGH_THRESHOLD15_H               (0x0080)
+
+/* ADCMCTL0 Control Bits */
 #define ADCINCH                          (0x000f)        /* Input channel select */
 #define ADCINCH_L                        (0x000f)
 #define ADCINCH0                         (0x0001)        /* Input channel select */
@@ -548,6 +560,8 @@ sfr_b(ADCIV_H);
 #define EXPCHEN_0                        (0x0000)        /* ADC channel expanded disable */
 #define EXPCHEN_1                        (0x0100)        /* ADC channel expanded enable */
 #define EXPCHEN_1_H                      (0x0001)
+
+/* ADCMEM0 Control Bits */
 #define CONVERSION_RESULTS               (0xffff)        /* Conversion Results/Reset Value is undefined */
 #define CONVERSION_RESULTS_L             (0x00ff)
 #define CONVERSION_RESULTS_H             (0x00ff)
@@ -583,6 +597,8 @@ sfr_b(ADCIV_H);
 #define CONVERSION_RESULTS14_H           (0x0040)
 #define CONVERSION_RESULTS15             (0x8000)        /* Conversion Results/Reset Value is undefined */
 #define CONVERSION_RESULTS15_H           (0x0080)
+
+/* ADCIE Control Bits */
 #define ADCIE0                           (0x0001)        /* */
 #define ADCIE0_L                         (0x0001)
 #define ADCIE0_0                         (0x0000)        /* 0b = Interrupt disabled */
@@ -613,6 +629,8 @@ sfr_b(ADCIV_H);
 #define ADCTOVIE_0                       (0x0000)        /* 0b = Conversion time overflow interrupt disabled */
 #define ADCTOVIE_1                       (0x0020)        /* 1b = Conversion time overflow interrupt enabled */
 #define ADCTOVIE_1_L                     (0x0020)
+
+/* ADCIFG Control Bits */
 #define ADCIFG0                          (0x0001)        /* ADCMEM0 interrupt flag */
 #define ADCIFG0_L                        (0x0001)
 #define ADCIFG0_0                        (0x0000)        /* No interrupt pending */
@@ -642,6 +660,8 @@ sfr_b(ADCIV_H);
 #define ADCTOVIFG_L                      (0x0020)
 #define ADCTOVIFG_1                      (0x0020)        /* Interrupt pending */
 #define ADCTOVIFG_1_L                    (0x0020)
+
+/* ADCIV Control Bits */
 #define ADCTOVIFG                        (0x0020)        /* */
 #define ADCTOVIFG_L                      (0x0020)
 #define ADCIV0                           (0x0001)        /* interrupt vector value */
@@ -843,6 +863,8 @@ sfr_b(CAPTIOCTL_H);
 #define OFS_CAPTIOCTL_H                  OFS_CAPTIOCTL+1
 
 /* CAPTIO Control Bits */
+
+/* CAPTIOCTL Control Bits */
 #define CAPTIOPISEL0                     (0x0002)        /* CAPTIOPISEL Bit 0 */
 #define CAPTIOPISEL0_L                   (0x0002)
 #define CAPTIOPISEL1                     (0x0004)        /* CAPTIOPISEL Bit 1 */
@@ -1058,6 +1080,8 @@ sfr_b(CSCTL8_H);
 #define OFS_CSCTL8_H                     OFS_CSCTL8+1
 
 /* CS Control Bits */
+
+/* CSCTL0 Control Bits */
 #define DCO                              (0x01ff)        /* */
 #define DCO_L                            (0x00ff)
 #define DCO_H                            (0x0001)
@@ -1091,6 +1115,8 @@ sfr_b(CSCTL8_H);
 #define MOD3_H                           (0x0010)
 #define MOD4                             (0x2000)        /* */
 #define MOD4_H                           (0x0020)
+
+/* CSCTL1 Control Bits */
 #define DISMOD                           (0x0001)        /* */
 #define DISMOD_L                         (0x0001)
 #define DISMOD_0                         (0x0000)        /* Modulation enabled */
@@ -1132,6 +1158,8 @@ sfr_b(CSCTL8_H);
 #define DCOFTRIMEN_0                     (0x0000)        /* Disable frequency trim */
 #define DCOFTRIMEN_1                     (0x0080)        /* Enable frequency trim */
 #define DCOFTRIMEN_1_L                   (0x0080)
+
+/* CSCTL2 Control Bits */
 #define FLLN                             (0x03ff)        /* */
 #define FLLN_L                           (0x00ff)
 #define FLLN_H                           (0x0003)
@@ -1189,6 +1217,8 @@ sfr_b(CSCTL8_H);
 #define FLLD__16_H                       (0x0040)
 #define FLLD__32                         (0x5000)        /* fDCOCLK ÷ 32 */
 #define FLLD__32_H                       (0x0050)
+
+/* CSCTL3 Control Bits */
 #define FLLREFDIV                        (0x0007)        /* */
 #define FLLREFDIV_L                      (0x0007)
 #define FLLREFDIV0                       (0x0001)        /* */
@@ -1239,6 +1269,8 @@ sfr_b(CSCTL8_H);
 #define SELREF__XT1CLK                   (0x0000)        /* XT1CLK */
 #define SELREF__REFOCLK                  (0x0010)        /* REFOCLK */
 #define SELREF__REFOCLK_L                (0x0010)
+
+/* CSCTL4 Control Bits */
 #define SELMS                            (0x0007)        /* */
 #define SELMS_L                          (0x0007)
 #define SELMS0                           (0x0001)        /* */
@@ -1277,6 +1309,8 @@ sfr_b(CSCTL8_H);
 #define SELA__XT1CLK                     (0x0000)        /* XT1CLK with divider (must be no more than 40 kHz) */
 #define SELA__REFOCLK                    (0x0100)        /* REFO (internal 32-kHz clock source) */
 #define SELA__REFOCLK_H                  (0x0001)
+
+/* CSCTL5 Control Bits */
 #define DIVM                             (0x0007)        /* */
 #define DIVM_L                           (0x0007)
 #define DIVM0                            (0x0001)        /* */
@@ -1345,6 +1379,8 @@ sfr_b(CSCTL8_H);
 #define VLOAUTOOFF_0                     (0x0000)        /* VLO always on */
 #define VLOAUTOOFF_1                     (0x1000)        /* VLO automatically turned off if not used(default) */
 #define VLOAUTOOFF_1_H                   (0x0010)
+
+/* CSCTL6 Control Bits */
 #define XT1AUTOOFF                       (0x0001)        /* */
 #define XT1AUTOOFF_L                     (0x0001)
 #define XT1AUTOOFF_0                     (0x0000)        /* XT1 is on if XT1 is selected by the port selection and XT1 is 
@@ -1454,6 +1490,8 @@ sfr_b(CSCTL8_H);
 #define DIVA__768_H                      (0x0008)
 #define DIVA__1024                       (0x0900)        /* /1024 */
 #define DIVA__1024_H                     (0x0009)
+
+/* CSCTL7 Control Bits */
 #define DCOFFG                           (0x0001)        /* */
 #define DCOFFG_L                         (0x0001)
 #define DCOFFG_0                         (0x0000)        /* No fault condition occurred after the last reset. */
@@ -1509,6 +1547,8 @@ sfr_b(CSCTL8_H);
 #define FLLWARNEN_0                      (0x0000)        /* FLLUNLOCKHIS status cannot set OFIFG. */
 #define FLLWARNEN_1                      (0x2000)        /* FLLUNLOCKHIS status can set OFIFG. */
 #define FLLWARNEN_1_H                    (0x0020)
+
+/* CSCTL8 Control Bits */
 #define ACLKREQEN                        (0x0001)        /* */
 #define ACLKREQEN_L                      (0x0001)
 #define ACLKREQEN_0                      (0x0000)        /* ACLK conditional requests are disabled. */
@@ -1737,6 +1777,8 @@ sfr_b(P2IFG);                                 /* Port 2 Interrupt Flag */
 #define OFS_P2IFG                        (0x001C)
 
 /* DIO Control Bits */
+
+/* P1IV Control Bits */
 #define P1IV0                            (0x0001)        /* Port 1 interrupt vector value */
 #define P1IV0_L                          (0x0001)
 #define P1IV1                            (0x0002)        /* Port 1 interrupt vector value */
@@ -1785,6 +1827,8 @@ sfr_b(P2IFG);                                 /* Port 2 Interrupt Flag */
 #define P1IV__P1IFG7                     (0x0010)        /* Interrupt Source: Port 1.7 interrupt; Interrupt Flag: P1IFG7; 
                                                             Interrupt Priority: Lowest */
 #define P1IV__P1IFG7_L                   (0x0010)
+
+/* P2IV Control Bits */
 #define P2IV0                            (0x0001)        /* Port 2 interrupt vector value */
 #define P2IV0_L                          (0x0001)
 #define P2IV1                            (0x0002)        /* Port 2 interrupt vector value */
@@ -1865,6 +1909,8 @@ sfr_b(GCCTL1_H);
 #define OFS_GCCTL1_H                     OFS_GCCTL1+1
 
 /* FRCTL Control Bits */
+
+/* FRCTL0 Control Bits */
 #define NWAITS                           (0x0070)        /* Wait state numbers */
 #define NWAITS_L                         (0x0070)
 #define NWAITS0                          (0x0010)        /* Wait state numbers */
@@ -1906,6 +1952,8 @@ sfr_b(GCCTL1_H);
 #define FRCTLPW6_H                       (0x0040)
 #define FRCTLPW7                         (0x8000)        /* FRCTLPW password */
 #define FRCTLPW7_H                       (0x0080)
+
+/* GCCTL0 Control Bits */
 #define UBDRSTEN                         (0x0080)        /* Enable Power Up Clear (PUC) reset for the uncorrectable bit 
                                                             error detection flag (UBDIFG) */
 #define UBDRSTEN_L                       (0x0080)
@@ -1957,6 +2005,8 @@ sfr_b(GCCTL1_H);
                                                             from LPM */
 #define FRLPMPWR_1                       (0x0002)        /* FRAM is powered up immediately on exit from LPM */
 #define FRLPMPWR_1_L                     (0x0002)
+
+/* GCCTL1 Control Bits */
 #define ACCTEIFG                         (0x0008)        /* Access time error flag */
 #define ACCTEIFG_L                       (0x0008)
 #define ACCTEIFG_0                       (0x0000)        /* No interrupt pending. */
@@ -2025,6 +2075,8 @@ sfr_b(PM5CTL0_H);
 #define OFS_PM5CTL0_H                    OFS_PM5CTL0+1
 
 /* PMM Control Bits */
+
+/* PMMCTL0 Control Bits */
 #define PMMSWBOR                         (0x0004)        /* Software brownout reset. */
 #define PMMSWBOR_L                       (0x0004)
 #define PMMSWBOR_0                       (0x0000)        /* Normal operation */
@@ -2066,6 +2118,8 @@ sfr_b(PM5CTL0_H);
 #define PMMPW6_H                         (0x0040)
 #define PMMPW7                           (0x8000)        /* PMM password. */
 #define PMMPW7_H                         (0x0080)
+
+/* PMMCTL2 Control Bits */
 #define INTREFEN                         (0x0001)        /* */
 #define INTREFEN_L                       (0x0001)
 #define INTREFEN_0                       (0x0000)        /* Disable internal reference */
@@ -2106,6 +2160,8 @@ sfr_b(PM5CTL0_H);
 #define REFBGRDY_0                       (0x0000)        /* Buffered bandgap voltage is not ready to be used */
 #define REFBGRDY_1                       (0x2000)        /* Buffered bandgap voltage is ready to be used */
 #define REFBGRDY_1_H                     (0x0020)
+
+/* PMMIFG Control Bits */
 #define PMMBORIFG                        (0x0100)        /* PMM software brownout reset interrupt flag. */
 #define PMMBORIFG_H                      (0x0001)
 #define PMMBORIFG_0                      (0x0000)        /* Reset not due to PMMSWBOR */
@@ -2125,6 +2181,8 @@ sfr_b(PM5CTL0_H);
 #define PMMLPM5IFG_0                     (0x0000)        /* Reset not due to wake-up from LPMx.5 */
 #define PMMLPM5IFG_1                     (0x8000)        /* Reset due to wake-up from LPMx.5 */
 #define PMMLPM5IFG_1_H                   (0x0080)
+
+/* PM5CTL0 Control Bits */
 #define LOCKLPM5                         (0x0001)        /* LPMx.5 Lock Bit */
 #define LOCKLPM5_L                       (0x0001)
 #define LOCKLPM5_0                       (0x0000)        /* LPMx.5 configuration is not locked and defaults to its reset 
@@ -2182,6 +2240,8 @@ sfr_b(RTCCNT_H);
 #define OFS_RTCCNT_H                     OFS_RTCCNT+1
 
 /* RTC Control Bits */
+
+/* RTCCTL Control Bits */
 #define RTCIFG                           (0x0001)        /* */
 #define RTCIFG_L                         (0x0001)
 #define RTCIFG_0                         (0x0000)        /* No interrupt pending */
@@ -2258,6 +2318,8 @@ sfr_b(RTCCNT_H);
 #define RTCSS__XT1CLK_H                  (0x0020)
 #define RTCSS__VLOCLK                    (0x3000)        /* VLOCLK */
 #define RTCSS__VLOCLK_H                  (0x0030)
+
+/* RTCIV Control Bits */
 #define RTCSS                            (0x3000)        /* */
 #define RTCSS_H                          (0x0030)
 #define RTCIV0                           (0x0001)        /* Real-time clock interrupt vector value */
@@ -2325,6 +2387,8 @@ sfr_b(SAC0OA_H);
 #define OFS_SAC0OA_H                     OFS_SAC0OA+1
 
 /* SAC0 Control Bits */
+
+/* SAC0OA Control Bits */
 #define PSEL                             (0x0003)        /* SAC OA Positive input source selection */
 #define PSEL_L                           (0x0003)
 #define PSEL0                            (0x0001)        /* SAC OA Positive input source selection */
@@ -2407,6 +2471,8 @@ sfr_b(SFRRPCR_H);
 #define OFS_SFRRPCR_H                    OFS_SFRRPCR+1
 
 /* SFR Control Bits */
+
+/* SFRIE1 Control Bits */
 #define WDTIE                            (0x0001)        /* Watchdog timer interrupt enable */
 #define WDTIE_L                          (0x0001)
 #define WDTIE_0                          (0x0000)        /* Interrupts disabled */
@@ -2455,6 +2521,8 @@ sfr_b(SFRRPCR_H);
 #define JMBOUTIE__DISABLE                (0x0000)        /* Interrupts disabled */
 #define JMBOUTIE__ENABLE                 (0x0080)        /* Interrupts enabled */
 #define JMBOUTIE__ENABLE_L               (0x0080)
+
+/* SFRIFG1 Control Bits */
 #define OFIFG                            (0x0002)        /* Oscillator fault interrupt flag */
 #define OFIFG_L                          (0x0002)
 #define OFIFG_0                          (0x0000)        /* No interrupt pending */
@@ -2503,6 +2571,8 @@ sfr_b(SFRRPCR_H);
                                                             bit mode (JMBMODE = 1), JMBO0 and JMBO1 have been received by 
                                                             the JTAG module and are ready for new messages from the CPU. */
 #define JMBOUTIFG_1_L                    (0x0080)
+
+/* SFRRPCR Control Bits */
 #define SYSNMI                           (0x0001)        /* NMI select */
 #define SYSNMI_L                         (0x0001)
 #define SYSNMI_0                         (0x0000)        /* Reset function */
@@ -2627,6 +2697,8 @@ sfr_b(SYSCFG2_H);
 #define OFS_SYSCFG2_H                    OFS_SYSCFG2+1
 
 /* SYS Control Bits */
+
+/* SYSCTL Control Bits */
 #define SYSRIVECT                        (0x0001)        /* RAM-based interrupt vectors */
 #define SYSRIVECT_L                      (0x0001)
 #define SYSRIVECT_0                      (0x0000)        /* Interrupt vectors generated with end address TOP of lower 64K 
@@ -2657,6 +2729,8 @@ sfr_b(SYSCFG2_H);
 #define SYSJTAGPIN__SHARED               (0x0000)        /* Shared JTAG pins (JTAG mode selectable using SBW sequence) */
 #define SYSJTAGPIN__DEDICATED            (0x0020)        /* Dedicated JTAG pins (explicit 4-wire JTAG mode selection) */
 #define SYSJTAGPIN__DEDICATED_L          (0x0020)
+
+/* SYSBSLC Control Bits */
 #define SYSBSLR                          (0x0004)        /* */
 #define SYSBSLR_L                        (0x0004)
 #define SYSBSLR_0                        (0x0000)        /* No RAM assigned to BSL area */
@@ -2674,6 +2748,8 @@ sfr_b(SYSCFG2_H);
                                                             possible. */
 #define SYSBSLPE_1                       (0x8000)        /* Area protected */
 #define SYSBSLPE_1_H                     (0x0080)
+
+/* SYSJMBC Control Bits */
 #define JMBIN0FG                         (0x0001)        /* Incoming JTAG Mailbox 0 flag */
 #define JMBIN0FG_L                       (0x0001)
 #define JMBIN0FG_0                       (0x0000)        /* JMBI0 has no new data */
@@ -2712,6 +2788,8 @@ sfr_b(SYSCFG2_H);
 #define JMBCLR1OFF_0                     (0x0000)        /* JMBIN1FG cleared on read of JMB1IN register */
 #define JMBCLR1OFF_1                     (0x0080)        /* JMBIN1FG cleared by software */
 #define JMBCLR1OFF_1_L                   (0x0080)
+
+/* SYSJMBI0 Control Bits */
 #define MSGLO                            (0x00ff)        /* JTAG mailbox incoming message low byte */
 #define MSGLO_L                          (0x00ff)
 #define MSGLO0                           (0x0001)        /* JTAG mailbox incoming message low byte */
@@ -2748,6 +2826,8 @@ sfr_b(SYSCFG2_H);
 #define MSGHI6_H                         (0x0040)
 #define MSGHI7                           (0x8000)        /* JTAG mailbox incoming message high byte */
 #define MSGHI7_H                         (0x0080)
+
+/* SYSUNIV Control Bits */
 #define SYSUNIV0                         (0x0001)        /* User NMI vector */
 #define SYSUNIV0_L                       (0x0001)
 #define SYSUNIV1                         (0x0002)        /* User NMI vector */
@@ -2790,6 +2870,8 @@ sfr_b(SYSCFG2_H);
 #define SYSUNIV__NMIIFG_L                (0x0002)
 #define SYSUNIV__OFIFG                   (0x0004)        /* OFIFG oscillator fault */
 #define SYSUNIV__OFIFG_L                 (0x0004)
+
+/* SYSSNIV Control Bits */
 #define SYSSNIV0                         (0x0001)        /* System NMI vector */
 #define SYSSNIV0_L                       (0x0001)
 #define SYSSNIV1                         (0x0002)        /* System NMI vector */
@@ -2862,6 +2944,8 @@ sfr_b(SYSCFG2_H);
 #define SYSSNIV__JMBOUTIFG_L             (0x0016)
 #define SYSSNIV__CBDIFG                  (0x0018)        /* Correctable FRAM bit error detection */
 #define SYSSNIV__CBDIFG_L                (0x0018)
+
+/* SYSRSTIV Control Bits */
 #define SYSRSTIV0                        (0x0001)        /* Reset interrupt vector */
 #define SYSRSTIV0_L                      (0x0001)
 #define SYSRSTIV1                        (0x0002)        /* Reset interrupt vector */
@@ -2960,6 +3044,8 @@ sfr_b(SYSCFG2_H);
 #define SYSRSTIV__PMMPW_L                (0x0020)
 #define SYSRSTIV__FLLUL                  (0x0024)        /* FLL unlock (PUC) */
 #define SYSRSTIV__FLLUL_L                (0x0024)
+
+/* SYSCFG0 Control Bits */
 #define PFWP                             (0x0001)        /* */
 #define PFWP_L                           (0x0001)
 #define PFWP_0                           (0x0000)        /* Program FRAM write enable */
@@ -2983,6 +3069,8 @@ sfr_b(SYSCFG2_H);
 #define FRWPPW6_H                        (0x0040)
 #define FRWPPW7                          (0x8000)        /* FRAM protection password */
 #define FRWPPW7_H                        (0x0080)
+
+/* SYSCFG1 Control Bits */
 #define IREN                             (0x0001)        /* */
 #define IREN_L                           (0x0001)
 #define IREN_0                           (0x0000)        /* Infrared function disabled */
@@ -3008,6 +3096,8 @@ sfr_b(SYSCFG2_H);
 #define IRDATA_0                         (0x0000)        /* Infrared data logic 0 */
 #define IRDATA_1                         (0x0010)        /* Infrared data logic 1 */
 #define IRDATA_1_L                       (0x0010)
+
+/* SYSCFG2 Control Bits */
 #define RTCCKSEL                         (0x0400)        /* RTC clock selection */
 #define RTCCKSEL_H                       (0x0004)
 #define RTCCKSEL_0                       (0x0000)        /* SMCLK is selected */
@@ -3114,6 +3204,8 @@ sfr_b(TB0IV_H);
 #define OFS_TB0IV_H                      OFS_TB0IV+1
 
 /* TB0 Control Bits */
+
+/* TB0CTL Control Bits */
 #define TBIFG                            (0x0001)        /* TimerB interrupt flag */
 #define TBIFG_L                          (0x0001)
 #define TBIFG_0                          (0x0000)        /* No interrupt pending */
@@ -3224,6 +3316,8 @@ sfr_b(TB0IV_H);
 #define TBCLGRP_3                        (0x6000)        /* TBxCL0+TBxCL1+TBxCL2+TBxCL3+TBxCL4+TBxCL5+TBxCL6 (TBxCCR1 CLLD
                                                             bits control the update) */
 #define TBCLGRP_3_H                      (0x0060)
+
+/* TB0CCTL Control Bits */
 #define CCIFG                            (0x0001)        /* Capture/compare interrupt flag */
 #define CCIFG_L                          (0x0001)
 #define CCIFG_0                          (0x0000)        /* No interrupt pending */
@@ -3343,6 +3437,8 @@ sfr_b(TB0IV_H);
 #define CM__FALLING_H                    (0x0080)
 #define CM__BOTH                         (0xc000)        /* Capture on both rising and falling edges */
 #define CM__BOTH_H                       (0x00c0)
+
+/* TB0R Control Bits */
 #define TBXR                             (0xffff)        /* Timer_B count register */
 #define TBXR_L                           (0x00ff)
 #define TBXR_H                           (0x00ff)
@@ -3378,6 +3474,8 @@ sfr_b(TB0IV_H);
 #define TBXR14_H                         (0x0040)
 #define TBXR15                           (0x8000)        /* Timer_B count register */
 #define TBXR15_H                         (0x0080)
+
+/* TB0CCR Control Bits */
 #define TBXCCRN                          (0xffff)        /* Timer_B capture/compare register. */
 #define TBXCCRN_L                        (0x00ff)
 #define TBXCCRN_H                        (0x00ff)
@@ -3413,6 +3511,8 @@ sfr_b(TB0IV_H);
 #define TBXCCRN14_H                      (0x0040)
 #define TBXCCRN15                        (0x8000)        /* Timer_B capture/compare register. */
 #define TBXCCRN15_H                      (0x0080)
+
+/* TB0EX0 Control Bits */
 #define TBIDEX                           (0x0007)        /* Input divider expansion */
 #define TBIDEX_L                         (0x0007)
 #define TBIDEX0                          (0x0001)        /* Input divider expansion */
@@ -3451,6 +3551,8 @@ sfr_b(TB0IV_H);
 #define TBIDEX__7_L                      (0x0006)
 #define TBIDEX__8                        (0x0007)        /* Divide by 8 */
 #define TBIDEX__8_L                      (0x0007)
+
+/* TB0IV Control Bits */
 #define TBIV                             (0xffff)        /* Timer_B interrupt vector value */
 #define TBIV_L                           (0x00ff)
 #define TBIV_H                           (0x00ff)
@@ -3629,6 +3731,8 @@ sfr_b(TRI0CTL_H);
 #define OFS_TRI0CTL_H                    OFS_TRI0CTL+1
 
 /* TRI0 Control Bits */
+
+/* TRI0CTL Control Bits */
 #define TRIEN                            (0x0001)        /* TRI enable. */
 #define TRIEN_L                          (0x0001)
 #define TRIEN_0                          (0x0000)        /* Disable the TRI module */
@@ -3678,6 +3782,8 @@ sfr_b(WDTCTL_H);
 #define OFS_WDTCTL_H                     OFS_WDTCTL+1
 
 /* WDT_A Control Bits */
+
+/* WDTCTL Control Bits */
 #define WDTIS                            (0x0007)        /* Watchdog timer interval select */
 #define WDTIS_L                          (0x0007)
 #define WDTIS0                           (0x0001)        /* Watchdog timer interval select */
@@ -3825,6 +3931,8 @@ sfr_b(CPDACDATA_H);
 #define OFS_CPDACDATA_H                  OFS_CPDACDATA+1
 
 /* eCOMP0 Control Bits */
+
+/* CPCTL0 Control Bits */
 #define CPPEN                            (0x0010)        /* Channel input enable for the V+ terminal */
 #define CPPEN_L                          (0x0010)
 #define CPPEN_0                          (0x0000)        /* Selected analog input channel for V+ terminal is disabled. */
@@ -3881,6 +3989,8 @@ sfr_b(CPDACDATA_H);
 #define CPPSEL_6_L                       (0x0006)
 #define CPPSEL_7                         (0x0007)        /* Reserved */
 #define CPPSEL_7_L                       (0x0007)
+
+/* CPCTL1 Control Bits */
 #define CPOUT                            (0x0001)        /* Comparator output value */
 #define CPOUT_L                          (0x0001)
 #define CPINV                            (0x0002)        /* Comparator output polarity */
@@ -3944,6 +4054,8 @@ sfr_b(CPDACDATA_H);
 #define CPIIE_0                          (0x0000)        /* Interrupt inverted output is disabled */
 #define CPIIE_1                          (0x8000)        /* Interrupt inverted output is enabled */
 #define CPIIE_1_H                        (0x0080)
+
+/* CPINT Control Bits */
 #define CPIFG                            (0x0001)        /* Comparator output interrupt flag */
 #define CPIFG_L                          (0x0001)
 #define CPIFG_0                          (0x0000)        /* No interrupt pending. */
@@ -3954,6 +4066,8 @@ sfr_b(CPDACDATA_H);
 #define CPIIFG_0                         (0x0000)        /* No interrupt pending. */
 #define CPIIFG_1                         (0x0002)        /* Output interrupt pending. */
 #define CPIIFG_1_L                       (0x0002)
+
+/* CPIV Control Bits */
 #define CPIIFG                           (0x0002)        /* Comparator output inverted interrupt flag */
 #define CPIIFG_L                         (0x0002)
 #define CPIV0                            (0x0001)        /* Comparator interrupt vector word register */
@@ -3998,6 +4112,8 @@ sfr_b(CPDACDATA_H);
 #define CPIV__CPIFG_L                    (0x0002)
 #define CPIV__CPIIFG                     (0x0004)        /* CPIIFG */
 #define CPIV__CPIIFG_L                   (0x0004)
+
+/* CPDACCTL Control Bits */
 #define CPDACSW                          (0x0001)        /* */
 #define CPDACSW_L                        (0x0001)
 #define CPDACSW_0                        (0x0000)        /* CPDACBUF1 selected */
@@ -4018,6 +4134,8 @@ sfr_b(CPDACDATA_H);
 #define CPDACEN_0                        (0x0000)        /* DAC output is disabled. */
 #define CPDACEN_1                        (0x0080)        /* DAC output is enabled. */
 #define CPDACEN_1_L                      (0x0080)
+
+/* CPDACDATA Control Bits */
 #define CPDACBUF1                        (0x003f)        /* */
 #define CPDACBUF1_L                      (0x003f)
 #define CPDACBUF10                       (0x0001)        /* */
@@ -4389,6 +4507,8 @@ sfr_b(UCA0IV_H);
 #define OFS_UCA0IV_H                     OFS_UCA0IV+1
 
 /* eUSCI_A0 Control Bits */
+
+/* UCA0CTLW0 Control Bits */
 #define UCSWRST                          (0x0001)        /* Software reset enable */
 #define UCSWRST_L                        (0x0001)
 #define UCSWRST_0                        (0x0000)        /* Disabled. eUSCI_A reset released for operation */
@@ -4497,6 +4617,8 @@ sfr_b(UCA0IV_H);
                                                              (UCAxRXD). In address-bit multiprocessor mode, the address 
                                                             bit is included in the parity calculation. */
 #define UCPEN_1_H                        (0x0080)
+
+/* UCA0CTLW0_SPI Control Bits */
 #define UCSTEM                           (0x0002)        /* STE mode select in master mode. */
 #define UCSTEM_L                         (0x0002)
 #define UCSTEM_0                         (0x0000)        /* STE pin is used to prevent conflicts with other masters */
@@ -4526,6 +4648,8 @@ sfr_b(UCA0IV_H);
 #define UCCKPH_1                         (0x8000)        /* Data is captured on the first UCLK edge and changed on the 
                                                             following edge. */
 #define UCCKPH_1_H                       (0x0080)
+
+/* UCA0CTLW1 Control Bits */
 #define UCGLIT                           (0x0003)        /* Deglitch time */
 #define UCGLIT_L                         (0x0003)
 #define UCGLIT0                          (0x0001)        /* Deglitch time */
@@ -4539,6 +4663,8 @@ sfr_b(UCA0IV_H);
 #define UCGLIT_2_L                       (0x0002)
 #define UCGLIT_3                         (0x0003)        /* Approximately 200 ns */
 #define UCGLIT_3_L                       (0x0003)
+
+/* UCA0BRW Control Bits */
 #define UCBR                             (0xffff)        /* Clock prescaler setting of the Baud rate generator */
 #define UCBR_L                           (0x00ff)
 #define UCBR_H                           (0x00ff)
@@ -4574,6 +4700,8 @@ sfr_b(UCA0IV_H);
 #define UCBR14_H                         (0x0040)
 #define UCBR15                           (0x8000)        /* Clock prescaler setting of the Baud rate generator */
 #define UCBR15_H                         (0x0080)
+
+/* UCA0MCTLW Control Bits */
 #define UCOS16                           (0x0001)        /* Oversampling mode enabled */
 #define UCOS16_L                         (0x0001)
 #define UCOS16_0                         (0x0000)        /* Disabled */
@@ -4607,6 +4735,8 @@ sfr_b(UCA0IV_H);
 #define UCBRS6_H                         (0x0040)
 #define UCBRS7                           (0x8000)        /* Second modulation stage select */
 #define UCBRS7_H                         (0x0080)
+
+/* UCA0STATW Control Bits */
 #define UCBUSY                           (0x0001)        /* eUSCI_A busy */
 #define UCBUSY_L                         (0x0001)
 #define UCBUSY_0                         (0x0000)        /* eUSCI_A inactive */
@@ -4652,6 +4782,8 @@ sfr_b(UCA0IV_H);
 #define UCLISTEN_0                       (0x0000)        /* Disabled */
 #define UCLISTEN_1                       (0x0080)        /* Enabled. UCAxTXD is internally fed back to the receiver */
 #define UCLISTEN_1_L                     (0x0080)
+
+/* UCA0RXBUF Control Bits */
 #define UCRXBUF                          (0x00ff)        /* Receive data buffer */
 #define UCRXBUF_L                        (0x00ff)
 #define UCRXBUF0                         (0x0001)        /* Receive data buffer */
@@ -4670,6 +4802,8 @@ sfr_b(UCA0IV_H);
 #define UCRXBUF6_L                       (0x0040)
 #define UCRXBUF7                         (0x0080)        /* Receive data buffer */
 #define UCRXBUF7_L                       (0x0080)
+
+/* UCA0TXBUF Control Bits */
 #define UCTXBUF                          (0x00ff)        /* Transmit data buffer */
 #define UCTXBUF_L                        (0x00ff)
 #define UCTXBUF0                         (0x0001)        /* Transmit data buffer */
@@ -4688,6 +4822,8 @@ sfr_b(UCA0IV_H);
 #define UCTXBUF6_L                       (0x0040)
 #define UCTXBUF7                         (0x0080)        /* Transmit data buffer */
 #define UCTXBUF7_L                       (0x0080)
+
+/* UCA0ABCTL Control Bits */
 #define UCABDEN                          (0x0001)        /* Automatic baud-rate detect enable */
 #define UCABDEN_L                        (0x0001)
 #define UCABDEN_0                        (0x0000)        /* Baud-rate detection disabled. Length of break and synch field 
@@ -4718,6 +4854,8 @@ sfr_b(UCA0IV_H);
 #define UCDELIM_2_L                      (0x0020)
 #define UCDELIM_3                        (0x0030)        /* 4 bit times */
 #define UCDELIM_3_L                      (0x0030)
+
+/* UCA0IRCTL Control Bits */
 #define UCIREN                           (0x0001)        /* IrDA encoder/decoder enable */
 #define UCIREN_L                         (0x0001)
 #define UCIREN_0                         (0x0000)        /* IrDA encoder/decoder disabled */
@@ -4773,6 +4911,8 @@ sfr_b(UCA0IV_H);
 #define UCIRRXFL4_H                      (0x0040)
 #define UCIRRXFL5                        (0x8000)        /* Receive filter length */
 #define UCIRRXFL5_H                      (0x0080)
+
+/* UCA0IE Control Bits */
 #define UCRXIE                           (0x0001)        /* Receive interrupt enable */
 #define UCRXIE_L                         (0x0001)
 #define UCRXIE_0                         (0x0000)        /* Interrupt disabled */
@@ -4793,6 +4933,8 @@ sfr_b(UCA0IV_H);
 #define UCTXCPTIE_0                      (0x0000)        /* Interrupt disabled */
 #define UCTXCPTIE_1                      (0x0008)        /* Interrupt enabled */
 #define UCTXCPTIE_1_L                    (0x0008)
+
+/* UCA0IFG Control Bits */
 #define UCRXIFG                          (0x0001)        /* Receive interrupt flag */
 #define UCRXIFG_L                        (0x0001)
 #define UCRXIFG_0                        (0x0000)        /* No interrupt pending */
@@ -4813,6 +4955,8 @@ sfr_b(UCA0IV_H);
 #define UCTXCPTIFG_0                     (0x0000)        /* No interrupt pending */
 #define UCTXCPTIFG_1                     (0x0008)        /* Interrupt pending */
 #define UCTXCPTIFG_1_L                   (0x0008)
+
+/* UCA0IV Control Bits */
 #define UCIV                             (0xffff)        /* eUSCI_A interrupt vector value */
 #define UCIV_L                           (0x00ff)
 #define UCIV_H                           (0x00ff)
@@ -4991,6 +5135,8 @@ sfr_b(UCB0IV_H);
 #define OFS_UCB0IV_H                     OFS_UCB0IV+1
 
 /* eUSCI_B0 Control Bits */
+
+/* UCB0CTLW0 Control Bits */
 #define UCTXSTT                          (0x0002)        /* Transmit START condition in master mode */
 #define UCTXSTT_L                        (0x0002)
 #define UCTXSTT_0                        (0x0000)        /* Do not generate START condition */
@@ -5043,6 +5189,8 @@ sfr_b(UCB0IV_H);
 #define UCA10_0                          (0x0000)        /* Own address is a 7-bit address */
 #define UCA10_1                          (0x8000)        /* Own address is a 10-bit address */
 #define UCA10_1_H                        (0x0080)
+
+/* UCB0CTLW1 Control Bits */
 #define UCASTP                           (0x000c)        /* Automatic STOP condition generation */
 #define UCASTP_L                         (0x000c)
 #define UCASTP0                          (0x0004)        /* Automatic STOP condition generation */
@@ -5094,6 +5242,8 @@ sfr_b(UCB0IV_H);
                                                             direction bit indicating slave transmit */
 #define UCETXINT_1                       (0x0100)        /* UCTXIFG0 is set for each START condition */
 #define UCETXINT_1_H                     (0x0001)
+
+/* UCB0STATW Control Bits */
 #define UCBBUSY                          (0x0010)        /* Bus busy */
 #define UCBBUSY_L                        (0x0010)
 #define UCBBUSY_0                        (0x0000)        /* Bus inactive */
@@ -5130,6 +5280,8 @@ sfr_b(UCB0IV_H);
 #define UCBCNT6_H                        (0x0040)
 #define UCBCNT7                          (0x8000)        /* Hardware byte counter value */
 #define UCBCNT7_H                        (0x0080)
+
+/* UCB0TBCNT Control Bits */
 #define UCTBCNT                          (0x00ff)        /* Byte counter threshold value */
 #define UCTBCNT_L                        (0x00ff)
 #define UCTBCNT0                         (0x0001)        /* Byte counter threshold value */
@@ -5148,6 +5300,8 @@ sfr_b(UCB0IV_H);
 #define UCTBCNT6_L                       (0x0040)
 #define UCTBCNT7                         (0x0080)        /* Byte counter threshold value */
 #define UCTBCNT7_L                       (0x0080)
+
+/* UCB0I2COA0 Control Bits */
 #define I2COA0                           (0x03ff)        /* I2C own address */
 #define I2COA0_L                         (0x00ff)
 #define I2COA0_H                         (0x0003)
@@ -5184,6 +5338,8 @@ sfr_b(UCB0IV_H);
 #define UCGCEN_0                         (0x0000)        /* Do not respond to a general call */
 #define UCGCEN_1                         (0x8000)        /* Respond to a general call */
 #define UCGCEN_1_H                       (0x0080)
+
+/* UCB0I2COA1 Control Bits */
 #define I2COA1                           (0x03ff)        /* I2C own address */
 #define I2COA1_L                         (0x00ff)
 #define I2COA1_H                         (0x0003)
@@ -5207,6 +5363,8 @@ sfr_b(UCB0IV_H);
 #define I2COA18_H                        (0x0001)
 #define I2COA19                          (0x0200)        /* I2C own address */
 #define I2COA19_H                        (0x0002)
+
+/* UCB0I2COA2 Control Bits */
 #define I2COA2                           (0x03ff)        /* I2C own address */
 #define I2COA2_L                         (0x00ff)
 #define I2COA2_H                         (0x0003)
@@ -5230,6 +5388,8 @@ sfr_b(UCB0IV_H);
 #define I2COA28_H                        (0x0001)
 #define I2COA29                          (0x0200)        /* I2C own address */
 #define I2COA29_H                        (0x0002)
+
+/* UCB0I2COA3 Control Bits */
 #define I2COA3                           (0x03ff)        /* I2C own address */
 #define I2COA3_L                         (0x00ff)
 #define I2COA3_H                         (0x0003)
@@ -5253,6 +5413,8 @@ sfr_b(UCB0IV_H);
 #define I2COA38_H                        (0x0001)
 #define I2COA39                          (0x0200)        /* I2C own address */
 #define I2COA39_H                        (0x0002)
+
+/* UCB0ADDRX Control Bits */
 #define ADDRX                            (0x03ff)        /* Received Address Register */
 #define ADDRX_L                          (0x00ff)
 #define ADDRX_H                          (0x0003)
@@ -5276,6 +5438,8 @@ sfr_b(UCB0IV_H);
 #define ADDRX8_H                         (0x0001)
 #define ADDRX9                           (0x0200)        /* Received Address Register */
 #define ADDRX9_H                         (0x0002)
+
+/* UCB0ADDMASK Control Bits */
 #define ADDMASK                          (0x03ff)        /* */
 #define ADDMASK_L                        (0x00ff)
 #define ADDMASK_H                        (0x0003)
@@ -5299,6 +5463,8 @@ sfr_b(UCB0IV_H);
 #define ADDMASK8_H                       (0x0001)
 #define ADDMASK9                         (0x0200)        /* */
 #define ADDMASK9_H                       (0x0002)
+
+/* UCB0I2CSA Control Bits */
 #define I2CSA                            (0x03ff)        /* I2C slave address */
 #define I2CSA_L                          (0x00ff)
 #define I2CSA_H                          (0x0003)
@@ -5322,6 +5488,8 @@ sfr_b(UCB0IV_H);
 #define I2CSA8_H                         (0x0001)
 #define I2CSA9                           (0x0200)        /* I2C slave address */
 #define I2CSA9_H                         (0x0002)
+
+/* UCB0IE Control Bits */
 #define UCRXIE0                          (0x0001)        /* Receive interrupt enable 0 */
 #define UCRXIE0_L                        (0x0001)
 #define UCRXIE0_0                        (0x0000)        /* Interrupt disabled */
@@ -5392,6 +5560,8 @@ sfr_b(UCB0IV_H);
 #define UCBIT9IE_0                       (0x0000)        /* Interrupt disabled */
 #define UCBIT9IE_1                       (0x4000)        /* Interrupt enabled */
 #define UCBIT9IE_1_H                     (0x0040)
+
+/* UCB0IFG Control Bits */
 #define UCRXIFG0                         (0x0001)        /* eUSCI_B receive interrupt flag 0 */
 #define UCRXIFG0_L                       (0x0001)
 #define UCRXIFG0_0                       (0x0000)        /* No interrupt pending */
@@ -5462,6 +5632,8 @@ sfr_b(UCB0IV_H);
 #define UCBIT9IFG_0                      (0x0000)        /* No interrupt pending */
 #define UCBIT9IFG_1                      (0x4000)        /* Interrupt pending */
 #define UCBIT9IFG_1_H                    (0x0040)
+
+/* UCB0IV Control Bits */
 #define UCIV_10                          (0x000a)        /* Interrupt Source: Slave 3 Data received; Interrupt Flag: 
                                                             UCRXIFG3 */
 #define UCIV_10_L                        (0x000a)

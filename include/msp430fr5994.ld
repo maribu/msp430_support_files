@@ -33,13 +33,13 @@
 /* This file supports MSP430FR5994 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.188 */
+/* Version: 1.191 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
 
 MEMORY {
-  TINYRAM          : ORIGIN = 0x6, LENGTH = 0x001A
+  TINYRAM          : ORIGIN = 0xA, LENGTH = 0x0016
   BSL              : ORIGIN = 0x1000, LENGTH = 0x0800
   RAM              : ORIGIN = 0x1C00, LENGTH = 0x1000
   LEARAM           : ORIGIN = 0x2C00, LENGTH = 0x0EC8
@@ -51,6 +51,9 @@ MEMORY {
   INFOA            : ORIGIN = 0x1980, LENGTH = 0x0080
   ROM (rx)         : ORIGIN = 0x4000, LENGTH = 0xBF80 /* END=0xFF7F, size 49024 */
   HIFRAM (rxw)     : ORIGIN = 0x00010000, LENGTH = 0x00033FFF
+  JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
+  BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004
+  IPESIGNATURE     : ORIGIN = 0xFF88, LENGTH = 0x0008
   VECT0           : ORIGIN = 0xFF90, LENGTH = 0x0002
   VECT1           : ORIGIN = 0xFF92, LENGTH = 0x0002
   VECT2           : ORIGIN = 0xFF94, LENGTH = 0x0002
@@ -111,6 +114,14 @@ MEMORY {
 
 SECTIONS
 {
+  .jtagsignature      : {} > JTAGSIGNATURE
+  .bslsignature       : {} > BSLSIGNATURE
+  .ipe :
+  {
+    KEEP (*(.ipesignature))
+    KEEP (*(.jtagpassword))
+  } > IPESIGNATURE
+
   __interrupt_vector_0   : { KEEP (*(__interrupt_vector_0  )) } > VECT0
   __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1  )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2  )) } > VECT2
@@ -167,7 +178,6 @@ SECTIONS
   __interrupt_vector_53  : { KEEP (*(__interrupt_vector_53)) KEEP (*(__interrupt_vector_unmi)) } > VECT53
   __interrupt_vector_54  : { KEEP (*(__interrupt_vector_54)) KEEP (*(__interrupt_vector_sysnmi)) } > VECT54
   __reset_vector         : { KEEP (*(__interrupt_vector_55)) KEEP (*(__interrupt_vector_reset)) KEEP (*(.resetvec)) } > RESETVEC
-
 
   .rodata :
   {
@@ -438,7 +448,7 @@ SECTIONS
 
   /* The rest are all not normally part of the runtime image.  */
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))

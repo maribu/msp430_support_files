@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430i2031 devices. */
-/* Version: 1.188 */
+/* Version: 1.191 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -43,6 +43,7 @@ MEMORY {
   INFOMEM          : ORIGIN = 0x1000, LENGTH = 0x0400 /* END=0x13FF, size 1024 as 1 1024-byte segments */
   INFOA            : ORIGIN = 0x1000, LENGTH = 0x0400 /* END=0x13FF, size 1024 */
   ROM (rx)         : ORIGIN = 0x8000, LENGTH = 0x7FDC /* END=0xFFDB, size 32732 */
+  JTAGSIGNATURE    : ORIGIN = 0xFFDC, LENGTH = 0x0004
   VECT1            : ORIGIN = 0xFFE0, LENGTH = 0x0002
   VECT2            : ORIGIN = 0xFFE2, LENGTH = 0x0002
   VECT3            : ORIGIN = 0xFFE4, LENGTH = 0x0002
@@ -63,6 +64,7 @@ MEMORY {
 
 SECTIONS
 {
+  .jtagsignature      : {} > JTAGSIGNATURE
   __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2 )) KEEP (*(__interrupt_vector_port2)) } > VECT2
   __interrupt_vector_3   : { KEEP (*(__interrupt_vector_3 )) } > VECT3
@@ -244,7 +246,7 @@ SECTIONS
 
   .infoA     : {} > INFOA              /* MSP430 INFO FLASH MEMORY SEGMENTS */
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))
@@ -276,7 +278,7 @@ SECTIONS
   /* DWARF 2 */
   .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
   .debug_abbrev   0 : { *(.debug_abbrev) }
-  .debug_line     0 : { *(.debug_line) }
+  .debug_line     0 : { *(.debug_line .debug_line.* .debug_line_end ) }
   .debug_frame    0 : { *(.debug_frame) }
   .debug_str      0 : { *(.debug_str) }
   .debug_loc      0 : { *(.debug_loc) }

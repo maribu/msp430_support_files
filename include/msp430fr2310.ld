@@ -33,7 +33,7 @@
 /* This file supports MSP430FR2310 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.188 */
+/* Version: 1.191 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -44,7 +44,8 @@ MEMORY {
   RAM              : ORIGIN = 0x2000, LENGTH = 0x0400
   INFOMEM          : ORIGIN = 0xFFFF, LENGTH = 0x0000
   ROM (rx)         : ORIGIN = 0xF800, LENGTH = 0x0780 /* END=0xFF7F, size 1920 */
-
+  JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
+  BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004
   VECT0           : ORIGIN = 0xFF88, LENGTH = 0x0002
   VECT1           : ORIGIN = 0xFF8A, LENGTH = 0x0002
   VECT2           : ORIGIN = 0xFF8C, LENGTH = 0x0002
@@ -109,6 +110,9 @@ MEMORY {
 
 SECTIONS
 {
+  .jtagsignature      : {} > JTAGSIGNATURE
+  .bslsignature       : {} > BSLSIGNATURE
+
   __interrupt_vector_0   : { KEEP (*(__interrupt_vector_0  )) } > VECT0
   __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1  )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2  )) } > VECT2
@@ -169,7 +173,6 @@ SECTIONS
   __interrupt_vector_57  : { KEEP (*(__interrupt_vector_57)) KEEP (*(__interrupt_vector_unmi)) } > VECT57
   __interrupt_vector_58  : { KEEP (*(__interrupt_vector_58)) KEEP (*(__interrupt_vector_sysnmi)) } > VECT58
   __reset_vector         : { KEEP (*(__interrupt_vector_59)) KEEP (*(__interrupt_vector_reset)) KEEP (*(.resetvec)) } > RESETVEC
-
 
   .rodata :
   {
@@ -375,7 +378,7 @@ SECTIONS
 
   /* The rest are all not normally part of the runtime image.  */
 
-  .MP430.attributes 0 :
+  .MSP430.attributes 0 :
   {
     KEEP (*(.MSP430.attributes))
     KEEP (*(.gnu.attributes))

@@ -55,7 +55,7 @@
 #ifndef __msp430x41x2
 #define __msp430x41x2
 
-#define __MSP430_HEADER_VERSION__ 1188
+#define __MSP430_HEADER_VERSION__ 1191
 
 #ifdef __cplusplus
 extern "C" {
@@ -708,6 +708,9 @@ sfr_b(LCDM20);                                /* LCD Memory 20 */
 #define __MSP430_HAS_PORT1__                  /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT2__                  /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P1SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL__                  /* Define for DriverLib */
+
 sfr_b(P1IN);                                  /* Port 1 Input */
 sfr_b(P1OUT);                                 /* Port 1 Output */
 sfr_b(P1DIR);                                 /* Port 1 Direction */
@@ -730,6 +733,9 @@ sfr_b(P2SEL);                                 /* Port 2 Selection */
 #define __MSP430_HAS_PORT3__                  /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT4__                  /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P3SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P4SEL__                  /* Define for DriverLib */
+
 sfr_b(P3IN);                                  /* Port 3 Input */
 sfr_b(P3OUT);                                 /* Port 3 Output */
 sfr_b(P3DIR);                                 /* Port 3 Direction */
@@ -746,6 +752,9 @@ sfr_b(P4SEL);                                 /* Port 4 Selection */
 #define __MSP430_HAS_PORT5__                  /* Definition to show that Module is available */
 #define __MSP430_HAS_PORT6__                  /* Definition to show that Module is available */
 
+#define __MSP430_HAS_P5SEL__                  /* Define for DriverLib */
+#define __MSP430_HAS_P6SEL__                  /* Define for DriverLib */
+
 sfr_b(P5IN);                                  /* Port 5 Input */
 sfr_b(P5OUT);                                 /* Port 5 Output */
 sfr_b(P5DIR);                                 /* Port 5 Direction */
@@ -760,6 +769,8 @@ sfr_b(P6SEL);                                 /* Port 6 Selection */
 * DIGITAL I/O Port7
 ************************************************************/
 #define __MSP430_HAS_PORT7__                  /* Definition to show that Module is available */
+
+#define __MSP430_HAS_P7SEL__                  /* Define for DriverLib */
 
 sfr_b(P7IN);                                  /* Port 7 Input */
 sfr_b(P7OUT);                                 /* Port 7 Output */
