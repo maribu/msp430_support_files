@@ -48,7 +48,9 @@
 #ifndef __msp430FR2XX_FR4XXGENERIC
 #define __msp430FR2XX_FR4XXGENERIC
 
-#define __MSP430_HEADER_VERSION__ 1194
+#define __MSP430_HAS_MSP430XV2_CPU__                /* Definition to show that it has MSP430XV2 CPU */
+
+#define __MSP430_HEADER_VERSION__ 1198
 
 #ifdef __cplusplus
 extern "C" {
@@ -116,6 +118,8 @@ extern "C" {
 #define LPM3_bits              (SCG1+SCG0+CPUOFF)
 #define LPM4_bits              (SCG1+SCG0+OSCOFF+CPUOFF)
 
+#include "in430.h"
+
 #define LPM0      __bis_SR_register(LPM0_bits)         /* Enter Low Power Mode 0 */
 #define LPM0_EXIT __bic_SR_register_on_exit(LPM0_bits) /* Exit Low Power Mode 0 */
 #define LPM1      __bis_SR_register(LPM1_bits)         /* Enter Low Power Mode 1 */
@@ -127,13 +131,6 @@ extern "C" {
 #define LPM4      __bis_SR_register(LPM4_bits)         /* Enter Low Power Mode 4 */
 #define LPM4_EXIT __bic_SR_register_on_exit(LPM4_bits) /* Exit Low Power Mode 4 */
 #endif /* End #defines for C */
-
-/************************************************************
-* CPU
-************************************************************/
-#define __MSP430_HAS_MSP430XV2_CPU__                /* Definition to show that it has MSP430XV2 CPU */
-
-#include "in430.h"
 
 #if defined(__MSP430_HAS_T0A2__) || defined(__MSP430_HAS_T1A2__) || defined(__MSP430_HAS_T2A2__) || defined(__MSP430_HAS_T3A2__) \
  || defined(__MSP430_HAS_T0A3__) || defined(__MSP430_HAS_T1A3__) || defined(__MSP430_HAS_T2A3__) || defined(__MSP430_HAS_T3A3__) \
@@ -273,6 +270,7 @@ extern "C" {
 #define ADCSHS0_H              (0x0004)       /* ADC Sample/Hold Source 0 */
 #define ADCSHS1_H              (0x0008)       /* ADC Sample/Hold Source 1 */
 
+#define ADCCONSEQ              (0x0006)       /* ADC Conversion Sequence Select */
 #define ADCCONSEQ_0            (0x0000)       /* ADC Conversion Sequence Select: 0 */
 #define ADCCONSEQ_1            (0x0002)       /* ADC Conversion Sequence Select: 1 */
 #define ADCCONSEQ_2            (0x0004)       /* ADC Conversion Sequence Select: 2 */
@@ -300,18 +298,28 @@ extern "C" {
 /* ADCCTL2 Control Bits */
 #define ADCSR                  (0x0004)       /* ADC Sampling Rate */
 #define ADCDF                  (0x0008)       /* ADC Data Format */
-#define ADCRES                 (0x0010)       /* ADC Resolution Bit */
+#define ADCRES0                (0x0010)       /* ADC Resolution */
+#define ADCRES1                (0x0020)       /* ADC Resolution */
 #define ADCPDIV0               (0x0100)       /* ADC predivider Bit: 0 */
 #define ADCPDIV1               (0x0200)       /* ADC predivider Bit: 1 */
 
 /* ADCCTL2 Control Bits */
 #define ADCSR_L                (0x0004)       /* ADC Sampling Rate */
 #define ADCDF_L                (0x0008)       /* ADC Data Format */
-#define ADCRES_L               (0x0010)       /* ADC Resolution Bit */
+#define ADCRES0_L              (0x0010)       /* ADC Resolution */
+#define ADCRES1_L              (0x0020)       /* ADC Resolution */
 
 /* ADCCTL2 Control Bits */
 #define ADCPDIV0_H             (0x0001)       /* ADC predivider Bit: 0 */
 #define ADCPDIV1_H             (0x0002)       /* ADC predivider Bit: 1 */
+
+#define ADCRES_0               (0x0000)       /* 8 bit */
+#define ADCRES_1               (0x0010)       /* 10 bit */
+#define ADCRES_2               (0x0020)       /* Reserved */
+#define ADCRES_3               (0x0030)       /* Reserved */
+
+#define ADCRES                 (0x0010)       /* Legacy define */
+#define ADCRES_L               (0x0010)       /* Legacy define */
 
 #define ADCPDIV_0              (0x0000)       /* ADC predivider /1 */
 #define ADCPDIV_1              (0x0100)       /* ADC predivider /2 */

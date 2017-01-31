@@ -1,8 +1,16 @@
 ==========================================================================================
 *                         Header and Support Files History:                              *
 ==========================================================================================
-Version: 1.194
-
+Build 1.198 - 22.11.2016
+==========================================================================================
+18.11.2016   Added missing ADCRES control bits for FR4xx/FR2xx devices
+04.10.2016   Fixed offset definitions for certain registers in modules DIO and RTC
+04.10.2016   Removed duplicate and invalid defines in header files for newer devices
+04.10.2016   Fixed comment format in all header files for newer devices
+26.09.2016   Moved CPU architecture define in header to account for in430.h dependencies
+==========================================================================================
+Build 1.194 - 27.09.2016
+==========================================================================================
 26.09.2016   Updated in430.h for GCC and changed include order in GCC headers accordingly
 ==========================================================================================
 release Package 19.09.2016

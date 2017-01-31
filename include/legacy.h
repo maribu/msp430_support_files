@@ -415,6 +415,56 @@
 
 #ifdef __MSP430_HAS_ECOMP0__
 #define ECOMP_BASE              ECOMP0_BASE
+
+#ifdef CP0CTL0
+#define CPCTL0                  CP0CTL0
+#define CPCTL0_L                CP0CTL0_L
+#define CPCTL0_H                CP0CTL0_H
+#define OFS_CPCTL0              OFS_CP0CTL0
+#define OFS_CPCTL0_L            OFS_CP0CTL0
+#define OFS_CPCTL0_H            OFS_CP0CTL0+1
+#endif
+#ifdef CP0CTL1
+#define CPCTL1                  CP0CTL1
+#define CPCTL1_L                CP0CTL1_L
+#define CPCTL1_H                CP0CTL1_H
+#define OFS_CPCTL1              OFS_CP0CTL1
+#define OFS_CPCTL1_L            OFS_CP0CTL1
+#define OFS_CPCTL1_H            OFS_CP0CTL1+1
+#endif
+#ifdef CP0INT
+#define CPINT                   CP0INT
+#define CPINT_L                 CP0INT_L
+#define CPINT_H                 CP0INT_H
+#define OFS_CPINT               OFS_CP0INT
+#define OFS_CPINT_L             OFS_CP0INT
+#define OFS_CPINT_H             OFS_CP0INT+1
+#endif
+#ifdef CP0IV
+#define CPIV                    CP0IV
+#define CPIV_L                  CP0IV_L
+#define CPIV_H                  CP0IV_H
+#define OFS_CPIV                OFS_CP0IV
+#define OFS_CPIV_L              OFS_CP0IV_L
+#define OFS_CPIV_H              OFS_CP0IV+1
+#endif
+#ifdef CP0DACCTL
+#define CPDACCTL                CP0DACCTL
+#define CPDACCTL_L              CP0DACCTL_L
+#define CPDACCTL_H              CP0DACCTL_H
+#define OFS_CPDACCTL            OFS_CP0DACCTL
+#define OFS_CPDACCTL_L          OFS_CP0DACCTL
+#define OFS_CPDACCTL_H          OFS_CP0DACCTL+1
+#endif
+#ifdef CP0DACDATA
+#define CPDACDATA               CP0DACDATA
+#define CPDACDATA_L             CP0DACDATA_L
+#define CPDACDATA_H             CP0DACDATA_H
+#define OFS_CPDACDATA           OFS_CP0DACDATA
+#define OFS_CPDACDATA_L         OFS_CP0DACDATA
+#define OFS_CPDACDATA_H         OFS_CP0DACDATA+1
+#endif
+
 #endif
 
 /************************************************************
@@ -431,6 +481,33 @@
 #define FWPW                    FRCTLPW
 #define FRPW                    (0x9600)       /* FRAM password returned by read */
 #define FXPW                    (0x3300)       /* for use with XOR instruction */
+
+#endif
+
+/************************************************************
+* LCD_C
+************************************************************/
+
+#ifdef __MSP430_HAS_LCD_C__
+
+#define OFS_LCDBM1              OFS_LCDM33_LCDBM1
+#define OFS_LCDBM2              OFS_LCDM34_LCDBM2
+#define OFS_LCDBM3              OFS_LCDM35_LCDBM3
+#define OFS_LCDBM4              OFS_LCDM36_LCDBM4
+#define OFS_LCDBM5              OFS_LCDM37_LCDBM5
+#define OFS_LCDBM6              OFS_LCDM38_LCDBM6
+#define OFS_LCDBM7              OFS_LCDM39_LCDBM7
+#define OFS_LCDBM8              OFS_LCDM40_LCDBM8
+#define OFS_LCDBM9              OFS_LCDM41_LCDBM9
+#define OFS_LCDBM10             OFS_LCDM42_LCDBM10
+#define OFS_LCDBM11             OFS_LCDM43_LCDBM11
+#define OFS_LCDBM12             OFS_LCDM44_LCDBM12
+#define OFS_LCDBM13             OFS_LCDM45_LCDBM13
+#define OFS_LCDBM14             OFS_LCDM46_LCDBM14
+#define OFS_LCDBM15             OFS_LCDM47_LCDBM15
+#define OFS_LCDBM16             OFS_LCDM48_LCDBM16
+#define OFS_LCDBM17             OFS_LCDM49_LCDBM17
+#define OFS_LCDBM18             OFS_LCDM50_LCDBM18
 
 #endif
 
@@ -1540,7 +1617,7 @@
 #define TB1IV_TB1CCR2           TBIV__TBCCR2
 #define TB1IV_TB1IFG            TBIV__TBIFG
 #define TB1IV_TBCCR1            TBIV__TBCCR1
-#define TB1IV_TBCCR2            TBIV__TBCCR1
+#define TB1IV_TBCCR2            TBIV__TBCCR2
 #define TB1IV_TBIFG             TBIV__TBIFG
 
 #endif

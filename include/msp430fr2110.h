@@ -44,7 +44,12 @@
 #ifndef __MSP430FR2110
 #define __MSP430FR2110
 
-#define __MSP430_HEADER_VERSION__ 1194
+#define __MSP430_HEADER_VERSION__ 1198
+
+#define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
+#define __MSP430FR2XX_4XX_FAMILY__
+
+#include "in430.h"
 
 #define __MSP430_TI_HEADERS__
 
@@ -121,15 +126,6 @@ extern "C" {
 #define LPM4      __bis_SR_register(LPM4_bits)         /* Enter Low Power Mode 4 */
 #define LPM4_EXIT __bic_SR_register_on_exit(LPM4_bits) /* Exit Low Power Mode 4 */
 #endif /* End #defines for C */
-
-/************************************************************
-* CPU
-************************************************************/
-
-#define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
-#define __MSP430FR2XX_4XX_FAMILY__
-
-#include "in430.h"
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -358,12 +354,12 @@ sfr_b(ADCIV_H);
 /* ADCCTL2 Control Bits */
 #define ADCDF                            (0x0008)        /* data read-back format */
 #define ADCDF_L                          (0x0008)
-#define ADCDF_0                          (0x0000)        /* Binary unsigned. Theoretically the analog input voltage ?V(REF)
-                                                             results in  0000h, the analog input voltage +V(REF) results 
-                                                            in 03FFh. */
+#define ADCDF_0                          (0x0000)        /* Binary unsigned. Theoretically the analog input voltage V(REF)
+                                                            results in 0000h, the analog input voltage +V(REF) results in 
+                                                            03FFh. */
 #define ADCDF_1                          (0x0008)        /* Signed binary (2s complement), left aligned. Theoretically the
-                                                             analog input  voltage ?V(REF) results in 8000h, the analog 
-                                                            input voltage +V(REF) results in  7FC0h. */
+                                                            analog input voltage V(REF) results in 8000h, the analog input
+                                                            voltage +V(REF) results in 7FC0h. */
 #define ADCDF_1_L                        (0x0008)
 #define ADCRES                           (0x0030)        /* resolution */
 #define ADCRES_L                         (0x0030)
@@ -662,8 +658,6 @@ sfr_b(ADCIV_H);
 #define ADCTOVIFG_1_L                    (0x0020)
 
 /* ADCIV Control Bits */
-#define ADCTOVIFG                        (0x0020)        /* */
-#define ADCTOVIFG_L                      (0x0020)
 #define ADCIV0                           (0x0001)        /* interrupt vector value */
 #define ADCIV0_L                         (0x0001)
 #define ADCIV1                           (0x0002)        /* interrupt vector value */
@@ -713,7 +707,7 @@ sfr_b(ADCIV_H);
                                                             ADCINIFG */
 #define ADCIV_10_L                       (0x000a)
 #define ADCIV_12                         (0x000c)        /* Interrupt Source: ADC memory Interrupt flag; Interrupt Flag: 
-                                                            ADCIFG0;  Interrupt Priority: Lowest */
+                                                            ADCIFG0; Interrupt Priority: Lowest */
 #define ADCIV_12_L                       (0x000c)
 #define ADCIV__NONE                      (0x0000)        /* No interrupt pending */
 #define ADCIV__ADCOVIFG                  (0x0002)        /* Interrupt Source: ADCMEM0 overflow; Interrupt Flag: ADCOVIFG; 
@@ -732,7 +726,7 @@ sfr_b(ADCIV_H);
                                                             ADCINIFG */
 #define ADCIV__ADCINIFG_L                (0x000a)
 #define ADCIV__ADCIFG0                   (0x000c)        /* Interrupt Source: ADC memory Interrupt flag; Interrupt Flag: 
-                                                            ADCIFG0;  Interrupt Priority: Lowest */
+                                                            ADCIFG0; Interrupt Priority: Lowest */
 #define ADCIV__ADCIFG0_L                 (0x000c)
 
 
@@ -1191,31 +1185,31 @@ sfr_b(CSCTL8_H);
 #define FLLD1_H                          (0x0020)
 #define FLLD2                            (0x4000)        /* */
 #define FLLD2_H                          (0x0040)
-#define FLLD_0                           (0x0000)        /* fDCOCLK ÷ 1 */
-#define FLLD_1                           (0x1000)        /* fDCOCLK ÷ 2 */
+#define FLLD_0                           (0x0000)        /* fDCOCLK / 1 */
+#define FLLD_1                           (0x1000)        /* fDCOCLK / 2 */
 #define FLLD_1_H                         (0x0010)
-#define FLLD_2                           (0x2000)        /* fDCOCLK ÷ 4 */
+#define FLLD_2                           (0x2000)        /* fDCOCLK / 4 */
 #define FLLD_2_H                         (0x0020)
-#define FLLD_3                           (0x3000)        /* fDCOCLK ÷ 8 */
+#define FLLD_3                           (0x3000)        /* fDCOCLK / 8 */
 #define FLLD_3_H                         (0x0030)
-#define FLLD_4                           (0x4000)        /* fDCOCLK ÷ 16 */
+#define FLLD_4                           (0x4000)        /* fDCOCLK / 16 */
 #define FLLD_4_H                         (0x0040)
-#define FLLD_5                           (0x5000)        /* fDCOCLK ÷ 32 */
+#define FLLD_5                           (0x5000)        /* fDCOCLK / 32 */
 #define FLLD_5_H                         (0x0050)
 #define FLLD_6                           (0x6000)        /* Reserved for future use */
 #define FLLD_6_H                         (0x0060)
 #define FLLD_7                           (0x7000)        /* Reserved for future use */
 #define FLLD_7_H                         (0x0070)
-#define FLLD__1                          (0x0000)        /* fDCOCLK ÷ 1 */
-#define FLLD__2                          (0x1000)        /* fDCOCLK ÷ 2 */
+#define FLLD__1                          (0x0000)        /* fDCOCLK / 1 */
+#define FLLD__2                          (0x1000)        /* fDCOCLK / 2 */
 #define FLLD__2_H                        (0x0010)
-#define FLLD__4                          (0x2000)        /* fDCOCLK ÷ 4 */
+#define FLLD__4                          (0x2000)        /* fDCOCLK / 4 */
 #define FLLD__4_H                        (0x0020)
-#define FLLD__8                          (0x3000)        /* fDCOCLK ÷ 8 */
+#define FLLD__8                          (0x3000)        /* fDCOCLK / 8 */
 #define FLLD__8_H                        (0x0030)
-#define FLLD__16                         (0x4000)        /* fDCOCLK ÷ 16 */
+#define FLLD__16                         (0x4000)        /* fDCOCLK / 16 */
 #define FLLD__16_H                       (0x0040)
-#define FLLD__32                         (0x5000)        /* fDCOCLK ÷ 32 */
+#define FLLD__32                         (0x5000)        /* fDCOCLK / 32 */
 #define FLLD__32_H                       (0x0050)
 
 /* CSCTL3 Control Bits */
@@ -1227,31 +1221,31 @@ sfr_b(CSCTL8_H);
 #define FLLREFDIV1_L                     (0x0002)
 #define FLLREFDIV2                       (0x0004)        /* */
 #define FLLREFDIV2_L                     (0x0004)
-#define FLLREFDIV_0                      (0x0000)        /* fFLLREFCLK ÷ 1 */
-#define FLLREFDIV_1                      (0x0001)        /* fFLLREFCLK ÷ 32 */
+#define FLLREFDIV_0                      (0x0000)        /* fFLLREFCLK / 1 */
+#define FLLREFDIV_1                      (0x0001)        /* fFLLREFCLK / 32 */
 #define FLLREFDIV_1_L                    (0x0001)
-#define FLLREFDIV_2                      (0x0002)        /* fFLLREFCLK ÷ 64 */
+#define FLLREFDIV_2                      (0x0002)        /* fFLLREFCLK / 64 */
 #define FLLREFDIV_2_L                    (0x0002)
-#define FLLREFDIV_3                      (0x0003)        /* fFLLREFCLK ÷ 128 */
+#define FLLREFDIV_3                      (0x0003)        /* fFLLREFCLK / 128 */
 #define FLLREFDIV_3_L                    (0x0003)
-#define FLLREFDIV_4                      (0x0004)        /* fFLLREFCLK ÷ 256 */
+#define FLLREFDIV_4                      (0x0004)        /* fFLLREFCLK / 256 */
 #define FLLREFDIV_4_L                    (0x0004)
-#define FLLREFDIV_5                      (0x0005)        /* fFLLREFCLK ÷ 512 */
+#define FLLREFDIV_5                      (0x0005)        /* fFLLREFCLK / 512 */
 #define FLLREFDIV_5_L                    (0x0005)
 #define FLLREFDIV_6                      (0x0006)        /* Reserved for future use */
 #define FLLREFDIV_6_L                    (0x0006)
 #define FLLREFDIV_7                      (0x0007)        /* Reserved for future use */
 #define FLLREFDIV_7_L                    (0x0007)
-#define FLLREFDIV__1                     (0x0000)        /* fFLLREFCLK ÷ 1 */
-#define FLLREFDIV__32                    (0x0001)        /* fFLLREFCLK ÷ 32 */
+#define FLLREFDIV__1                     (0x0000)        /* fFLLREFCLK / 1 */
+#define FLLREFDIV__32                    (0x0001)        /* fFLLREFCLK / 32 */
 #define FLLREFDIV__32_L                  (0x0001)
-#define FLLREFDIV__64                    (0x0002)        /* fFLLREFCLK ÷ 64 */
+#define FLLREFDIV__64                    (0x0002)        /* fFLLREFCLK / 64 */
 #define FLLREFDIV__64_L                  (0x0002)
-#define FLLREFDIV__128                   (0x0003)        /* fFLLREFCLK ÷ 128 */
+#define FLLREFDIV__128                   (0x0003)        /* fFLLREFCLK / 128 */
 #define FLLREFDIV__128_L                 (0x0003)
-#define FLLREFDIV__256                   (0x0004)        /* fFLLREFCLK ÷ 256 */
+#define FLLREFDIV__256                   (0x0004)        /* fFLLREFCLK / 256 */
 #define FLLREFDIV__256_L                 (0x0004)
-#define FLLREFDIV__512                   (0x0005)        /* fFLLREFCLK ÷ 512 */
+#define FLLREFDIV__512                   (0x0005)        /* fFLLREFCLK / 512 */
 #define FLLREFDIV__512_L                 (0x0005)
 #define SELREF                           (0x0030)        /* */
 #define SELREF_L                         (0x0030)
@@ -1384,9 +1378,9 @@ sfr_b(CSCTL8_H);
 #define XT1AUTOOFF                       (0x0001)        /* */
 #define XT1AUTOOFF_L                     (0x0001)
 #define XT1AUTOOFF_0                     (0x0000)        /* XT1 is on if XT1 is selected by the port selection and XT1 is 
-                                                            not in bypass  mode of operation. */
+                                                            not in bypass mode of operation. */
 #define XT1AUTOOFF_1                     (0x0001)        /* XT1 is off if it is not used as a source for ACLK, MCLK, or 
-                                                            SMCLK or is not  used as a reference source required for FLL 
+                                                            SMCLK or is not used as a reference source required for FLL 
                                                             operation. */
 #define XT1AUTOOFF_1_L                   (0x0001)
 #define XT1AGCOFF                        (0x0002)        /* */
@@ -1532,7 +1526,7 @@ sfr_b(CSCTL8_H);
 #define FLLUNLOCKHIS1                    (0x0800)        /* */
 #define FLLUNLOCKHIS1_H                  (0x0008)
 #define FLLUNLOCKHIS_0                   (0x0000)        /* FLL is locked. No unlock situation has been detected since the
-                                                            last reset  of these bits. */
+                                                            last reset of these bits. */
 #define FLLUNLOCKHIS_1                   (0x0400)        /* DCOCLK has been too slow since the bits were cleared. */
 #define FLLUNLOCKHIS_1_H                 (0x0004)
 #define FLLUNLOCKHIS_2                   (0x0800)        /* DCOCLK has been too fast since the bits were cleared. */
@@ -1756,25 +1750,25 @@ sfr_b(P2IFG);                                 /* Port 2 Interrupt Flag */
 #define OFS_PJSELC_L                     OFS_PJSELC
 #define OFS_PJSELC_H                     OFS_PJSELC+1
 #define OFS_P1IN                         (0x0000)
-#define OFS_P2IN                         (0x0000)
-#define OFS_P2OUT                        (0x0002)
+#define OFS_P2IN                         (0x0001)
+#define OFS_P2OUT                        (0x0003)
 #define OFS_P1OUT                        (0x0002)
 #define OFS_P1DIR                        (0x0004)
-#define OFS_P2DIR                        (0x0004)
+#define OFS_P2DIR                        (0x0005)
 #define OFS_P1REN                        (0x0006)
-#define OFS_P2REN                        (0x0006)
+#define OFS_P2REN                        (0x0007)
 #define OFS_P1SEL0                       (0x000A)
-#define OFS_P2SEL0                       (0x000A)
+#define OFS_P2SEL0                       (0x000B)
 #define OFS_P1SEL1                       (0x000C)
-#define OFS_P2SEL1                       (0x000C)
+#define OFS_P2SEL1                       (0x000D)
 #define OFS_P1SELC                       (0x0016)
-#define OFS_P2SELC                       (0x0016)
+#define OFS_P2SELC                       (0x0017)
 #define OFS_P1IES                        (0x0018)
-#define OFS_P2IES                        (0x0018)
+#define OFS_P2IES                        (0x0019)
 #define OFS_P1IE                         (0x001A)
-#define OFS_P2IE                         (0x001A)
+#define OFS_P2IE                         (0x001B)
 #define OFS_P1IFG                        (0x001C)
-#define OFS_P2IFG                        (0x001C)
+#define OFS_P2IFG                        (0x001D)
 
 /* DIO Control Bits */
 
@@ -1968,28 +1962,28 @@ sfr_b(GCCTL1_H);
 #define UBDIE                            (0x0040)        /* Enable NMI event for the uncorrectable bit error detection 
                                                             flag (UBDIFG) */
 #define UBDIE_L                          (0x0040)
-#define UBDIE_0                          (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). */
-#define UBDIE_1                          (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
+#define UBDIE_0                          (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). */
+#define UBDIE_1                          (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
 #define UBDIE_1_L                        (0x0040)
-#define UBDIE__UBDIE_0                   (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). */
-#define UBDIE__UBDIE_1                   (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
+#define UBDIE__UBDIE_0                   (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). */
+#define UBDIE__UBDIE_1                   (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
 #define UBDIE__UBDIE_1_L                 (0x0040)
-#define CBDIE                            (0x0020)        /* Enable NMI event for the correctable bit error detection flag (
-                                                            CBDIFG) */
+#define CBDIE                            (0x0020)        /* Enable NMI event for the correctable bit error detection flag 
+                                                            (CBDIFG) */
 #define CBDIE_L                          (0x0020)
-#define CBDIE_0                          (0x0000)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). */
-#define CBDIE_1                          (0x0020)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). Generates vector in SYSSNIV. */
+#define CBDIE_0                          (0x0000)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). */
+#define CBDIE_1                          (0x0020)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). Generates vector in SYSSNIV. */
 #define CBDIE_1_L                        (0x0020)
-#define CBDIE__CBDIE_0                   (0x0000)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). */
-#define CBDIE__CBDIE_1                   (0x0020)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). Generates vector in SYSSNIV. */
+#define CBDIE__CBDIE_0                   (0x0000)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). */
+#define CBDIE__CBDIE_1                   (0x0020)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). Generates vector in SYSSNIV. */
 #define CBDIE__CBDIE_1_L                 (0x0020)
 #define FRPWR                            (0x0004)        /* FRAM Memory Power Control Request */
 #define FRPWR_L                          (0x0004)
@@ -2198,9 +2192,9 @@ sfr_b(PM5CTL0_H);
 #define LPM5SM                           (0x0020)        /* */
 #define LPM5SM_L                         (0x0020)
 #define LPM5SM_0                         (0x0000)        /* Automatic mode for LPM3.5 switch that the switch is fully 
-                                                            handled by the  circuitry during mode switch. */
+                                                            handled by the circuitry during mode switch. */
 #define LPM5SM_1                         (0x0020)        /* Manual mode for LPM3.5 switch that the switch is specified by 
-                                                            LPM5SW bit  setting in software. */
+                                                            LPM5SW bit setting in software. */
 #define LPM5SM_1_L                       (0x0020)
 
 
@@ -2256,8 +2250,8 @@ sfr_b(RTCCNT_H);
 #define RTCSR_L                          (0x0040)
 #define RTCSR_0                          (0x0000)        /* Write 0 has no effect */
 #define RTCSR_1                          (0x0040)        /* Write 1 to this bit clears the counter value and reloads the 
-                                                            shadow register  value from the modulo register at the next 
-                                                            tick of the selected source clock. No  overflow event or 
+                                                            shadow register value from the modulo register at the next 
+                                                            tick of the selected source clock. No overflow event or 
                                                             interrupt is generated. */
 #define RTCSR_1_L                        (0x0040)
 #define RTCPS                            (0x0700)        /* */
@@ -2320,8 +2314,6 @@ sfr_b(RTCCNT_H);
 #define RTCSS__VLOCLK_H                  (0x0030)
 
 /* RTCIV Control Bits */
-#define RTCSS                            (0x3000)        /* */
-#define RTCSS_H                          (0x0030)
 #define RTCIV0                           (0x0001)        /* Real-time clock interrupt vector value */
 #define RTCIV0_L                         (0x0001)
 #define RTCIV1                           (0x0002)        /* Real-time clock interrupt vector value */
@@ -2472,10 +2464,10 @@ sfr_b(SFRRPCR_H);
                                                             automatically when both JMBI0 and JMBI1 have been read by the 
                                                             CPU. This bit is also cleared when the associated vector in 
                                                             SYSUNIV has been read */
-#define JMBINIFG_1                       (0x0040)        /* Interrupt pending. A message is waiting in the JMBIN registers.
-                                                             In 16-bit mode (JMBMODE = 0) when JMBI0 has been written by 
-                                                            the JTAG module. In 32-bit mode (JMBMODE = 1) when JMBI0 and 
-                                                            JMBI1 have been written by the JTAG module. */
+#define JMBINIFG_1                       (0x0040)        /* Interrupt pending. A message is waiting in the JMBIN 
+                                                            registers. In 16-bit mode (JMBMODE = 0) when JMBI0 has been 
+                                                            written by the JTAG module. In 32-bit mode (JMBMODE = 1) when 
+                                                            JMBI0 and JMBI1 have been written by the JTAG module. */
 #define JMBINIFG_1_L                     (0x0040)
 #define JMBOUTIFG                        (0x0080)        /* JTAG mailbox output interrupt flag */
 #define JMBOUTIFG_L                      (0x0080)
@@ -2488,9 +2480,10 @@ sfr_b(SFRRPCR_H);
                                                             associated vector in SYSUNIV has been read. */
 #define JMBOUTIFG_1                      (0x0080)        /* Interrupt pending. JMBO registers are ready for new messages. 
                                                             In 16-bit mode (JMBMODE = 0), JMBO0 has been received by the 
-                                                            JTAG module and is ready for a new message from the CPU. In 32-
-                                                            bit mode (JMBMODE = 1), JMBO0 and JMBO1 have been received by 
-                                                            the JTAG module and are ready for new messages from the CPU. */
+                                                            JTAG module and is ready for a new message from the CPU. In 
+                                                            32-bit mode (JMBMODE = 1), JMBO0 and JMBO1 have been received 
+                                                            by the JTAG module and are ready for new messages from the 
+                                                            CPU. */
 #define JMBOUTIFG_1_L                    (0x0080)
 
 /* SFRRPCR Control Bits */
@@ -2667,7 +2660,7 @@ sfr_b(SYSCFG3_H);
 #define SYSBSLOFF_H                      (0x0040)
 #define SYSBSLOFF_0                      (0x0000)        /* BSL memory is addressed when this area is read. */
 #define SYSBSLOFF_1                      (0x4000)        /* BSL memory behaves like vacant memory. Reads cause 3FFFh to be
-                                                            read.  Fetches cause JMP $ to be executed. */
+                                                            read. Fetches cause JMP $ to be executed. */
 #define SYSBSLOFF_1_H                    (0x0040)
 #define SYSBSLPE                         (0x8000)        /* */
 #define SYSBSLPE_H                       (0x0080)
@@ -3223,9 +3216,10 @@ sfr_b(TB0IV_H);
 #define TBCLGRP1                         (0x4000)        /* TBxCLn group */
 #define TBCLGRP1_H                       (0x0040)
 #define TBCLGRP_0                        (0x0000)        /* Each TBxCLn latch loads independently */
-#define TBCLGRP_1                        (0x2000)        /* TBxCL1+TBxCL2 (TBxCCR1 CLLD bits control the update); TBxCL3+
-                                                            TBxCL4 (TBxCCR3 CLLD bits control the update); TBxCL5+TBxCL6 (
-                                                            TBxCCR5 CLLD bits control the update); TBxCL0 independent */
+#define TBCLGRP_1                        (0x2000)        /* TBxCL1+TBxCL2 (TBxCCR1 CLLD bits control the update); 
+                                                            TBxCL3+TBxCL4 (TBxCCR3 CLLD bits control the update); 
+                                                            TBxCL5+TBxCL6 (TBxCCR5 CLLD bits control the update); TBxCL0 
+                                                            independent */
 #define TBCLGRP_1_H                      (0x0020)
 #define TBCLGRP_2                        (0x4000)        /* TBxCL1+TBxCL2+TBxCL3 (TBxCCR1 CLLD bits control the update); 
                                                             TBxCL4+TBxCL5+TBxCL6 (TBxCCR4 CLLD bits control the update); 
@@ -3302,8 +3296,8 @@ sfr_b(TB0IV_H);
 #define CLLD_1                           (0x0200)        /* TBxCLn loads when TBxR counts to 0 */
 #define CLLD_1_H                         (0x0002)
 #define CLLD_2                           (0x0400)        /* TBxCLn loads when TBxR counts to 0 (up or continuous mode). 
-                                                            TBxCLn loads when TBxR counts to TBxCL0 or to 0 (up/down mode).
- */
+                                                            TBxCLn loads when TBxR counts to TBxCL0 or to 0 (up/down 
+                                                            mode). */
 #define CLLD_2_H                         (0x0004)
 #define CLLD_3                           (0x0600)        /* TBxCLn loads when TBxR counts to TBxCLn */
 #define CLLD_3_H                         (0x0006)
@@ -3355,80 +3349,6 @@ sfr_b(TB0IV_H);
 #define CM__FALLING_H                    (0x0080)
 #define CM__BOTH                         (0xc000)        /* Capture on both rising and falling edges */
 #define CM__BOTH_H                       (0x00c0)
-
-/* TB0R Control Bits */
-#define TBXR                             (0xffff)        /* Timer_B count register */
-#define TBXR_L                           (0x00ff)
-#define TBXR_H                           (0x00ff)
-#define TBXR0                            (0x0001)        /* Timer_B count register */
-#define TBXR0_L                          (0x0001)
-#define TBXR1                            (0x0002)        /* Timer_B count register */
-#define TBXR1_L                          (0x0002)
-#define TBXR2                            (0x0004)        /* Timer_B count register */
-#define TBXR2_L                          (0x0004)
-#define TBXR3                            (0x0008)        /* Timer_B count register */
-#define TBXR3_L                          (0x0008)
-#define TBXR4                            (0x0010)        /* Timer_B count register */
-#define TBXR4_L                          (0x0010)
-#define TBXR5                            (0x0020)        /* Timer_B count register */
-#define TBXR5_L                          (0x0020)
-#define TBXR6                            (0x0040)        /* Timer_B count register */
-#define TBXR6_L                          (0x0040)
-#define TBXR7                            (0x0080)        /* Timer_B count register */
-#define TBXR7_L                          (0x0080)
-#define TBXR8                            (0x0100)        /* Timer_B count register */
-#define TBXR8_H                          (0x0001)
-#define TBXR9                            (0x0200)        /* Timer_B count register */
-#define TBXR9_H                          (0x0002)
-#define TBXR10                           (0x0400)        /* Timer_B count register */
-#define TBXR10_H                         (0x0004)
-#define TBXR11                           (0x0800)        /* Timer_B count register */
-#define TBXR11_H                         (0x0008)
-#define TBXR12                           (0x1000)        /* Timer_B count register */
-#define TBXR12_H                         (0x0010)
-#define TBXR13                           (0x2000)        /* Timer_B count register */
-#define TBXR13_H                         (0x0020)
-#define TBXR14                           (0x4000)        /* Timer_B count register */
-#define TBXR14_H                         (0x0040)
-#define TBXR15                           (0x8000)        /* Timer_B count register */
-#define TBXR15_H                         (0x0080)
-
-/* TB0CCR Control Bits */
-#define TBXCCRN                          (0xffff)        /* Timer_B capture/compare register. */
-#define TBXCCRN_L                        (0x00ff)
-#define TBXCCRN_H                        (0x00ff)
-#define TBXCCRN0                         (0x0001)        /* Timer_B capture/compare register. */
-#define TBXCCRN0_L                       (0x0001)
-#define TBXCCRN1                         (0x0002)        /* Timer_B capture/compare register. */
-#define TBXCCRN1_L                       (0x0002)
-#define TBXCCRN2                         (0x0004)        /* Timer_B capture/compare register. */
-#define TBXCCRN2_L                       (0x0004)
-#define TBXCCRN3                         (0x0008)        /* Timer_B capture/compare register. */
-#define TBXCCRN3_L                       (0x0008)
-#define TBXCCRN4                         (0x0010)        /* Timer_B capture/compare register. */
-#define TBXCCRN4_L                       (0x0010)
-#define TBXCCRN5                         (0x0020)        /* Timer_B capture/compare register. */
-#define TBXCCRN5_L                       (0x0020)
-#define TBXCCRN6                         (0x0040)        /* Timer_B capture/compare register. */
-#define TBXCCRN6_L                       (0x0040)
-#define TBXCCRN7                         (0x0080)        /* Timer_B capture/compare register. */
-#define TBXCCRN7_L                       (0x0080)
-#define TBXCCRN8                         (0x0100)        /* Timer_B capture/compare register. */
-#define TBXCCRN8_H                       (0x0001)
-#define TBXCCRN9                         (0x0200)        /* Timer_B capture/compare register. */
-#define TBXCCRN9_H                       (0x0002)
-#define TBXCCRN10                        (0x0400)        /* Timer_B capture/compare register. */
-#define TBXCCRN10_H                      (0x0004)
-#define TBXCCRN11                        (0x0800)        /* Timer_B capture/compare register. */
-#define TBXCCRN11_H                      (0x0008)
-#define TBXCCRN12                        (0x1000)        /* Timer_B capture/compare register. */
-#define TBXCCRN12_H                      (0x0010)
-#define TBXCCRN13                        (0x2000)        /* Timer_B capture/compare register. */
-#define TBXCCRN13_H                      (0x0020)
-#define TBXCCRN14                        (0x4000)        /* Timer_B capture/compare register. */
-#define TBXCCRN14_H                      (0x0040)
-#define TBXCCRN15                        (0x8000)        /* Timer_B capture/compare register. */
-#define TBXCCRN15_H                      (0x0080)
 
 /* TB0EX0 Control Bits */
 #define TBIDEX                           (0x0007)        /* Input divider expansion */
@@ -3525,8 +3445,8 @@ sfr_b(TB0IV_H);
 #define TBIV_12                          (0x000c)        /* Interrupt Source: Capture/compare 6; Interrupt Flag: TBxCCR6 
                                                             CCIFG */
 #define TBIV_12_L                        (0x000c)
-#define TBIV_14                          (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL TBIFG;
-                                                            Interrupt Priority: Lowest */
+#define TBIV_14                          (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL 
+                                                            TBIFG; Interrupt Priority: Lowest */
 #define TBIV_14_L                        (0x000e)
 #define TBIV__NONE                       (0x0000)        /* No interrupt pending */
 #define TBIV__TBCCR1                     (0x0002)        /* Interrupt Source: Capture/compare 1; Interrupt Flag: TBxCCR1 
@@ -3547,8 +3467,8 @@ sfr_b(TB0IV_H);
 #define TBIV__TBCCR6                     (0x000c)        /* Interrupt Source: Capture/compare 6; Interrupt Flag: TBxCCR6 
                                                             CCIFG */
 #define TBIV__TBCCR6_L                   (0x000c)
-#define TBIV__TBIFG                      (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL TBIFG;
-                                                            Interrupt Priority: Lowest */
+#define TBIV__TBIFG                      (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL 
+                                                            TBIFG; Interrupt Priority: Lowest */
 #define TBIV__TBIFG_L                    (0x000e)
 
 
@@ -3856,8 +3776,6 @@ sfr_b(CPDACDATA_H);
 #define CPIIFG_1_L                       (0x0002)
 
 /* CPIV Control Bits */
-#define CPIIFG                           (0x0002)        /* Comparator output inverted interrupt flag */
-#define CPIIFG_L                         (0x0002)
 #define CPIV0                            (0x0001)        /* Comparator interrupt vector word register */
 #define CPIV0_L                          (0x0001)
 #define CPIV1                            (0x0002)        /* Comparator interrupt vector word register */
@@ -3939,131 +3857,131 @@ sfr_b(CPDACDATA_H);
 #define CPDACBUF15                       (0x0020)        /* */
 #define CPDACBUF15_L                     (0x0020)
 #define CPDACBUF1_0                      (0x0000)        /* 0v */
-#define CPDACBUF1_1                      (0x0001)        /* selected reference voltage × 1/64 */
+#define CPDACBUF1_1                      (0x0001)        /* selected reference voltage * 1/64 */
 #define CPDACBUF1_1_L                    (0x0001)
-#define CPDACBUF1_2                      (0x0002)        /* selected reference voltage × 2/64 */
+#define CPDACBUF1_2                      (0x0002)        /* selected reference voltage * 2/64 */
 #define CPDACBUF1_2_L                    (0x0002)
-#define CPDACBUF1_3                      (0x0003)        /* selected reference voltage × 3/64 */
+#define CPDACBUF1_3                      (0x0003)        /* selected reference voltage * 3/64 */
 #define CPDACBUF1_3_L                    (0x0003)
-#define CPDACBUF1_4                      (0x0004)        /* selected reference voltage × 4/64 */
+#define CPDACBUF1_4                      (0x0004)        /* selected reference voltage * 4/64 */
 #define CPDACBUF1_4_L                    (0x0004)
-#define CPDACBUF1_5                      (0x0005)        /* selected reference voltage × 5/64 */
+#define CPDACBUF1_5                      (0x0005)        /* selected reference voltage * 5/64 */
 #define CPDACBUF1_5_L                    (0x0005)
-#define CPDACBUF1_6                      (0x0006)        /* selected reference voltage × 6/64 */
+#define CPDACBUF1_6                      (0x0006)        /* selected reference voltage * 6/64 */
 #define CPDACBUF1_6_L                    (0x0006)
-#define CPDACBUF1_7                      (0x0007)        /* selected reference voltage × 7/64 */
+#define CPDACBUF1_7                      (0x0007)        /* selected reference voltage * 7/64 */
 #define CPDACBUF1_7_L                    (0x0007)
-#define CPDACBUF1_8                      (0x0008)        /* selected reference voltage × 8/64 */
+#define CPDACBUF1_8                      (0x0008)        /* selected reference voltage * 8/64 */
 #define CPDACBUF1_8_L                    (0x0008)
-#define CPDACBUF1_9                      (0x0009)        /* selected reference voltage ×9/64 */
+#define CPDACBUF1_9                      (0x0009)        /* selected reference voltage *9/64 */
 #define CPDACBUF1_9_L                    (0x0009)
-#define CPDACBUF1_10                     (0x000a)        /* selected reference voltage × 10/64 */
+#define CPDACBUF1_10                     (0x000a)        /* selected reference voltage * 10/64 */
 #define CPDACBUF1_10_L                   (0x000a)
-#define CPDACBUF1_11                     (0x000b)        /* selected reference voltage × 11/64 */
+#define CPDACBUF1_11                     (0x000b)        /* selected reference voltage * 11/64 */
 #define CPDACBUF1_11_L                   (0x000b)
-#define CPDACBUF1_12                     (0x000c)        /* selected reference voltage × 12/64 */
+#define CPDACBUF1_12                     (0x000c)        /* selected reference voltage * 12/64 */
 #define CPDACBUF1_12_L                   (0x000c)
-#define CPDACBUF1_13                     (0x000d)        /* selected reference voltage × 13/64 */
+#define CPDACBUF1_13                     (0x000d)        /* selected reference voltage * 13/64 */
 #define CPDACBUF1_13_L                   (0x000d)
-#define CPDACBUF1_14                     (0x000e)        /* selected reference voltage × 14/64 */
+#define CPDACBUF1_14                     (0x000e)        /* selected reference voltage * 14/64 */
 #define CPDACBUF1_14_L                   (0x000e)
-#define CPDACBUF1_15                     (0x000f)        /* selected reference voltage × 15/64 */
+#define CPDACBUF1_15                     (0x000f)        /* selected reference voltage * 15/64 */
 #define CPDACBUF1_15_L                   (0x000f)
-#define CPDACBUF1_16                     (0x0010)        /* selected reference voltage × 16/64 */
+#define CPDACBUF1_16                     (0x0010)        /* selected reference voltage * 16/64 */
 #define CPDACBUF1_16_L                   (0x0010)
-#define CPDACBUF1_17                     (0x0011)        /* selected reference voltage × 17/64 */
+#define CPDACBUF1_17                     (0x0011)        /* selected reference voltage * 17/64 */
 #define CPDACBUF1_17_L                   (0x0011)
-#define CPDACBUF1_18                     (0x0012)        /* selected reference voltage × 18/64 */
+#define CPDACBUF1_18                     (0x0012)        /* selected reference voltage * 18/64 */
 #define CPDACBUF1_18_L                   (0x0012)
-#define CPDACBUF1_19                     (0x0013)        /* selected reference voltage × 19/64 */
+#define CPDACBUF1_19                     (0x0013)        /* selected reference voltage * 19/64 */
 #define CPDACBUF1_19_L                   (0x0013)
-#define CPDACBUF1_20                     (0x0014)        /* selected reference voltage × 20/64 */
+#define CPDACBUF1_20                     (0x0014)        /* selected reference voltage * 20/64 */
 #define CPDACBUF1_20_L                   (0x0014)
-#define CPDACBUF1_21                     (0x0015)        /* selected reference voltage × 21/64 */
+#define CPDACBUF1_21                     (0x0015)        /* selected reference voltage * 21/64 */
 #define CPDACBUF1_21_L                   (0x0015)
-#define CPDACBUF1_22                     (0x0016)        /* selected reference voltage × 22/64 */
+#define CPDACBUF1_22                     (0x0016)        /* selected reference voltage * 22/64 */
 #define CPDACBUF1_22_L                   (0x0016)
-#define CPDACBUF1_23                     (0x0017)        /* selected reference voltage × 23/64 */
+#define CPDACBUF1_23                     (0x0017)        /* selected reference voltage * 23/64 */
 #define CPDACBUF1_23_L                   (0x0017)
-#define CPDACBUF1_24                     (0x0018)        /* selected reference voltage × 24/64 */
+#define CPDACBUF1_24                     (0x0018)        /* selected reference voltage * 24/64 */
 #define CPDACBUF1_24_L                   (0x0018)
-#define CPDACBUF1_25                     (0x0019)        /* selected reference voltage × 25/64 */
+#define CPDACBUF1_25                     (0x0019)        /* selected reference voltage * 25/64 */
 #define CPDACBUF1_25_L                   (0x0019)
-#define CPDACBUF1_26                     (0x001a)        /* selected reference voltage × 26/64 */
+#define CPDACBUF1_26                     (0x001a)        /* selected reference voltage * 26/64 */
 #define CPDACBUF1_26_L                   (0x001a)
-#define CPDACBUF1_27                     (0x001b)        /* selected reference voltage × 27/64 */
+#define CPDACBUF1_27                     (0x001b)        /* selected reference voltage * 27/64 */
 #define CPDACBUF1_27_L                   (0x001b)
-#define CPDACBUF1_28                     (0x001c)        /* selected reference voltage × 28/64 */
+#define CPDACBUF1_28                     (0x001c)        /* selected reference voltage * 28/64 */
 #define CPDACBUF1_28_L                   (0x001c)
-#define CPDACBUF1_29                     (0x001d)        /* selected reference voltage × 29/64 */
+#define CPDACBUF1_29                     (0x001d)        /* selected reference voltage * 29/64 */
 #define CPDACBUF1_29_L                   (0x001d)
-#define CPDACBUF1_30                     (0x001e)        /* selected reference voltage × 30/64 */
+#define CPDACBUF1_30                     (0x001e)        /* selected reference voltage * 30/64 */
 #define CPDACBUF1_30_L                   (0x001e)
-#define CPDACBUF1_31                     (0x001f)        /* selected reference voltage × 31/64 */
+#define CPDACBUF1_31                     (0x001f)        /* selected reference voltage * 31/64 */
 #define CPDACBUF1_31_L                   (0x001f)
-#define CPDACBUF1_32                     (0x0020)        /* selected reference voltage × 32/64 */
+#define CPDACBUF1_32                     (0x0020)        /* selected reference voltage * 32/64 */
 #define CPDACBUF1_32_L                   (0x0020)
-#define CPDACBUF1_33                     (0x0021)        /* selected reference voltage × 33/64 */
+#define CPDACBUF1_33                     (0x0021)        /* selected reference voltage * 33/64 */
 #define CPDACBUF1_33_L                   (0x0021)
-#define CPDACBUF1_34                     (0x0022)        /* selected reference voltage × 34/64 */
+#define CPDACBUF1_34                     (0x0022)        /* selected reference voltage * 34/64 */
 #define CPDACBUF1_34_L                   (0x0022)
-#define CPDACBUF1_35                     (0x0023)        /* selected reference voltage × 35/64 */
+#define CPDACBUF1_35                     (0x0023)        /* selected reference voltage * 35/64 */
 #define CPDACBUF1_35_L                   (0x0023)
-#define CPDACBUF1_36                     (0x0024)        /* selected reference voltage × 36/64 */
+#define CPDACBUF1_36                     (0x0024)        /* selected reference voltage * 36/64 */
 #define CPDACBUF1_36_L                   (0x0024)
-#define CPDACBUF1_37                     (0x0025)        /* selected reference voltage × 37/64 */
+#define CPDACBUF1_37                     (0x0025)        /* selected reference voltage * 37/64 */
 #define CPDACBUF1_37_L                   (0x0025)
-#define CPDACBUF1_38                     (0x0026)        /* selected reference voltage × 38/64 */
+#define CPDACBUF1_38                     (0x0026)        /* selected reference voltage * 38/64 */
 #define CPDACBUF1_38_L                   (0x0026)
-#define CPDACBUF1_39                     (0x0027)        /* selected reference voltage × 39/64 */
+#define CPDACBUF1_39                     (0x0027)        /* selected reference voltage * 39/64 */
 #define CPDACBUF1_39_L                   (0x0027)
-#define CPDACBUF1_40                     (0x0028)        /* selected reference voltage × 40/64 */
+#define CPDACBUF1_40                     (0x0028)        /* selected reference voltage * 40/64 */
 #define CPDACBUF1_40_L                   (0x0028)
-#define CPDACBUF1_41                     (0x0029)        /* selected reference voltage × 41/64 */
+#define CPDACBUF1_41                     (0x0029)        /* selected reference voltage * 41/64 */
 #define CPDACBUF1_41_L                   (0x0029)
-#define CPDACBUF1_42                     (0x002a)        /* selected reference voltage × 42/64 */
+#define CPDACBUF1_42                     (0x002a)        /* selected reference voltage * 42/64 */
 #define CPDACBUF1_42_L                   (0x002a)
-#define CPDACBUF1_43                     (0x002b)        /* selected reference voltage × 43/64 */
+#define CPDACBUF1_43                     (0x002b)        /* selected reference voltage * 43/64 */
 #define CPDACBUF1_43_L                   (0x002b)
-#define CPDACBUF1_44                     (0x002c)        /* selected reference voltage × 44/64 */
+#define CPDACBUF1_44                     (0x002c)        /* selected reference voltage * 44/64 */
 #define CPDACBUF1_44_L                   (0x002c)
-#define CPDACBUF1_45                     (0x002d)        /* selected reference voltage × 45/64 */
+#define CPDACBUF1_45                     (0x002d)        /* selected reference voltage * 45/64 */
 #define CPDACBUF1_45_L                   (0x002d)
-#define CPDACBUF1_46                     (0x002e)        /* selected reference voltage × 46/64 */
+#define CPDACBUF1_46                     (0x002e)        /* selected reference voltage * 46/64 */
 #define CPDACBUF1_46_L                   (0x002e)
-#define CPDACBUF1_47                     (0x002f)        /* selected reference voltage × 47/64 */
+#define CPDACBUF1_47                     (0x002f)        /* selected reference voltage * 47/64 */
 #define CPDACBUF1_47_L                   (0x002f)
-#define CPDACBUF1_48                     (0x0030)        /* selected reference voltage × 48/64 */
+#define CPDACBUF1_48                     (0x0030)        /* selected reference voltage * 48/64 */
 #define CPDACBUF1_48_L                   (0x0030)
-#define CPDACBUF1_49                     (0x0031)        /* selected reference voltage × 49/64 */
+#define CPDACBUF1_49                     (0x0031)        /* selected reference voltage * 49/64 */
 #define CPDACBUF1_49_L                   (0x0031)
-#define CPDACBUF1_50                     (0x0032)        /* selected reference voltage × 50/64 */
+#define CPDACBUF1_50                     (0x0032)        /* selected reference voltage * 50/64 */
 #define CPDACBUF1_50_L                   (0x0032)
-#define CPDACBUF1_51                     (0x0033)        /* selected reference voltage × 51/64 */
+#define CPDACBUF1_51                     (0x0033)        /* selected reference voltage * 51/64 */
 #define CPDACBUF1_51_L                   (0x0033)
-#define CPDACBUF1_52                     (0x0034)        /* selected reference voltage × 52/64 */
+#define CPDACBUF1_52                     (0x0034)        /* selected reference voltage * 52/64 */
 #define CPDACBUF1_52_L                   (0x0034)
-#define CPDACBUF1_53                     (0x0035)        /* selected reference voltage × 53/64 */
+#define CPDACBUF1_53                     (0x0035)        /* selected reference voltage * 53/64 */
 #define CPDACBUF1_53_L                   (0x0035)
-#define CPDACBUF1_54                     (0x0036)        /* selected reference voltage × 54/64 */
+#define CPDACBUF1_54                     (0x0036)        /* selected reference voltage * 54/64 */
 #define CPDACBUF1_54_L                   (0x0036)
-#define CPDACBUF1_55                     (0x0037)        /* selected reference voltage × 55/64 */
+#define CPDACBUF1_55                     (0x0037)        /* selected reference voltage * 55/64 */
 #define CPDACBUF1_55_L                   (0x0037)
-#define CPDACBUF1_56                     (0x0038)        /* selected reference voltage × 56/64 */
+#define CPDACBUF1_56                     (0x0038)        /* selected reference voltage * 56/64 */
 #define CPDACBUF1_56_L                   (0x0038)
-#define CPDACBUF1_57                     (0x0039)        /* selected reference voltage × 57/64 */
+#define CPDACBUF1_57                     (0x0039)        /* selected reference voltage * 57/64 */
 #define CPDACBUF1_57_L                   (0x0039)
-#define CPDACBUF1_58                     (0x003a)        /* selected reference voltage × 58/64 */
+#define CPDACBUF1_58                     (0x003a)        /* selected reference voltage * 58/64 */
 #define CPDACBUF1_58_L                   (0x003a)
-#define CPDACBUF1_59                     (0x003b)        /* selected reference voltage × 59/64 */
+#define CPDACBUF1_59                     (0x003b)        /* selected reference voltage * 59/64 */
 #define CPDACBUF1_59_L                   (0x003b)
-#define CPDACBUF1_60                     (0x003c)        /* selected reference voltage × 60/64 */
+#define CPDACBUF1_60                     (0x003c)        /* selected reference voltage * 60/64 */
 #define CPDACBUF1_60_L                   (0x003c)
-#define CPDACBUF1_61                     (0x003d)        /* selected reference voltage × 61/64 */
+#define CPDACBUF1_61                     (0x003d)        /* selected reference voltage * 61/64 */
 #define CPDACBUF1_61_L                   (0x003d)
-#define CPDACBUF1_62                     (0x003e)        /* selected reference voltage × 62/64 */
+#define CPDACBUF1_62                     (0x003e)        /* selected reference voltage * 62/64 */
 #define CPDACBUF1_62_L                   (0x003e)
-#define CPDACBUF1_63                     (0x003f)        /* selected reference voltage × 63/64 */
+#define CPDACBUF1_63                     (0x003f)        /* selected reference voltage * 63/64 */
 #define CPDACBUF1_63_L                   (0x003f)
 #define CPDACBUF2                        (0x3f00)        /* */
 #define CPDACBUF2_H                      (0x003f)
@@ -4080,131 +3998,131 @@ sfr_b(CPDACDATA_H);
 #define CPDACBUF25                       (0x2000)        /* */
 #define CPDACBUF25_H                     (0x0020)
 #define CPDACBUF2_0                      (0x0000)        /* 0v */
-#define CPDACBUF2_1                      (0x0100)        /* selected reference voltage × 1/64 */
+#define CPDACBUF2_1                      (0x0100)        /* selected reference voltage * 1/64 */
 #define CPDACBUF2_1_H                    (0x0001)
-#define CPDACBUF2_2                      (0x0200)        /* selected reference voltage × 2/64 */
+#define CPDACBUF2_2                      (0x0200)        /* selected reference voltage * 2/64 */
 #define CPDACBUF2_2_H                    (0x0002)
-#define CPDACBUF2_3                      (0x0300)        /* selected reference voltage × 3/64 */
+#define CPDACBUF2_3                      (0x0300)        /* selected reference voltage * 3/64 */
 #define CPDACBUF2_3_H                    (0x0003)
-#define CPDACBUF2_4                      (0x0400)        /* selected reference voltage × 4/64 */
+#define CPDACBUF2_4                      (0x0400)        /* selected reference voltage * 4/64 */
 #define CPDACBUF2_4_H                    (0x0004)
-#define CPDACBUF2_5                      (0x0500)        /* selected reference voltage × 5/64 */
+#define CPDACBUF2_5                      (0x0500)        /* selected reference voltage * 5/64 */
 #define CPDACBUF2_5_H                    (0x0005)
-#define CPDACBUF2_6                      (0x0600)        /* selected reference voltage × 6/64 */
+#define CPDACBUF2_6                      (0x0600)        /* selected reference voltage * 6/64 */
 #define CPDACBUF2_6_H                    (0x0006)
-#define CPDACBUF2_7                      (0x0700)        /* selected reference voltage × 7/64 */
+#define CPDACBUF2_7                      (0x0700)        /* selected reference voltage * 7/64 */
 #define CPDACBUF2_7_H                    (0x0007)
-#define CPDACBUF2_8                      (0x0800)        /* selected reference voltage × 8/64 */
+#define CPDACBUF2_8                      (0x0800)        /* selected reference voltage * 8/64 */
 #define CPDACBUF2_8_H                    (0x0008)
-#define CPDACBUF2_9                      (0x0900)        /* selected reference voltage × 9/64 */
+#define CPDACBUF2_9                      (0x0900)        /* selected reference voltage * 9/64 */
 #define CPDACBUF2_9_H                    (0x0009)
-#define CPDACBUF2_10                     (0x0a00)        /* selected reference voltage × 10/64 */
+#define CPDACBUF2_10                     (0x0a00)        /* selected reference voltage * 10/64 */
 #define CPDACBUF2_10_H                   (0x000a)
-#define CPDACBUF2_11                     (0x0b00)        /* selected reference voltage × 11/64 */
+#define CPDACBUF2_11                     (0x0b00)        /* selected reference voltage * 11/64 */
 #define CPDACBUF2_11_H                   (0x000b)
-#define CPDACBUF2_12                     (0x0c00)        /* selected reference voltage × 12/64 */
+#define CPDACBUF2_12                     (0x0c00)        /* selected reference voltage * 12/64 */
 #define CPDACBUF2_12_H                   (0x000c)
-#define CPDACBUF2_13                     (0x0d00)        /* selected reference voltage × 13/64 */
+#define CPDACBUF2_13                     (0x0d00)        /* selected reference voltage * 13/64 */
 #define CPDACBUF2_13_H                   (0x000d)
-#define CPDACBUF2_14                     (0x0e00)        /* selected reference voltage × 14/64 */
+#define CPDACBUF2_14                     (0x0e00)        /* selected reference voltage * 14/64 */
 #define CPDACBUF2_14_H                   (0x000e)
-#define CPDACBUF2_15                     (0x0f00)        /* selected reference voltage × 15/64 */
+#define CPDACBUF2_15                     (0x0f00)        /* selected reference voltage * 15/64 */
 #define CPDACBUF2_15_H                   (0x000f)
-#define CPDACBUF2_16                     (0x1000)        /* selected reference voltage × 16/64 */
+#define CPDACBUF2_16                     (0x1000)        /* selected reference voltage * 16/64 */
 #define CPDACBUF2_16_H                   (0x0010)
-#define CPDACBUF2_17                     (0x1100)        /* selected reference voltage × 17/64 */
+#define CPDACBUF2_17                     (0x1100)        /* selected reference voltage * 17/64 */
 #define CPDACBUF2_17_H                   (0x0011)
-#define CPDACBUF2_18                     (0x1200)        /* selected reference voltage × 18/64 */
+#define CPDACBUF2_18                     (0x1200)        /* selected reference voltage * 18/64 */
 #define CPDACBUF2_18_H                   (0x0012)
-#define CPDACBUF2_19                     (0x1300)        /* selected reference voltage × 19/64 */
+#define CPDACBUF2_19                     (0x1300)        /* selected reference voltage * 19/64 */
 #define CPDACBUF2_19_H                   (0x0013)
-#define CPDACBUF2_20                     (0x1400)        /* selected reference voltage × 20/64 */
+#define CPDACBUF2_20                     (0x1400)        /* selected reference voltage * 20/64 */
 #define CPDACBUF2_20_H                   (0x0014)
-#define CPDACBUF2_21                     (0x1500)        /* selected reference voltage × 21/64 */
+#define CPDACBUF2_21                     (0x1500)        /* selected reference voltage * 21/64 */
 #define CPDACBUF2_21_H                   (0x0015)
-#define CPDACBUF2_22                     (0x1600)        /* selected reference voltage × 22/64 */
+#define CPDACBUF2_22                     (0x1600)        /* selected reference voltage * 22/64 */
 #define CPDACBUF2_22_H                   (0x0016)
-#define CPDACBUF2_23                     (0x1700)        /* selected reference voltage × 23/64 */
+#define CPDACBUF2_23                     (0x1700)        /* selected reference voltage * 23/64 */
 #define CPDACBUF2_23_H                   (0x0017)
-#define CPDACBUF2_24                     (0x1800)        /* selected reference voltage × 24/64 */
+#define CPDACBUF2_24                     (0x1800)        /* selected reference voltage * 24/64 */
 #define CPDACBUF2_24_H                   (0x0018)
-#define CPDACBUF2_25                     (0x1900)        /* selected reference voltage × 25/64 */
+#define CPDACBUF2_25                     (0x1900)        /* selected reference voltage * 25/64 */
 #define CPDACBUF2_25_H                   (0x0019)
-#define CPDACBUF2_26                     (0x1a00)        /* selected reference voltage × 26/64 */
+#define CPDACBUF2_26                     (0x1a00)        /* selected reference voltage * 26/64 */
 #define CPDACBUF2_26_H                   (0x001a)
-#define CPDACBUF2_27                     (0x1b00)        /* selected reference voltage × 27/64 */
+#define CPDACBUF2_27                     (0x1b00)        /* selected reference voltage * 27/64 */
 #define CPDACBUF2_27_H                   (0x001b)
-#define CPDACBUF2_28                     (0x1c00)        /* selected reference voltage × 28/64 */
+#define CPDACBUF2_28                     (0x1c00)        /* selected reference voltage * 28/64 */
 #define CPDACBUF2_28_H                   (0x001c)
-#define CPDACBUF2_29                     (0x1d00)        /* selected reference voltage × 29/64 */
+#define CPDACBUF2_29                     (0x1d00)        /* selected reference voltage * 29/64 */
 #define CPDACBUF2_29_H                   (0x001d)
-#define CPDACBUF2_30                     (0x1e00)        /* selected reference voltage × 30/64 */
+#define CPDACBUF2_30                     (0x1e00)        /* selected reference voltage * 30/64 */
 #define CPDACBUF2_30_H                   (0x001e)
-#define CPDACBUF2_31                     (0x1f00)        /* selected reference voltage × 31/64 */
+#define CPDACBUF2_31                     (0x1f00)        /* selected reference voltage * 31/64 */
 #define CPDACBUF2_31_H                   (0x001f)
-#define CPDACBUF2_32                     (0x2000)        /* selected reference voltage × 32/64 */
+#define CPDACBUF2_32                     (0x2000)        /* selected reference voltage * 32/64 */
 #define CPDACBUF2_32_H                   (0x0020)
-#define CPDACBUF2_33                     (0x2100)        /* selected reference voltage × 33/64 */
+#define CPDACBUF2_33                     (0x2100)        /* selected reference voltage * 33/64 */
 #define CPDACBUF2_33_H                   (0x0021)
-#define CPDACBUF2_34                     (0x2200)        /* selected reference voltage × 34/64 */
+#define CPDACBUF2_34                     (0x2200)        /* selected reference voltage * 34/64 */
 #define CPDACBUF2_34_H                   (0x0022)
-#define CPDACBUF2_35                     (0x2300)        /* selected reference voltage × 35/64 */
+#define CPDACBUF2_35                     (0x2300)        /* selected reference voltage * 35/64 */
 #define CPDACBUF2_35_H                   (0x0023)
-#define CPDACBUF2_36                     (0x2400)        /* selected reference voltage × 36/64 */
+#define CPDACBUF2_36                     (0x2400)        /* selected reference voltage * 36/64 */
 #define CPDACBUF2_36_H                   (0x0024)
-#define CPDACBUF2_37                     (0x2500)        /* selected reference voltage × 37/64 */
+#define CPDACBUF2_37                     (0x2500)        /* selected reference voltage * 37/64 */
 #define CPDACBUF2_37_H                   (0x0025)
-#define CPDACBUF2_38                     (0x2600)        /* selected reference voltage × 38/64 */
+#define CPDACBUF2_38                     (0x2600)        /* selected reference voltage * 38/64 */
 #define CPDACBUF2_38_H                   (0x0026)
-#define CPDACBUF2_39                     (0x2700)        /* selected reference voltage × 39/64 */
+#define CPDACBUF2_39                     (0x2700)        /* selected reference voltage * 39/64 */
 #define CPDACBUF2_39_H                   (0x0027)
-#define CPDACBUF2_40                     (0x2800)        /* selected reference voltage × 40/64 */
+#define CPDACBUF2_40                     (0x2800)        /* selected reference voltage * 40/64 */
 #define CPDACBUF2_40_H                   (0x0028)
-#define CPDACBUF2_41                     (0x2900)        /* selected reference voltage × 41/64 */
+#define CPDACBUF2_41                     (0x2900)        /* selected reference voltage * 41/64 */
 #define CPDACBUF2_41_H                   (0x0029)
-#define CPDACBUF2_42                     (0x2a00)        /* selected reference voltage × 42/64 */
+#define CPDACBUF2_42                     (0x2a00)        /* selected reference voltage * 42/64 */
 #define CPDACBUF2_42_H                   (0x002a)
-#define CPDACBUF2_43                     (0x2b00)        /* selected reference voltage × 43/64 */
+#define CPDACBUF2_43                     (0x2b00)        /* selected reference voltage * 43/64 */
 #define CPDACBUF2_43_H                   (0x002b)
-#define CPDACBUF2_44                     (0x2c00)        /* selected reference voltage × 44/64 */
+#define CPDACBUF2_44                     (0x2c00)        /* selected reference voltage * 44/64 */
 #define CPDACBUF2_44_H                   (0x002c)
-#define CPDACBUF2_45                     (0x2d00)        /* selected reference voltage × 45/64 */
+#define CPDACBUF2_45                     (0x2d00)        /* selected reference voltage * 45/64 */
 #define CPDACBUF2_45_H                   (0x002d)
-#define CPDACBUF2_46                     (0x2e00)        /* selected reference voltage × 46/64 */
+#define CPDACBUF2_46                     (0x2e00)        /* selected reference voltage * 46/64 */
 #define CPDACBUF2_46_H                   (0x002e)
-#define CPDACBUF2_47                     (0x2f00)        /* selected reference voltage × 47/64 */
+#define CPDACBUF2_47                     (0x2f00)        /* selected reference voltage * 47/64 */
 #define CPDACBUF2_47_H                   (0x002f)
-#define CPDACBUF2_48                     (0x3000)        /* selected reference voltage × 48/64 */
+#define CPDACBUF2_48                     (0x3000)        /* selected reference voltage * 48/64 */
 #define CPDACBUF2_48_H                   (0x0030)
-#define CPDACBUF2_49                     (0x3100)        /* selected reference voltage × 49/64 */
+#define CPDACBUF2_49                     (0x3100)        /* selected reference voltage * 49/64 */
 #define CPDACBUF2_49_H                   (0x0031)
-#define CPDACBUF2_50                     (0x3200)        /* selected reference voltage × 50/64 */
+#define CPDACBUF2_50                     (0x3200)        /* selected reference voltage * 50/64 */
 #define CPDACBUF2_50_H                   (0x0032)
-#define CPDACBUF2_51                     (0x3300)        /* selected reference voltage × 51/64 */
+#define CPDACBUF2_51                     (0x3300)        /* selected reference voltage * 51/64 */
 #define CPDACBUF2_51_H                   (0x0033)
-#define CPDACBUF2_52                     (0x3400)        /* selected reference voltage × 52/64 */
+#define CPDACBUF2_52                     (0x3400)        /* selected reference voltage * 52/64 */
 #define CPDACBUF2_52_H                   (0x0034)
-#define CPDACBUF2_53                     (0x3500)        /* selected reference voltage × 53/64 */
+#define CPDACBUF2_53                     (0x3500)        /* selected reference voltage * 53/64 */
 #define CPDACBUF2_53_H                   (0x0035)
-#define CPDACBUF2_54                     (0x3600)        /* selected reference voltage × 54/64 */
+#define CPDACBUF2_54                     (0x3600)        /* selected reference voltage * 54/64 */
 #define CPDACBUF2_54_H                   (0x0036)
-#define CPDACBUF2_55                     (0x3700)        /* selected reference voltage × 55/64 */
+#define CPDACBUF2_55                     (0x3700)        /* selected reference voltage * 55/64 */
 #define CPDACBUF2_55_H                   (0x0037)
-#define CPDACBUF2_56                     (0x3800)        /* selected reference voltage × 56/64 */
+#define CPDACBUF2_56                     (0x3800)        /* selected reference voltage * 56/64 */
 #define CPDACBUF2_56_H                   (0x0038)
-#define CPDACBUF2_57                     (0x3900)        /* selected reference voltage × 57/64 */
+#define CPDACBUF2_57                     (0x3900)        /* selected reference voltage * 57/64 */
 #define CPDACBUF2_57_H                   (0x0039)
-#define CPDACBUF2_58                     (0x3a00)        /* selected reference voltage × 58/64 */
+#define CPDACBUF2_58                     (0x3a00)        /* selected reference voltage * 58/64 */
 #define CPDACBUF2_58_H                   (0x003a)
-#define CPDACBUF2_59                     (0x3b00)        /* selected reference voltage × 59/64 */
+#define CPDACBUF2_59                     (0x3b00)        /* selected reference voltage * 59/64 */
 #define CPDACBUF2_59_H                   (0x003b)
-#define CPDACBUF2_60                     (0x3c00)        /* selected reference voltage × 60/64 */
+#define CPDACBUF2_60                     (0x3c00)        /* selected reference voltage * 60/64 */
 #define CPDACBUF2_60_H                   (0x003c)
-#define CPDACBUF2_61                     (0x3d00)        /* selected reference voltage × 61/64 */
+#define CPDACBUF2_61                     (0x3d00)        /* selected reference voltage * 61/64 */
 #define CPDACBUF2_61_H                   (0x003d)
-#define CPDACBUF2_62                     (0x3e00)        /* selected reference voltage × 62/64 */
+#define CPDACBUF2_62                     (0x3e00)        /* selected reference voltage * 62/64 */
 #define CPDACBUF2_62_H                   (0x003e)
-#define CPDACBUF2_63                     (0x3f00)        /* selected reference voltage × 63/64 */
+#define CPDACBUF2_63                     (0x3f00)        /* selected reference voltage * 63/64 */
 #define CPDACBUF2_63_H                   (0x003f)
 
 
@@ -4319,8 +4237,8 @@ sfr_b(UCA0IV_H);
 #define UCDORM_L                         (0x0008)
 #define UCDORM_0                         (0x0000)        /* Not dormant. All received characters set UCRXIFG. */
 #define UCDORM_1                         (0x0008)        /* Dormant. Only characters that are preceded by an idle-line or 
-                                                            with address bit set UCRXIFG. In UART mode with automatic baud-
-                                                            rate detection, only the combination of a break and synch 
+                                                            with address bit set UCRXIFG. In UART mode with automatic 
+                                                            baud-rate detection, only the combination of a break and synch
                                                             field sets UCRXIFG. */
 #define UCDORM_1_L                       (0x0008)
 #define UCBRKIE                          (0x0010)        /* Receive break character interrupt enable */
@@ -4402,8 +4320,8 @@ sfr_b(UCA0IV_H);
 #define UCPEN_H                          (0x0080)
 #define UCPEN_0                          (0x0000)        /* Parity disabled */
 #define UCPEN_1                          (0x8000)        /* Parity enabled. Parity bit is generated (UCAxTXD) and expected
-                                                             (UCAxRXD). In address-bit multiprocessor mode, the address 
-                                                            bit is included in the parity calculation. */
+                                                            (UCAxRXD). In address-bit multiprocessor mode, the address bit
+                                                            is included in the parity calculation. */
 #define UCPEN_1_H                        (0x0080)
 
 /* UCA0CTLW0_SPI Control Bits */
@@ -4781,8 +4699,8 @@ sfr_b(UCA0IV_H);
 #define UCIV15                           (0x8000)        /* eUSCI_A interrupt vector value */
 #define UCIV15_H                         (0x0080)
 #define UCIV_0                           (0x0000)        /* No interrupt pending */
-#define UCIV_2                           (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: UCRXIFG;
-                                                            Interrupt Priority: Highest */
+#define UCIV_2                           (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: 
+                                                            UCRXIFG; Interrupt Priority: Highest */
 #define UCIV_2_L                         (0x0002)
 #define UCIV_4                           (0x0004)        /* Interrupt Source: Transmit buffer empty; Interrupt Flag: 
                                                             UCTXIFG */
@@ -4793,8 +4711,8 @@ sfr_b(UCA0IV_H);
                                                             UCTXCPTIFG; Interrupt Priority: Lowest */
 #define UCIV_8_L                         (0x0008)
 #define UCIV__NONE                       (0x0000)        /* No interrupt pending */
-#define UCIV__UCRXIFG                    (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: UCRXIFG;
-                                                            Interrupt Priority: Highest */
+#define UCIV__UCRXIFG                    (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: 
+                                                            UCRXIFG; Interrupt Priority: Highest */
 #define UCIV__UCRXIFG_L                  (0x0002)
 #define UCIV__UCTXIFG                    (0x0004)        /* Interrupt Source: Transmit buffer empty; Interrupt Flag: 
                                                             UCTXIFG */

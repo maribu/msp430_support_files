@@ -31,12 +31,13 @@
 /* ============================================================================ */
 
 /* This file supports MSP430F5436 devices. */
-/* Version: 1.194 */
+/* Version: 1.198 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
 
+/* HIROM boundaries have been changed to fix CPU20 (see errata sheet) */
 MEMORY {
   SFR              : ORIGIN = 0x0000, LENGTH = 0x0010 /* END=0x0010, size 16 */
   BSL              : ORIGIN = 0x1000, LENGTH = 0x0800

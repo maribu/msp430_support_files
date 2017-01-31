@@ -32,7 +32,7 @@
 
 /* This file supports MSP430FR2311 devices. */
 
-/* Version: 1.194 */
+/* Version: 1.198 */
 
 /************************************************************
 * PERIPHERAL FILE MAP

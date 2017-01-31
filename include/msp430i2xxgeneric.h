@@ -47,7 +47,10 @@
 #ifndef __MSP430I2XXGENERIC
 #define __MSP430I2XXGENERIC
 
-#define __MSP430_HEADER_VERSION__ 1194
+#define __MSP430_HAS_MSP430_CPU__                /* Definition to show that it has MSP430 CPU */
+#define __MSP430_HAS_MSP430I_CPU__                /* Definition to show that it has MSP430I CPU */
+
+#define __MSP430_HEADER_VERSION__ 1198
 
 #ifdef __cplusplus
 extern "C" {
@@ -115,6 +118,8 @@ extern "C" {
 #define LPM3_bits              (SCG1+SCG0+CPUOFF)
 #define LPM4_bits              (SCG1+SCG0+OSCOFF+CPUOFF)
 
+#include "in430.h"
+
 #define LPM0      __bis_SR_register(LPM0_bits)         /* Enter Low Power Mode 0 */
 #define LPM0_EXIT __bic_SR_register_on_exit(LPM0_bits) /* Exit Low Power Mode 0 */
 #define LPM1      __bis_SR_register(LPM1_bits)         /* Enter Low Power Mode 1 */
@@ -126,14 +131,6 @@ extern "C" {
 #define LPM4      __bis_SR_register(LPM4_bits)         /* Enter Low Power Mode 4 */
 #define LPM4_EXIT __bic_SR_register_on_exit(LPM4_bits) /* Exit Low Power Mode 4 */
 #endif /* End #defines for C */
-
-/************************************************************
-* CPU
-************************************************************/
-#define __MSP430_HAS_MSP430_CPU__                /* Definition to show that it has MSP430 CPU */
-#define __MSP430_HAS_MSP430I_CPU__                /* Definition to show that it has MSP430I CPU */
-
-#include "in430.h"
 
 #if defined(__MSP430_HAS_T0A2__) || defined(__MSP430_HAS_T1A2__) || defined(__MSP430_HAS_T2A2__) || defined(__MSP430_HAS_T3A2__) \
  || defined(__MSP430_HAS_T0A3__) || defined(__MSP430_HAS_T1A3__) || defined(__MSP430_HAS_T2A3__) || defined(__MSP430_HAS_T3A3__)

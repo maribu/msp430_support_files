@@ -44,7 +44,12 @@
 #ifndef __MSP430FR59941
 #define __MSP430FR59941
 
-#define __MSP430_HEADER_VERSION__ 1194
+#define __MSP430_HEADER_VERSION__ 1198
+
+#define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
+#define __MSP430FR5XX_6XX_FAMILY__
+
+#include "in430.h"
 
 #define __MSP430_TI_HEADERS__
 
@@ -121,15 +126,6 @@ extern "C" {
 #define LPM4      __bis_SR_register(LPM4_bits)         /* Enter Low Power Mode 4 */
 #define LPM4_EXIT __bic_SR_register_on_exit(LPM4_bits) /* Exit Low Power Mode 4 */
 #endif /* End #defines for C */
-
-/************************************************************
-* CPU
-************************************************************/
-
-#define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
-#define __MSP430FR5XX_6XX_FAMILY__
-
-#include "in430.h"
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -871,10 +867,10 @@ sfr_b(ADC12MEM31_H);
 #define ADC12DF                          (0x0008)        /* data read-back format */
 #define ADC12DF_L                        (0x0008)
 #define ADC12DF_0                        (0x0000)        /* Binary unsigned. Theoretically for ADC12DIF = 0 and 12-bit 
-                                                            mode the analog input voltage ? VREF results in 0000h, the 
+                                                            mode the analog input voltage  VREF results in 0000h, the 
                                                             analog input voltage + VREF results in 0FFFh. */
 #define ADC12DF_1                        (0x0008)        /* Signed binary (2s complement), left aligned. Theoretically, 
-                                                            for ADC12DIF = 0 and 12-bit mode, the analog input voltage ? 
+                                                            for ADC12DIF = 0 and 12-bit mode, the analog input voltage  
                                                             VREF results in 8000h, the analog input voltage + VREF results
                                                             in 7FF0h. */
 #define ADC12DF_1_L                      (0x0008)
@@ -1540,8 +1536,6 @@ sfr_b(ADC12MEM31_H);
 #define ADC12RDYIE_1_L                   (0x0040)
 
 /* ADC12IV Control Bits */
-#define ADC12RDYIE                       (0x0040)        /* interrupt enable ADC ref buffer ready */
-#define ADC12RDYIE_L                     (0x0040)
 #define ADC12IV0                         (0x0001)        /* interrupt vector value */
 #define ADC12IV0_L                       (0x0001)
 #define ADC12IV1                         (0x0002)        /* interrupt vector value */
@@ -2974,8 +2968,6 @@ sfr_b(CEIV_H);
 #define CERDYIE__ENABLE_H                (0x0010)
 
 /* CEIV Control Bits */
-#define CERDYIE                          (0x1000)        /* Comparator ready interrupt enable */
-#define CERDYIE_H                        (0x0010)
 #define CEIV0                            (0x0001)        /* Comparator interrupt vector word register */
 #define CEIV0_L                          (0x0001)
 #define CEIV1                            (0x0002)        /* Comparator interrupt vector word register */
@@ -3250,7 +3242,7 @@ sfr_b(CSCTL6_H);
 #define DCOFSEL_6                        (0x000c)        /* If DCORSEL = 0: 8 MHz; If DCORSEL = 1: 24 MHz */
 #define DCOFSEL_6_L                      (0x000c)
 #define DCOFSEL_7                        (0x000e)        /* If DCORSEL = 0: Reserved. Defaults to 8. It is not recommended
-                                                             to use this setting; If DCORSEL = 1: Reserved. Defaults to 24.
+                                                            to use this setting; If DCORSEL = 1: Reserved. Defaults to 24.
                                                             It is not recommended to use this setting */
 #define DCOFSEL_7_L                      (0x000e)
 #define DCORSEL                          (0x0040)        /* DCO range select */
@@ -4134,85 +4126,85 @@ sfr_b(P8IFG);                                 /* Port 8 Interrupt Flag */
 #define OFS_PJSELC_L                     OFS_PJSELC
 #define OFS_PJSELC_H                     OFS_PJSELC+1
 #define OFS_P1IN                         (0x0000)
-#define OFS_P2IN                         (0x0000)
-#define OFS_P2OUT                        (0x0002)
+#define OFS_P2IN                         (0x0001)
+#define OFS_P2OUT                        (0x0003)
 #define OFS_P1OUT                        (0x0002)
 #define OFS_P1DIR                        (0x0004)
-#define OFS_P2DIR                        (0x0004)
+#define OFS_P2DIR                        (0x0005)
 #define OFS_P1REN                        (0x0006)
-#define OFS_P2REN                        (0x0006)
+#define OFS_P2REN                        (0x0007)
 #define OFS_P1SEL0                       (0x000A)
-#define OFS_P2SEL0                       (0x000A)
+#define OFS_P2SEL0                       (0x000B)
 #define OFS_P1SEL1                       (0x000C)
-#define OFS_P2SEL1                       (0x000C)
+#define OFS_P2SEL1                       (0x000D)
 #define OFS_P1SELC                       (0x0016)
-#define OFS_P2SELC                       (0x0016)
+#define OFS_P2SELC                       (0x0017)
 #define OFS_P1IES                        (0x0018)
-#define OFS_P2IES                        (0x0018)
+#define OFS_P2IES                        (0x0019)
 #define OFS_P1IE                         (0x001A)
-#define OFS_P2IE                         (0x001A)
+#define OFS_P2IE                         (0x001B)
 #define OFS_P1IFG                        (0x001C)
-#define OFS_P2IFG                        (0x001C)
+#define OFS_P2IFG                        (0x001D)
 #define OFS_P3IN                         (0x0020)
-#define OFS_P4IN                         (0x0020)
+#define OFS_P4IN                         (0x0021)
 #define OFS_P3OUT                        (0x0022)
-#define OFS_P4OUT                        (0x0022)
+#define OFS_P4OUT                        (0x0023)
 #define OFS_P3DIR                        (0x0024)
-#define OFS_P4DIR                        (0x0024)
+#define OFS_P4DIR                        (0x0025)
 #define OFS_P3REN                        (0x0026)
-#define OFS_P4REN                        (0x0026)
-#define OFS_P4SEL0                       (0x002A)
+#define OFS_P4REN                        (0x0027)
+#define OFS_P4SEL0                       (0x002B)
 #define OFS_P3SEL0                       (0x002A)
 #define OFS_P3SEL1                       (0x002C)
-#define OFS_P4SEL1                       (0x002C)
+#define OFS_P4SEL1                       (0x002D)
 #define OFS_P3SELC                       (0x0036)
-#define OFS_P4SELC                       (0x0036)
+#define OFS_P4SELC                       (0x0037)
 #define OFS_P3IES                        (0x0038)
-#define OFS_P4IES                        (0x0038)
+#define OFS_P4IES                        (0x0039)
 #define OFS_P3IE                         (0x003A)
-#define OFS_P4IE                         (0x003A)
+#define OFS_P4IE                         (0x003B)
 #define OFS_P3IFG                        (0x003C)
-#define OFS_P4IFG                        (0x003C)
+#define OFS_P4IFG                        (0x003D)
 #define OFS_P5IN                         (0x0040)
-#define OFS_P6IN                         (0x0040)
+#define OFS_P6IN                         (0x0041)
 #define OFS_P5OUT                        (0x0042)
-#define OFS_P6OUT                        (0x0042)
+#define OFS_P6OUT                        (0x0043)
 #define OFS_P5DIR                        (0x0044)
-#define OFS_P6DIR                        (0x0044)
+#define OFS_P6DIR                        (0x0045)
 #define OFS_P5REN                        (0x0046)
-#define OFS_P6REN                        (0x0046)
+#define OFS_P6REN                        (0x0047)
 #define OFS_P5SEL0                       (0x004A)
-#define OFS_P6SEL0                       (0x004A)
+#define OFS_P6SEL0                       (0x004B)
 #define OFS_P5SEL1                       (0x004C)
-#define OFS_P6SEL1                       (0x004C)
+#define OFS_P6SEL1                       (0x004D)
 #define OFS_P5SELC                       (0x0056)
-#define OFS_P6SELC                       (0x0056)
+#define OFS_P6SELC                       (0x0057)
 #define OFS_P5IES                        (0x0058)
-#define OFS_P6IES                        (0x0058)
+#define OFS_P6IES                        (0x0059)
 #define OFS_P5IE                         (0x005A)
-#define OFS_P6IE                         (0x005A)
+#define OFS_P6IE                         (0x005B)
 #define OFS_P5IFG                        (0x005C)
-#define OFS_P6IFG                        (0x005C)
+#define OFS_P6IFG                        (0x005D)
 #define OFS_P7IN                         (0x0060)
-#define OFS_P8IN                         (0x0060)
+#define OFS_P8IN                         (0x0061)
 #define OFS_P7OUT                        (0x0062)
-#define OFS_P8OUT                        (0x0062)
+#define OFS_P8OUT                        (0x0063)
 #define OFS_P7DIR                        (0x0064)
-#define OFS_P8DIR                        (0x0064)
+#define OFS_P8DIR                        (0x0065)
 #define OFS_P7REN                        (0x0066)
-#define OFS_P8REN                        (0x0066)
+#define OFS_P8REN                        (0x0067)
 #define OFS_P7SEL0                       (0x006A)
-#define OFS_P8SEL0                       (0x006A)
+#define OFS_P8SEL0                       (0x006B)
 #define OFS_P7SEL1                       (0x006C)
-#define OFS_P8SEL1                       (0x006C)
+#define OFS_P8SEL1                       (0x006D)
 #define OFS_P7SELC                       (0x0076)
-#define OFS_P8SELC                       (0x0076)
+#define OFS_P8SELC                       (0x0077)
 #define OFS_P7IES                        (0x0078)
-#define OFS_P8IES                        (0x0078)
+#define OFS_P8IES                        (0x0079)
 #define OFS_P7IE                         (0x007A)
-#define OFS_P8IE                         (0x007A)
+#define OFS_P8IE                         (0x007B)
 #define OFS_P7IFG                        (0x007C)
-#define OFS_P8IFG                        (0x007C)
+#define OFS_P8IFG                        (0x007D)
 
 /* DIO Control Bits */
 
@@ -5838,8 +5830,6 @@ sfr_b(DMA5SZ_H);
 #define DMARMWDIS_1_L                    (0x0004)
 
 /* DMAIV Control Bits */
-#define DMARMWDIS                        (0x0004)        /* Read-modify-write disable */
-#define DMARMWDIS_L                      (0x0004)
 #define DMAIV0                           (0x0001)        /* DMA interrupt vector value */
 #define DMAIV0_L                         (0x0001)
 #define DMAIV1                           (0x0002)        /* DMA interrupt vector value */
@@ -6017,125 +6007,6 @@ sfr_b(DMA5SZ_H);
 #define DMADT_7                          (0x7000)        /* Repeated burst-block transfer */
 #define DMADT_7_H                        (0x0070)
 
-/* DMA0SA Control Bits */
-#define DMAXSA                           (0xffff)        /* DMA Channel x Source Address */
-#define DMAXSA_L                         (0x00ff)
-#define DMAXSA_H                         (0x00ff)
-#define DMAXSA0                          (0x0001)        /* DMA Channel x Source Address */
-#define DMAXSA0_L                        (0x0001)
-#define DMAXSA1                          (0x0002)        /* DMA Channel x Source Address */
-#define DMAXSA1_L                        (0x0002)
-#define DMAXSA2                          (0x0004)        /* DMA Channel x Source Address */
-#define DMAXSA2_L                        (0x0004)
-#define DMAXSA3                          (0x0008)        /* DMA Channel x Source Address */
-#define DMAXSA3_L                        (0x0008)
-#define DMAXSA4                          (0x0010)        /* DMA Channel x Source Address */
-#define DMAXSA4_L                        (0x0010)
-#define DMAXSA5                          (0x0020)        /* DMA Channel x Source Address */
-#define DMAXSA5_L                        (0x0020)
-#define DMAXSA6                          (0x0040)        /* DMA Channel x Source Address */
-#define DMAXSA6_L                        (0x0040)
-#define DMAXSA7                          (0x0080)        /* DMA Channel x Source Address */
-#define DMAXSA7_L                        (0x0080)
-#define DMAXSA8                          (0x0100)        /* DMA Channel x Source Address */
-#define DMAXSA8_H                        (0x0001)
-#define DMAXSA9                          (0x0200)        /* DMA Channel x Source Address */
-#define DMAXSA9_H                        (0x0002)
-#define DMAXSA10                         (0x0400)        /* DMA Channel x Source Address */
-#define DMAXSA10_H                       (0x0004)
-#define DMAXSA11                         (0x0800)        /* DMA Channel x Source Address */
-#define DMAXSA11_H                       (0x0008)
-#define DMAXSA12                         (0x1000)        /* DMA Channel x Source Address */
-#define DMAXSA12_H                       (0x0010)
-#define DMAXSA13                         (0x2000)        /* DMA Channel x Source Address */
-#define DMAXSA13_H                       (0x0020)
-#define DMAXSA14                         (0x4000)        /* DMA Channel x Source Address */
-#define DMAXSA14_H                       (0x0040)
-#define DMAXSA15                         (0x8000)        /* DMA Channel x Source Address */
-#define DMAXSA15_H                       (0x0080)
-#define DMAXSA16                         (0x0000)        /* DMA Channel x Source Address */
-#define DMAXSA17                         (0x0000)        /* DMA Channel x Source Address */
-#define DMAXSA18                         (0x0000)        /* DMA Channel x Source Address */
-#define DMAXSA19                         (0x0000)        /* DMA Channel x Source Address */
-
-/* DMA0DA Control Bits */
-#define DMAXDA                           (0xffff)        /* DMA Channel x Destination Address */
-#define DMAXDA_L                         (0x00ff)
-#define DMAXDA_H                         (0x00ff)
-#define DMAXDA0                          (0x0001)        /* DMA Channel x Destination Address */
-#define DMAXDA0_L                        (0x0001)
-#define DMAXDA1                          (0x0002)        /* DMA Channel x Destination Address */
-#define DMAXDA1_L                        (0x0002)
-#define DMAXDA2                          (0x0004)        /* DMA Channel x Destination Address */
-#define DMAXDA2_L                        (0x0004)
-#define DMAXDA3                          (0x0008)        /* DMA Channel x Destination Address */
-#define DMAXDA3_L                        (0x0008)
-#define DMAXDA4                          (0x0010)        /* DMA Channel x Destination Address */
-#define DMAXDA4_L                        (0x0010)
-#define DMAXDA5                          (0x0020)        /* DMA Channel x Destination Address */
-#define DMAXDA5_L                        (0x0020)
-#define DMAXDA6                          (0x0040)        /* DMA Channel x Destination Address */
-#define DMAXDA6_L                        (0x0040)
-#define DMAXDA7                          (0x0080)        /* DMA Channel x Destination Address */
-#define DMAXDA7_L                        (0x0080)
-#define DMAXDA8                          (0x0100)        /* DMA Channel x Destination Address */
-#define DMAXDA8_H                        (0x0001)
-#define DMAXDA9                          (0x0200)        /* DMA Channel x Destination Address */
-#define DMAXDA9_H                        (0x0002)
-#define DMAXDA10                         (0x0400)        /* DMA Channel x Destination Address */
-#define DMAXDA10_H                       (0x0004)
-#define DMAXDA11                         (0x0800)        /* DMA Channel x Destination Address */
-#define DMAXDA11_H                       (0x0008)
-#define DMAXDA12                         (0x1000)        /* DMA Channel x Destination Address */
-#define DMAXDA12_H                       (0x0010)
-#define DMAXDA13                         (0x2000)        /* DMA Channel x Destination Address */
-#define DMAXDA13_H                       (0x0020)
-#define DMAXDA14                         (0x4000)        /* DMA Channel x Destination Address */
-#define DMAXDA14_H                       (0x0040)
-#define DMAXDA15                         (0x8000)        /* DMA Channel x Destination Address */
-#define DMAXDA15_H                       (0x0080)
-#define DMAXDA16                         (0x0000)        /* DMA Channel x Destination Address */
-#define DMAXDA17                         (0x0000)        /* DMA Channel x Destination Address */
-#define DMAXDA18                         (0x0000)        /* DMA Channel x Destination Address */
-#define DMAXDA19                         (0x0000)        /* DMA Channel x Destination Address */
-
-/* DMA0SZ Control Bits */
-#define DMAXSZ                           (0xffff)        /* DMA Channel x Transfer Size */
-#define DMAXSZ_L                         (0x00ff)
-#define DMAXSZ_H                         (0x00ff)
-#define DMAXSZ0                          (0x0001)        /* DMA Channel x Transfer Size */
-#define DMAXSZ0_L                        (0x0001)
-#define DMAXSZ1                          (0x0002)        /* DMA Channel x Transfer Size */
-#define DMAXSZ1_L                        (0x0002)
-#define DMAXSZ2                          (0x0004)        /* DMA Channel x Transfer Size */
-#define DMAXSZ2_L                        (0x0004)
-#define DMAXSZ3                          (0x0008)        /* DMA Channel x Transfer Size */
-#define DMAXSZ3_L                        (0x0008)
-#define DMAXSZ4                          (0x0010)        /* DMA Channel x Transfer Size */
-#define DMAXSZ4_L                        (0x0010)
-#define DMAXSZ5                          (0x0020)        /* DMA Channel x Transfer Size */
-#define DMAXSZ5_L                        (0x0020)
-#define DMAXSZ6                          (0x0040)        /* DMA Channel x Transfer Size */
-#define DMAXSZ6_L                        (0x0040)
-#define DMAXSZ7                          (0x0080)        /* DMA Channel x Transfer Size */
-#define DMAXSZ7_L                        (0x0080)
-#define DMAXSZ8                          (0x0100)        /* DMA Channel x Transfer Size */
-#define DMAXSZ8_H                        (0x0001)
-#define DMAXSZ9                          (0x0200)        /* DMA Channel x Transfer Size */
-#define DMAXSZ9_H                        (0x0002)
-#define DMAXSZ10                         (0x0400)        /* DMA Channel x Transfer Size */
-#define DMAXSZ10_H                       (0x0004)
-#define DMAXSZ11                         (0x0800)        /* DMA Channel x Transfer Size */
-#define DMAXSZ11_H                       (0x0008)
-#define DMAXSZ12                         (0x1000)        /* DMA Channel x Transfer Size */
-#define DMAXSZ12_H                       (0x0010)
-#define DMAXSZ13                         (0x2000)        /* DMA Channel x Transfer Size */
-#define DMAXSZ13_H                       (0x0020)
-#define DMAXSZ14                         (0x4000)        /* DMA Channel x Transfer Size */
-#define DMAXSZ14_H                       (0x0040)
-#define DMAXSZ15                         (0x8000)        /* DMA Channel x Transfer Size */
-#define DMAXSZ15_H                       (0x0080)
-
 
 /*****************************************************************************
  FRCTL_A Registers
@@ -6277,31 +6148,31 @@ sfr_b(GCCTL1_H);
 #define UBDIE                            (0x0040)        /* Enable NMI event for the uncorrectable bit error detection 
                                                             flag (UBDIFG) */
 #define UBDIE_L                          (0x0040)
-#define UBDIE_0                          (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). */
-#define UBDIE_1                          (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
+#define UBDIE_0                          (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). */
+#define UBDIE_1                          (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
 #define UBDIE_1_L                        (0x0040)
-#define UBDIE__UBDIE_0                   (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). */
-#define UBDIE__UBDIE_1                   (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag (
-                                                            UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
+#define UBDIE__UBDIE_0                   (0x0000)        /* Disable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). */
+#define UBDIE__UBDIE_1                   (0x0040)        /* Enable NMI for the uncorrectable bit error detection flag 
+                                                            (UBDIFG). Generates vector in SYSSNIV. Clear the UBDRSTEN bit. */
 #define UBDIE__UBDIE_1_L                 (0x0040)
-#define CBDIE                            (0x0020)        /* Enable NMI event for the correctable bit error detection flag (
-                                                            CBDIFG) */
+#define CBDIE                            (0x0020)        /* Enable NMI event for the correctable bit error detection flag 
+                                                            (CBDIFG) */
 #define CBDIE_L                          (0x0020)
-#define CBDIE_0                          (0x0000)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). */
-#define CBDIE_1                          (0x0020)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). Generates vector in SYSSNIV. */
+#define CBDIE_0                          (0x0000)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). */
+#define CBDIE_1                          (0x0020)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). Generates vector in SYSSNIV. */
 #define CBDIE_1_L                        (0x0020)
-#define CBDIE__CBDIE_0                   (0x0000)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). */
-#define CBDIE__CBDIE_1                   (0x0020)        /* Disable NMI for the correctable bit error detection flag (
-                                                            CBDIFG). Generates vector in SYSSNIV. */
+#define CBDIE__CBDIE_0                   (0x0000)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). */
+#define CBDIE__CBDIE_1                   (0x0020)        /* Disable NMI for the correctable bit error detection flag 
+                                                            (CBDIFG). Generates vector in SYSSNIV. */
 #define CBDIE__CBDIE_1_L                 (0x0020)
-#define WPIE                             (0x0010)        /* Enable NMI event for the Write Protection Detection flag (
-                                                            WPIFG) */
+#define WPIE                             (0x0010)        /* Enable NMI event for the Write Protection Detection flag 
+                                                            (WPIFG) */
 #define WPIE_L                           (0x0010)
 #define WPIE_0                           (0x0000)        /* Disable NMI for the Write Protection Detection flag (WPIFG). */
 #define WPIE_1                           (0x0010)        /* Enable NMI for the Write Protection Detection flag (WPIFG). 
@@ -6553,10 +6424,10 @@ sfr_w(LEAIVH);
 #define LEAMEMFLTS_1                     (0x00800000)    /* At least one memory fault since this bit was cleared */
 #define LEATRST                          (0x01000000)    /* */
 #define LEATEN                           (0x02000000)    /* */
-#define LEATISEL0                        (0x0000)        /* LEATISEL Bit 0 */
-#define LEATISEL1                        (0x0000)        /* LEATISEL Bit 1 */
-#define LEATISEL2                        (0x0000)        /* LEATISEL Bit 2 */
-#define LEATISEL3                        (0x0000)        /* LEATISEL Bit 3 */
+#define LEATISEL0                        (0x10000000)    /* LEATISEL Bit 0 */
+#define LEATISEL1                        (0x20000000)    /* LEATISEL Bit 1 */
+#define LEATISEL2                        (0x40000000)    /* LEATISEL Bit 2 */
+#define LEATISEL3                        (0x80000000)    /* LEATISEL Bit 3 */
 #define LEATISEL                         (0xf0000000)    /* */
 #define LEATISEL_0                       (0x00000000)    /* Timeout period: 128 x t#sub#CLK#/sub# (16 us at 8 MHz); 
                                                             Interval period: 256 x t#sub#CLK#/sub# (32 us at 8 MHz) */
@@ -6744,9 +6615,9 @@ sfr_w(LEAIVH);
                                                             not possible. LEA does accept commands for execution. Reads to
                                                             LEA code memory will return zeroes and writes are ignored. */
 #define LEACMAE_1                        (0x00000001)    /* Code memory access enabled. Accesses to LEA code memory are 
-                                                            possible. LEA does not accept commands during this mode (
-                                                            command is ignored). Coprocessor interface accesses by the CPU
-                                                            cause a Coprocessor not available indication. */
+                                                            possible. LEA does not accept commands during this mode 
+                                                            (command is ignored). Coprocessor interface accesses by the 
+                                                            CPU cause a Coprocessor not available indication. */
 #define LEAINC                           (0x00000004)    /* */
 #define LEADEC                           (0x00000008)    /* */
 #define LEACROFF                         (0x00000030)    /* */
@@ -6758,11 +6629,11 @@ sfr_w(LEAIVH);
                                                             LPM3/LPM4. See the device specific data sheet for presence and
                                                             size of Code RAM. */
 #define LEACROFF_2                       (0x00000020)    /* Turns off the code RAM entering LPM3/LPM4, the code RAM sector
-                                                             remains off after wake-up. All data of the code RAM is lost. 
+                                                            remains off after wake-up. All data of the code RAM is lost. 
                                                             See the device-specific data sheet for presence and size of 
                                                             Code RAM. */
 #define LEACROFF_3                       (0x00000030)    /* Reserved (Future: Turns off the code RAM immediately. All data
-                                                             of the Code RAM is lost. See the device-specific data sheet 
+                                                            of the Code RAM is lost. See the device-specific data sheet 
                                                             for presence and size of Code RAM.) */
 #define LEACRACTION                      (0x00000040)    /* Code RAM action */
 #define LEACMAP                          (0xffff0000)    /* */
@@ -6827,14 +6698,14 @@ sfr_w(LEAIVH);
 #define LEACMD_30                        (0x00000078)    /* Complex point wise matrix multiply complex with complex */
 #define LEACMD_31                        (0x0000007c)    /* Real point wise matrix add of 32 and 32 to 32 bit number */
 #define LEACMD_32                        (0x00000080)    /* List move 32 to 32 bit */
-#define LEACMD_33                        (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers ?even? */
-#define LEACMD_34                        (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers ?odd? */
+#define LEACMD_33                        (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers even */
+#define LEACMD_34                        (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers odd */
 #define LEACMD_36                        (0x00000090)    /* Real second order biquad using DF2 with 16 bit fractional, 
                                                             extended to include bias and intermediate state min/max */
 #define LEACMD_39                        (0x0000009c)    /* Complex FFT on 32B bit fractional numbers, fix scaling */
 #define LEACMD_41                        (0x000000a4)    /* Real FFT-extension on 32 bit fractional numbers */
-#define LEACMD_43                        (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers ?even? */
-#define LEACMD_45                        (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers ?odd? */
+#define LEACMD_43                        (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers even */
+#define LEACMD_45                        (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers odd */
 #define LEACMD_47                        (0x000000bc)    /* Scalar Polynomial for math on 32bit fractional */
 #define LEACMD_48                        (0x000000c0)    /* Complex FFT on 16B bit fractional numbers with auto scaling 
                                                             for enhanced accuracy */
@@ -6887,14 +6758,14 @@ sfr_w(LEAIVH);
 #define LEACMD__MPYCOMPLEXMATRIX         (0x00000078)    /* Complex point wise matrix multiply complex with complex */
 #define LEACMD__ADDLONGMATRIX            (0x0000007c)    /* Real point wise matrix add of 32 and 32 to 32 bit number */
 #define LEACMD__MOVELONGLIST             (0x00000080)    /* List move 32 to 32 bit */
-#define LEACMD__BITREVERSECOMPLEXEVEN    (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers ?even? */
-#define LEACMD__BITREVERSECOMPLEXODD     (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers ?odd? */
+#define LEACMD__BITREVERSECOMPLEXEVEN    (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers even */
+#define LEACMD__BITREVERSECOMPLEXODD     (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers odd */
 #define LEACMD__IIRBQ2EXTENDED           (0x00000090)    /* Real second order biquad using DF2 with 16 bit fractional, 
                                                             extended to include bias and intermediate state min/max */
 #define LEACMD__FFTCOMPLEXLONG           (0x0000009c)    /* Complex FFT on 32B bit fractional numbers, fix scaling */
 #define LEACMD__FFTLONG                  (0x000000a4)    /* Real FFT-extension on 32 bit fractional numbers */
-#define LEACMD__BITREVERSECOMPLEXLONGEVEN (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers ?even? */
-#define LEACMD__BITREVERSECOMPLEXLONGODD (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers ?odd? */
+#define LEACMD__BITREVERSECOMPLEXLONGEVEN (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers even */
+#define LEACMD__BITREVERSECOMPLEXLONGODD (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers odd */
 #define LEACMD__POLYNOMIALSCALAR         (0x000000bc)    /* Scalar Polynomial for math on 32bit fractional */
 #define LEACMD__FFTCOMPLEXAUTOSCALING    (0x000000c0)    /* Complex FFT on 16B bit fractional numbers with auto scaling 
                                                             for enhanced accuracy */
@@ -7382,16 +7253,16 @@ sfr_b(MPUIPSEGB1_H);
 #define __MSP430_BASEADDRESS_MPY32__ 0x04C0
 #define MPY32_BASE             __MSP430_BASEADDRESS_MPY32__
 
-sfr_w(MPY);                                   /* 16-bit operand one ? multiply */
+sfr_w(MPY);                                   /* 16-bit operand one  multiply */
 sfr_b(MPY_L);
 sfr_b(MPY_H);
-sfr_w(MPYS);                                  /* 16-bit operand one ? signed multiply */
+sfr_w(MPYS);                                  /* 16-bit operand one  signed multiply */
 sfr_b(MPYS_L);
 sfr_b(MPYS_H);
-sfr_w(MAC);                                   /* 16-bit operand one ? multiply accumulate */
+sfr_w(MAC);                                   /* 16-bit operand one  multiply accumulate */
 sfr_b(MAC_L);
 sfr_b(MAC_H);
-sfr_w(MACS);                                  /* 16-bit operand one ? signed multiply accumulate */
+sfr_w(MACS);                                  /* 16-bit operand one  signed multiply accumulate */
 sfr_b(MACS_L);
 sfr_b(MACS_H);
 sfr_w(OP2);                                   /* 16-bit operand two */
@@ -7406,37 +7277,37 @@ sfr_b(RESHI_H);
 sfr_w(SUMEXT);                                /* 16x16-bit sum extension register */
 sfr_b(SUMEXT_L);
 sfr_b(SUMEXT_H);
-sfr_w(MPY32L);                                /* 32-bit operand 1 ? multiply ? low word */
+sfr_w(MPY32L);                                /* 32-bit operand 1  multiply  low word */
 sfr_b(MPY32L_L);
 sfr_b(MPY32L_H);
-sfr_w(MPY32H);                                /* 32-bit operand 1 ? multiply ? high word */
+sfr_w(MPY32H);                                /* 32-bit operand 1  multiply  high word */
 sfr_b(MPY32H_L);
 sfr_b(MPY32H_H);
-sfr_w(MPYS32L);                               /* 32-bit operand 1 ? signed multiply ? low word */
+sfr_w(MPYS32L);                               /* 32-bit operand 1  signed multiply  low word */
 sfr_b(MPYS32L_L);
 sfr_b(MPYS32L_H);
-sfr_w(MPYS32H);                               /* 32-bit operand 1 ? signed multiply ? high word */
+sfr_w(MPYS32H);                               /* 32-bit operand 1  signed multiply  high word */
 sfr_b(MPYS32H_L);
 sfr_b(MPYS32H_H);
-sfr_w(MAC32L);                                /* 32-bit operand 1 ? multiply accumulate ? low word */
+sfr_w(MAC32L);                                /* 32-bit operand 1  multiply accumulate  low word */
 sfr_b(MAC32L_L);
 sfr_b(MAC32L_H);
-sfr_w(MAC32H);                                /* 32-bit operand 1 ? multiply accumulate ? high word */
+sfr_w(MAC32H);                                /* 32-bit operand 1  multiply accumulate  high word */
 sfr_b(MAC32H_L);
 sfr_b(MAC32H_H);
-sfr_w(MACS32L);                               /* 32-bit operand 1 ? signed multiply accumulate ? low word */
+sfr_w(MACS32L);                               /* 32-bit operand 1  signed multiply accumulate  low word */
 sfr_b(MACS32L_L);
 sfr_b(MACS32L_H);
-sfr_w(MACS32H);                               /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+sfr_w(MACS32H);                               /* 32-bit operand 1  signed multiply accumulate  high word */
 sfr_b(MACS32H_L);
 sfr_b(MACS32H_H);
-sfr_w(OP2L);                                  /* 32-bit operand 2 ? low word */
+sfr_w(OP2L);                                  /* 32-bit operand 2  low word */
 sfr_b(OP2L_L);
 sfr_b(OP2L_H);
-sfr_w(OP2H);                                  /* 32-bit operand 2 ? high word */
+sfr_w(OP2H);                                  /* 32-bit operand 2  high word */
 sfr_b(OP2H_L);
 sfr_b(OP2H_H);
-sfr_w(RES0);                                  /* 32x32-bit result 0 ? least significant word */
+sfr_w(RES0);                                  /* 32x32-bit result 0  least significant word */
 sfr_b(RES0_L);
 sfr_b(RES0_H);
 sfr_w(RES1);                                  /* 32x32-bit result 1 */
@@ -7445,7 +7316,7 @@ sfr_b(RES1_H);
 sfr_w(RES2);                                  /* 32x32-bit result 2 */
 sfr_b(RES2_L);
 sfr_b(RES2_H);
-sfr_w(RES3);                                  /* 32x32-bit result 3 ? most significant word */
+sfr_w(RES3);                                  /* 32x32-bit result 3  most significant word */
 sfr_b(RES3_L);
 sfr_b(RES3_H);
 sfr_w(MPY32CTL0);                             /* MPY32 control register 0 */
@@ -7526,21 +7397,21 @@ sfr_b(MPY32CTL0_H);
 /* MPY32 Control Bits */
 
 /* MACS32H Control Bits */
-#define MACS32H0                         (0x0100)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H0                         (0x0100)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H0_H                       (0x0001)
-#define MACS32H1                         (0x0200)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H1                         (0x0200)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H1_H                       (0x0002)
-#define MACS32H2                         (0x0400)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H2                         (0x0400)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H2_H                       (0x0004)
-#define MACS32H3                         (0x0800)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H3                         (0x0800)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H3_H                       (0x0008)
-#define MACS32H4                         (0x1000)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H4                         (0x1000)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H4_H                       (0x0010)
-#define MACS32H5                         (0x2000)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H5                         (0x2000)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H5_H                       (0x0020)
-#define MACS32H6                         (0x4000)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H6                         (0x4000)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H6_H                       (0x0040)
-#define MACS32H7                         (0x8000)        /* 32-bit operand 1 ? signed multiply accumulate ? high word */
+#define MACS32H7                         (0x8000)        /* 32-bit operand 1  signed multiply accumulate  high word */
 #define MACS32H7_H                       (0x0080)
 
 /* MPY32CTL0 Control Bits */
@@ -7549,7 +7420,7 @@ sfr_b(MPY32CTL0_H);
 #define MPYDLY32_0                       (0x0000)        /* Writes are delayed until 64-bit result (RES0 to RES3) is 
                                                             available. */
 #define MPYDLY32_1                       (0x0200)        /* Writes are delayed until 32-bit result (RES0 to RES1) is 
-                                                            available.  8 MPYDLYWRTEN */
+                                                            available. 8 MPYDLYWRTEN */
 #define MPYDLY32_1_H                     (0x0002)
 #define MPYDLYWRTEN                      (0x0100)        /* Delayed write enable. */
 #define MPYDLYWRTEN_H                    (0x0001)
@@ -7578,19 +7449,19 @@ sfr_b(MPY32CTL0_H);
 #define MPYM0_L                          (0x0010)
 #define MPYM1                            (0x0020)        /* Multiplier mode */
 #define MPYM1_L                          (0x0020)
-#define MPYM_0                           (0x0000)        /* MPY ? Multiply */
-#define MPYM_1                           (0x0010)        /* MPYS ? Signed multiply */
+#define MPYM_0                           (0x0000)        /* MPY  Multiply */
+#define MPYM_1                           (0x0010)        /* MPYS  Signed multiply */
 #define MPYM_1_L                         (0x0010)
-#define MPYM_2                           (0x0020)        /* MAC ? Multiply accumulate */
+#define MPYM_2                           (0x0020)        /* MAC  Multiply accumulate */
 #define MPYM_2_L                         (0x0020)
-#define MPYM_3                           (0x0030)        /* MACS ? Signed multiply accumulate */
+#define MPYM_3                           (0x0030)        /* MACS  Signed multiply accumulate */
 #define MPYM_3_L                         (0x0030)
-#define MPYM__MPY                        (0x0000)        /* MPY ? Multiply */
-#define MPYM__MPYS                       (0x0010)        /* MPYS ? Signed multiply */
+#define MPYM__MPY                        (0x0000)        /* MPY  Multiply */
+#define MPYM__MPYS                       (0x0010)        /* MPYS  Signed multiply */
 #define MPYM__MPYS_L                     (0x0010)
-#define MPYM__MAC                        (0x0020)        /* MAC ? Multiply accumulate */
+#define MPYM__MAC                        (0x0020)        /* MAC  Multiply accumulate */
 #define MPYM__MAC_L                      (0x0020)
-#define MPYM__MACS                       (0x0030)        /* MACS ? Signed multiply accumulate */
+#define MPYM__MACS                       (0x0030)        /* MACS  Signed multiply accumulate */
 #define MPYM__MACS_L                     (0x0030)
 #define MPYSAT                           (0x0008)        /* Saturation mode */
 #define MPYSAT_L                         (0x0008)
@@ -7647,11 +7518,6 @@ sfr_b(PM5CTL0_H);
 /* PMM Control Bits */
 
 /* PMMCTL0 Control Bits */
-#define REFLOW                           (0x0001)        /* Reflow pre-conditioning */
-#define REFLOW_L                         (0x0001)
-#define REFLOW_0                         (0x0000)        /* Normal operation */
-#define REFLOW_1                         (0x0001)        /* Enable reflow pre-conditioning */
-#define REFLOW_1_L                       (0x0001)
 #define PMMSWBOR                         (0x0004)        /* Software brownout reset. */
 #define PMMSWBOR_L                       (0x0004)
 #define PMMSWBOR_0                       (0x0000)        /* Normal operation */
@@ -7675,16 +7541,6 @@ sfr_b(PM5CTL0_H);
                                                             LPM1. */
 #define SVSHE_1                          (0x0040)        /* SVSH is always enabled. */
 #define SVSHE_1_L                        (0x0040)
-#define PMMLPRST                         (0x0080)        /* Low-power reset enable. */
-#define PMMLPRST_L                       (0x0080)
-#define PMMLPRST_0                       (0x0000)        /* Low-Power Reset disabled. SVSH resets device. */
-#define PMMLPRST_1                       (0x0080)        /* Low-Power Reset enabled. SVSH does not reset device but 
-                                                            triggers a system NMI. */
-#define PMMLPRST_1_L                     (0x0080)
-#define PMMLPRST__DISABLE                (0x0000)        /* Low-Power Reset disabled. SVSH resets device. */
-#define PMMLPRST__ENABLE                 (0x0080)        /* Low-Power Reset enabled. SVSH does not reset device but 
-                                                            triggers a system NMI. */
-#define PMMLPRST__ENABLE_L               (0x0080)
 #define PMMPW                            (0xa500)        /* PMM password. */
 #define PMMPW_H                          (0x00a5)
 #define PMMPW0                           (0x0100)        /* PMM password. */
@@ -7764,16 +7620,16 @@ sfr_b(RCCTL0_H);
 #define RCRS0OFF_L                       (0x0003)
 #define RCRS0OFF_0                       (0x0000)        /* Contents of this RAM sector are retained in LPM3 and LPM4. */
 #define RCRS0OFF_1                       (0x0001)        /* Turns off this RAM sector in LPM3 and LPM4, re-activates it on
-                                                             wake-up.  All data of this RAM sector is lost after wakeup 
-                                                            from LPM3 and LPM4. See the  device-specific data sheet to 
-                                                            find the number of available sectors, the address  range, and 
-                                                            the size of each RAM sector. */
+                                                            wake-up. All data of this RAM sector is lost after wakeup from
+                                                            LPM3 and LPM4. See the device-specific data sheet to find the 
+                                                            number of available sectors, the address range, and the size 
+                                                            of each RAM sector. */
 #define RCRS0OFF_1_L                     (0x0001)
 #define RCRS0OFF_2                       (0x0002)        /* Turns off this RAM sector entering LPM3 and LPM4, the RAM 
-                                                            sector  remains off after wake-up. All data of this RAM sector
-                                                             is lost. See the devicespecific  data sheet to find the 
-                                                            number of available sectors, the address range,  and the size 
-                                                            of each RAM sector. */
+                                                            sector remains off after wake-up. All data of this RAM sector 
+                                                            is lost. See the devicespecific data sheet to find the number 
+                                                            of available sectors, the address range, and the size of each 
+                                                            RAM sector. */
 #define RCRS0OFF_2_L                     (0x0002)
 #define RCKEY                            (0x5a00)        /* */
 #define RCKEY_H                          (0x005a)
@@ -7939,22 +7795,22 @@ sfr_b(RTCPS_H);
 sfr_w(RTCIV);                                 /* Real-Time Clock Interrupt Vector Register */
 sfr_b(RTCIV_L);
 sfr_b(RTCIV_H);
-sfr_w(RTCTIM0);                               /* RTCTIM0 Register ? Hexadecimal Format */
+sfr_w(RTCTIM0);                               /* RTCTIM0 Register  Hexadecimal Format */
 sfr_b(RTCTIM0_L);
 sfr_b(RTCTIM0_H);
-sfr_w(RTCCNT12);                              /* Real-Time Counter 1, 2 */
+sfr_w(RTCCNT12);                              /* Real-Time Clock Counter 1 and 2  Register  Counter Mode */
 sfr_b(RTCCNT12_L);
 sfr_b(RTCCNT12_H);
 sfr_w(RTCTIM1);                               /* Real-Time Clock Hour, Day of Week */
 sfr_b(RTCTIM1_L);
 sfr_b(RTCTIM1_H);
-sfr_w(RTCCNT34);                              /* Real-Time Counter 3, 4 */
+sfr_w(RTCCNT34);                              /* Real-Time Clock Counter 3 and 4  Register  Counter Mode */
 sfr_b(RTCCNT34_L);
 sfr_b(RTCCNT34_H);
 sfr_w(RTCDATE);                               /* RTCDATE - Hexadecimal Format */
 sfr_b(RTCDATE_L);
 sfr_b(RTCDATE_H);
-sfr_w(RTCYEAR);                               /* RTCYEAR Register ? Hexadecimal Format */
+sfr_w(RTCYEAR);                               /* RTCYEAR Register  Hexadecimal Format */
 sfr_b(RTCYEAR_L);
 sfr_b(RTCYEAR_H);
 sfr_w(RTCAMINHR);                             /* RTCMINHR - Hexadecimal Format */
@@ -8038,11 +7894,11 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define OFS_BCD2BIN_L                    OFS_BCD2BIN
 #define OFS_BCD2BIN_H                    OFS_BCD2BIN+1
 #define OFS_RT0PS                        (0x000C)
-#define OFS_RT1PS                        (0x000C)
+#define OFS_RT1PS                        (0x000D)
 #define OFS_RTCCNT1                      (0x0010)
-#define OFS_RTCCNT2                      (0x0010)
+#define OFS_RTCCNT2                      (0x0011)
 #define OFS_RTCCNT3                      (0x0012)
-#define OFS_RTCCNT4                      (0x0012)
+#define OFS_RTCCNT4                      (0x0013)
 
 /* RTC_C Control Bits */
 
@@ -8431,8 +8287,6 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define RT1SSEL__RT0PS_H                 (0x0080)
 
 /* RTCIV Control Bits */
-#define RT1SSEL                          (0xc000)        /* Prescale timer 1 clock source select */
-#define RT1SSEL_H                        (0x00c0)
 #define RTCIV0                           (0x0001)        /* Real-time clock interrupt vector value */
 #define RTCIV0_L                         (0x0001)
 #define RTCIV1                           (0x0002)        /* Real-time clock interrupt vector value */
@@ -8527,41 +8381,41 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define MINUTES5_H                       (0x0020)
 
 /* RTCTIM0_BCD Control Bits */
-#define SECONDSLOWDIGIT                  (0x000f)        /* Seconds ? low digit (0 to 9) */
+#define SECONDSLOWDIGIT                  (0x000f)        /* Seconds  low digit (0 to 9) */
 #define SECONDSLOWDIGIT_L                (0x000f)
-#define SECONDSLOWDIGIT0                 (0x0001)        /* Seconds ? low digit (0 to 9) */
+#define SECONDSLOWDIGIT0                 (0x0001)        /* Seconds  low digit (0 to 9) */
 #define SECONDSLOWDIGIT0_L               (0x0001)
-#define SECONDSLOWDIGIT1                 (0x0002)        /* Seconds ? low digit (0 to 9) */
+#define SECONDSLOWDIGIT1                 (0x0002)        /* Seconds  low digit (0 to 9) */
 #define SECONDSLOWDIGIT1_L               (0x0002)
-#define SECONDSLOWDIGIT2                 (0x0004)        /* Seconds ? low digit (0 to 9) */
+#define SECONDSLOWDIGIT2                 (0x0004)        /* Seconds  low digit (0 to 9) */
 #define SECONDSLOWDIGIT2_L               (0x0004)
-#define SECONDSLOWDIGIT3                 (0x0008)        /* Seconds ? low digit (0 to 9) */
+#define SECONDSLOWDIGIT3                 (0x0008)        /* Seconds  low digit (0 to 9) */
 #define SECONDSLOWDIGIT3_L               (0x0008)
-#define SECONDSHIGHDIGIT                 (0x0070)        /* Seconds ? high digit (0 to 5) */
+#define SECONDSHIGHDIGIT                 (0x0070)        /* Seconds  high digit (0 to 5) */
 #define SECONDSHIGHDIGIT_L               (0x0070)
-#define SECONDSHIGHDIGIT0                (0x0010)        /* Seconds ? high digit (0 to 5) */
+#define SECONDSHIGHDIGIT0                (0x0010)        /* Seconds  high digit (0 to 5) */
 #define SECONDSHIGHDIGIT0_L              (0x0010)
-#define SECONDSHIGHDIGIT1                (0x0020)        /* Seconds ? high digit (0 to 5) */
+#define SECONDSHIGHDIGIT1                (0x0020)        /* Seconds  high digit (0 to 5) */
 #define SECONDSHIGHDIGIT1_L              (0x0020)
-#define SECONDSHIGHDIGIT2                (0x0040)        /* Seconds ? high digit (0 to 5) */
+#define SECONDSHIGHDIGIT2                (0x0040)        /* Seconds  high digit (0 to 5) */
 #define SECONDSHIGHDIGIT2_L              (0x0040)
-#define MINUTESLOWDIGIT                  (0x0f00)        /* Minutes ? low digit (0 to 9) */
+#define MINUTESLOWDIGIT                  (0x0f00)        /* Minutes  low digit (0 to 9) */
 #define MINUTESLOWDIGIT_H                (0x000f)
-#define MINUTESLOWDIGIT0                 (0x0100)        /* Minutes ? low digit (0 to 9) */
+#define MINUTESLOWDIGIT0                 (0x0100)        /* Minutes  low digit (0 to 9) */
 #define MINUTESLOWDIGIT0_H               (0x0001)
-#define MINUTESLOWDIGIT1                 (0x0200)        /* Minutes ? low digit (0 to 9) */
+#define MINUTESLOWDIGIT1                 (0x0200)        /* Minutes  low digit (0 to 9) */
 #define MINUTESLOWDIGIT1_H               (0x0002)
-#define MINUTESLOWDIGIT2                 (0x0400)        /* Minutes ? low digit (0 to 9) */
+#define MINUTESLOWDIGIT2                 (0x0400)        /* Minutes  low digit (0 to 9) */
 #define MINUTESLOWDIGIT2_H               (0x0004)
-#define MINUTESLOWDIGIT3                 (0x0800)        /* Minutes ? low digit (0 to 9) */
+#define MINUTESLOWDIGIT3                 (0x0800)        /* Minutes  low digit (0 to 9) */
 #define MINUTESLOWDIGIT3_H               (0x0008)
-#define MINUTESHIGHDIGIT                 (0x7000)        /* Minutes ? high digit (0 to 5) */
+#define MINUTESHIGHDIGIT                 (0x7000)        /* Minutes  high digit (0 to 5) */
 #define MINUTESHIGHDIGIT_H               (0x0070)
-#define MINUTESHIGHDIGIT0                (0x1000)        /* Minutes ? high digit (0 to 5) */
+#define MINUTESHIGHDIGIT0                (0x1000)        /* Minutes  high digit (0 to 5) */
 #define MINUTESHIGHDIGIT0_H              (0x0010)
-#define MINUTESHIGHDIGIT1                (0x2000)        /* Minutes ? high digit (0 to 5) */
+#define MINUTESHIGHDIGIT1                (0x2000)        /* Minutes  high digit (0 to 5) */
 #define MINUTESHIGHDIGIT1_H              (0x0020)
-#define MINUTESHIGHDIGIT2                (0x4000)        /* Minutes ? high digit (0 to 5) */
+#define MINUTESHIGHDIGIT2                (0x4000)        /* Minutes  high digit (0 to 5) */
 #define MINUTESHIGHDIGIT2_H              (0x0040)
 
 /* RTCTIM1 Control Bits */
@@ -8587,21 +8441,21 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define DAYOFWEEK2_H                     (0x0004)
 
 /* RTCTIM1_BCD Control Bits */
-#define HOURSLOWDIGIT                    (0x000f)        /* Hours ? low digit (0 to 9) */
+#define HOURSLOWDIGIT                    (0x000f)        /* Hours  low digit (0 to 9) */
 #define HOURSLOWDIGIT_L                  (0x000f)
-#define HOURSLOWDIGIT0                   (0x0001)        /* Hours ? low digit (0 to 9) */
+#define HOURSLOWDIGIT0                   (0x0001)        /* Hours  low digit (0 to 9) */
 #define HOURSLOWDIGIT0_L                 (0x0001)
-#define HOURSLOWDIGIT1                   (0x0002)        /* Hours ? low digit (0 to 9) */
+#define HOURSLOWDIGIT1                   (0x0002)        /* Hours  low digit (0 to 9) */
 #define HOURSLOWDIGIT1_L                 (0x0002)
-#define HOURSLOWDIGIT2                   (0x0004)        /* Hours ? low digit (0 to 9) */
+#define HOURSLOWDIGIT2                   (0x0004)        /* Hours  low digit (0 to 9) */
 #define HOURSLOWDIGIT2_L                 (0x0004)
-#define HOURSLOWDIGIT3                   (0x0008)        /* Hours ? low digit (0 to 9) */
+#define HOURSLOWDIGIT3                   (0x0008)        /* Hours  low digit (0 to 9) */
 #define HOURSLOWDIGIT3_L                 (0x0008)
-#define HOURSHIGHDIGIT                   (0x0030)        /* Hours ? high digit (0 to 2) */
+#define HOURSHIGHDIGIT                   (0x0030)        /* Hours  high digit (0 to 2) */
 #define HOURSHIGHDIGIT_L                 (0x0030)
-#define HOURSHIGHDIGIT0                  (0x0010)        /* Hours ? high digit (0 to 2) */
+#define HOURSHIGHDIGIT0                  (0x0010)        /* Hours  high digit (0 to 2) */
 #define HOURSHIGHDIGIT0_L                (0x0010)
-#define HOURSHIGHDIGIT1                  (0x0020)        /* Hours ? high digit (0 to 2) */
+#define HOURSHIGHDIGIT1                  (0x0020)        /* Hours  high digit (0 to 2) */
 #define HOURSHIGHDIGIT1_L                (0x0020)
 
 /* RTCDATE Control Bits */
@@ -8629,75 +8483,75 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define MONTH3_H                         (0x0008)
 
 /* RTCDATE_BCD Control Bits */
-#define DAYLOWDIGIT                      (0x000f)        /* Day of month ? low digit (0 to 9) */
+#define DAYLOWDIGIT                      (0x000f)        /* Day of month  low digit (0 to 9) */
 #define DAYLOWDIGIT_L                    (0x000f)
-#define DAYLOWDIGIT0                     (0x0001)        /* Day of month ? low digit (0 to 9) */
+#define DAYLOWDIGIT0                     (0x0001)        /* Day of month  low digit (0 to 9) */
 #define DAYLOWDIGIT0_L                   (0x0001)
-#define DAYLOWDIGIT1                     (0x0002)        /* Day of month ? low digit (0 to 9) */
+#define DAYLOWDIGIT1                     (0x0002)        /* Day of month  low digit (0 to 9) */
 #define DAYLOWDIGIT1_L                   (0x0002)
-#define DAYLOWDIGIT2                     (0x0004)        /* Day of month ? low digit (0 to 9) */
+#define DAYLOWDIGIT2                     (0x0004)        /* Day of month  low digit (0 to 9) */
 #define DAYLOWDIGIT2_L                   (0x0004)
-#define DAYLOWDIGIT3                     (0x0008)        /* Day of month ? low digit (0 to 9) */
+#define DAYLOWDIGIT3                     (0x0008)        /* Day of month  low digit (0 to 9) */
 #define DAYLOWDIGIT3_L                   (0x0008)
-#define DAYHIGHDIGIT                     (0x0030)        /* Day of month ? high digit (0 to 3) */
+#define DAYHIGHDIGIT                     (0x0030)        /* Day of month  high digit (0 to 3) */
 #define DAYHIGHDIGIT_L                   (0x0030)
-#define DAYHIGHDIGIT0                    (0x0010)        /* Day of month ? high digit (0 to 3) */
+#define DAYHIGHDIGIT0                    (0x0010)        /* Day of month  high digit (0 to 3) */
 #define DAYHIGHDIGIT0_L                  (0x0010)
-#define DAYHIGHDIGIT1                    (0x0020)        /* Day of month ? high digit (0 to 3) */
+#define DAYHIGHDIGIT1                    (0x0020)        /* Day of month  high digit (0 to 3) */
 #define DAYHIGHDIGIT1_L                  (0x0020)
-#define MONTHLOWDIGIT                    (0x0f00)        /* Month ? low digit (0 to 9) */
+#define MONTHLOWDIGIT                    (0x0f00)        /* Month  low digit (0 to 9) */
 #define MONTHLOWDIGIT_H                  (0x000f)
-#define MONTHLOWDIGIT0                   (0x0100)        /* Month ? low digit (0 to 9) */
+#define MONTHLOWDIGIT0                   (0x0100)        /* Month  low digit (0 to 9) */
 #define MONTHLOWDIGIT0_H                 (0x0001)
-#define MONTHLOWDIGIT1                   (0x0200)        /* Month ? low digit (0 to 9) */
+#define MONTHLOWDIGIT1                   (0x0200)        /* Month  low digit (0 to 9) */
 #define MONTHLOWDIGIT1_H                 (0x0002)
-#define MONTHLOWDIGIT2                   (0x0400)        /* Month ? low digit (0 to 9) */
+#define MONTHLOWDIGIT2                   (0x0400)        /* Month  low digit (0 to 9) */
 #define MONTHLOWDIGIT2_H                 (0x0004)
-#define MONTHLOWDIGIT3                   (0x0800)        /* Month ? low digit (0 to 9) */
+#define MONTHLOWDIGIT3                   (0x0800)        /* Month  low digit (0 to 9) */
 #define MONTHLOWDIGIT3_H                 (0x0008)
-#define MONTHHIGHDIGIT                   (0x1000)        /* Month ? high digit (0 or 1) */
+#define MONTHHIGHDIGIT                   (0x1000)        /* Month  high digit (0 or 1) */
 #define MONTHHIGHDIGIT_H                 (0x0010)
 
 /* RTCYEAR Control Bits */
-#define YEARLOWBYTE                      (0x00ff)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE                      (0x00ff)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE_L                    (0x00ff)
-#define YEARLOWBYTE0                     (0x0001)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE0                     (0x0001)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE0_L                   (0x0001)
-#define YEARLOWBYTE1                     (0x0002)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE1                     (0x0002)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE1_L                   (0x0002)
-#define YEARLOWBYTE2                     (0x0004)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE2                     (0x0004)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE2_L                   (0x0004)
-#define YEARLOWBYTE3                     (0x0008)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE3                     (0x0008)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE3_L                   (0x0008)
-#define YEARLOWBYTE4                     (0x0010)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE4                     (0x0010)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE4_L                   (0x0010)
-#define YEARLOWBYTE5                     (0x0020)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE5                     (0x0020)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE5_L                   (0x0020)
-#define YEARLOWBYTE6                     (0x0040)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE6                     (0x0040)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE6_L                   (0x0040)
-#define YEARLOWBYTE7                     (0x0080)        /* Year ? low byte. Valid values for Year are 0 to 4095. */
+#define YEARLOWBYTE7                     (0x0080)        /* Year  low byte. Valid values for Year are 0 to 4095. */
 #define YEARLOWBYTE7_L                   (0x0080)
-#define YEARHIGHBYTE                     (0x0f00)        /* Year ? high byte. Valid values for Year are 0 to 4095. */
+#define YEARHIGHBYTE                     (0x0f00)        /* Year  high byte. Valid values for Year are 0 to 4095. */
 #define YEARHIGHBYTE_H                   (0x000f)
-#define YEARHIGHBYTE0                    (0x0100)        /* Year ? high byte. Valid values for Year are 0 to 4095. */
+#define YEARHIGHBYTE0                    (0x0100)        /* Year  high byte. Valid values for Year are 0 to 4095. */
 #define YEARHIGHBYTE0_H                  (0x0001)
-#define YEARHIGHBYTE1                    (0x0200)        /* Year ? high byte. Valid values for Year are 0 to 4095. */
+#define YEARHIGHBYTE1                    (0x0200)        /* Year  high byte. Valid values for Year are 0 to 4095. */
 #define YEARHIGHBYTE1_H                  (0x0002)
-#define YEARHIGHBYTE2                    (0x0400)        /* Year ? high byte. Valid values for Year are 0 to 4095. */
+#define YEARHIGHBYTE2                    (0x0400)        /* Year  high byte. Valid values for Year are 0 to 4095. */
 #define YEARHIGHBYTE2_H                  (0x0004)
-#define YEARHIGHBYTE3                    (0x0800)        /* Year ? high byte. Valid values for Year are 0 to 4095. */
+#define YEARHIGHBYTE3                    (0x0800)        /* Year  high byte. Valid values for Year are 0 to 4095. */
 #define YEARHIGHBYTE3_H                  (0x0008)
 
 /* RTCYEAR_BCD Control Bits */
-#define YEAR                             (0x000f)        /* Year ? lowest digit (0 to 9) */
+#define YEAR                             (0x000f)        /* Year  lowest digit (0 to 9) */
 #define YEAR_L                           (0x000f)
-#define YEAR0                            (0x0001)        /* Year ? lowest digit (0 to 9) */
+#define YEAR0                            (0x0001)        /* Year  lowest digit (0 to 9) */
 #define YEAR0_L                          (0x0001)
-#define YEAR1                            (0x0002)        /* Year ? lowest digit (0 to 9) */
+#define YEAR1                            (0x0002)        /* Year  lowest digit (0 to 9) */
 #define YEAR1_L                          (0x0002)
-#define YEAR2                            (0x0004)        /* Year ? lowest digit (0 to 9) */
+#define YEAR2                            (0x0004)        /* Year  lowest digit (0 to 9) */
 #define YEAR2_L                          (0x0004)
-#define YEAR3                            (0x0008)        /* Year ? lowest digit (0 to 9) */
+#define YEAR3                            (0x0008)        /* Year  lowest digit (0 to 9) */
 #define YEAR3_L                          (0x0008)
 #define DECADE                           (0x00f0)        /* Decade (0 to 9) */
 #define DECADE_L                         (0x00f0)
@@ -8709,23 +8563,23 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define DECADE2_L                        (0x0040)
 #define DECADE3                          (0x0080)        /* Decade (0 to 9) */
 #define DECADE3_L                        (0x0080)
-#define CENTURYLOWDIGIT                  (0x0f00)        /* Century ? low digit (0 to 9) */
+#define CENTURYLOWDIGIT                  (0x0f00)        /* Century  low digit (0 to 9) */
 #define CENTURYLOWDIGIT_H                (0x000f)
-#define CENTURYLOWDIGIT0                 (0x0100)        /* Century ? low digit (0 to 9) */
+#define CENTURYLOWDIGIT0                 (0x0100)        /* Century  low digit (0 to 9) */
 #define CENTURYLOWDIGIT0_H               (0x0001)
-#define CENTURYLOWDIGIT1                 (0x0200)        /* Century ? low digit (0 to 9) */
+#define CENTURYLOWDIGIT1                 (0x0200)        /* Century  low digit (0 to 9) */
 #define CENTURYLOWDIGIT1_H               (0x0002)
-#define CENTURYLOWDIGIT2                 (0x0400)        /* Century ? low digit (0 to 9) */
+#define CENTURYLOWDIGIT2                 (0x0400)        /* Century  low digit (0 to 9) */
 #define CENTURYLOWDIGIT2_H               (0x0004)
-#define CENTURYLOWDIGIT3                 (0x0800)        /* Century ? low digit (0 to 9) */
+#define CENTURYLOWDIGIT3                 (0x0800)        /* Century  low digit (0 to 9) */
 #define CENTURYLOWDIGIT3_H               (0x0008)
-#define CENTURYHIGHDIGIT                 (0x7000)        /* Century ? high digit (0 to 4) */
+#define CENTURYHIGHDIGIT                 (0x7000)        /* Century  high digit (0 to 4) */
 #define CENTURYHIGHDIGIT_H               (0x0070)
-#define CENTURYHIGHDIGIT0                (0x1000)        /* Century ? high digit (0 to 4) */
+#define CENTURYHIGHDIGIT0                (0x1000)        /* Century  high digit (0 to 4) */
 #define CENTURYHIGHDIGIT0_H              (0x0010)
-#define CENTURYHIGHDIGIT1                (0x2000)        /* Century ? high digit (0 to 4) */
+#define CENTURYHIGHDIGIT1                (0x2000)        /* Century  high digit (0 to 4) */
 #define CENTURYHIGHDIGIT1_H              (0x0020)
-#define CENTURYHIGHDIGIT2                (0x4000)        /* Century ? high digit (0 to 4) */
+#define CENTURYHIGHDIGIT2                (0x4000)        /* Century  high digit (0 to 4) */
 #define CENTURYHIGHDIGIT2_H              (0x0040)
 
 /* RTCAMINHR Control Bits */
@@ -8775,21 +8629,21 @@ sfr_b(RTCCNT4);                               /* The RTCCNT4 register is the cou
 #define DAYAE_H                          (0x0080)
 
 /* RTCADOWDAY_BCD Control Bits */
-#define DAY_LD                           (0x0f00)        /* Day of month ? low digit (0 to 9) */
+#define DAY_LD                           (0x0f00)        /* Day of month  low digit (0 to 9) */
 #define DAY_LD_H                         (0x000f)
-#define DAY_LD0                          (0x0100)        /* Day of month ? low digit (0 to 9) */
+#define DAY_LD0                          (0x0100)        /* Day of month  low digit (0 to 9) */
 #define DAY_LD0_H                        (0x0001)
-#define DAY_LD1                          (0x0200)        /* Day of month ? low digit (0 to 9) */
+#define DAY_LD1                          (0x0200)        /* Day of month  low digit (0 to 9) */
 #define DAY_LD1_H                        (0x0002)
-#define DAY_LD2                          (0x0400)        /* Day of month ? low digit (0 to 9) */
+#define DAY_LD2                          (0x0400)        /* Day of month  low digit (0 to 9) */
 #define DAY_LD2_H                        (0x0004)
-#define DAY_LD3                          (0x0800)        /* Day of month ? low digit (0 to 9) */
+#define DAY_LD3                          (0x0800)        /* Day of month  low digit (0 to 9) */
 #define DAY_LD3_H                        (0x0008)
-#define DAY_HD                           (0x3000)        /* Day of month ? high digit (0 to 3) */
+#define DAY_HD                           (0x3000)        /* Day of month  high digit (0 to 3) */
 #define DAY_HD_H                         (0x0030)
-#define DAY_HD0                          (0x1000)        /* Day of month ? high digit (0 to 3) */
+#define DAY_HD0                          (0x1000)        /* Day of month  high digit (0 to 3) */
 #define DAY_HD0_H                        (0x0010)
-#define DAY_HD1                          (0x2000)        /* Day of month ? high digit (0 to 3) */
+#define DAY_HD1                          (0x2000)        /* Day of month  high digit (0 to 3) */
 #define DAY_HD1_H                        (0x0020)
 
 
@@ -8903,10 +8757,10 @@ sfr_b(SFRRPCR_H);
                                                             automatically when both JMBI0 and JMBI1 have been read by the 
                                                             CPU. This bit is also cleared when the associated vector in 
                                                             SYSUNIV has been read */
-#define JMBINIFG_1                       (0x0040)        /* Interrupt pending. A message is waiting in the JMBIN registers.
-                                                             In 16-bit mode (JMBMODE = 0) when JMBI0 has been written by 
-                                                            the JTAG module. In 32-bit mode (JMBMODE = 1) when JMBI0 and 
-                                                            JMBI1 have been written by the JTAG module. */
+#define JMBINIFG_1                       (0x0040)        /* Interrupt pending. A message is waiting in the JMBIN 
+                                                            registers. In 16-bit mode (JMBMODE = 0) when JMBI0 has been 
+                                                            written by the JTAG module. In 32-bit mode (JMBMODE = 1) when 
+                                                            JMBI0 and JMBI1 have been written by the JTAG module. */
 #define JMBINIFG_1_L                     (0x0040)
 #define JMBOUTIFG                        (0x0080)        /* JTAG mailbox output interrupt flag */
 #define JMBOUTIFG_L                      (0x0080)
@@ -8919,9 +8773,10 @@ sfr_b(SFRRPCR_H);
                                                             associated vector in SYSUNIV has been read. */
 #define JMBOUTIFG_1                      (0x0080)        /* Interrupt pending. JMBO registers are ready for new messages. 
                                                             In 16-bit mode (JMBMODE = 0), JMBO0 has been received by the 
-                                                            JTAG module and is ready for a new message from the CPU. In 32-
-                                                            bit mode (JMBMODE = 1), JMBO0 and JMBO1 have been received by 
-                                                            the JTAG module and are ready for new messages from the CPU. */
+                                                            JTAG module and is ready for a new message from the CPU. In 
+                                                            32-bit mode (JMBMODE = 1), JMBO0 and JMBO1 have been received 
+                                                            by the JTAG module and are ready for new messages from the 
+                                                            CPU. */
 #define JMBOUTIFG_1_L                    (0x0080)
 
 /* SFRRPCR Control Bits */
@@ -9655,43 +9510,6 @@ sfr_b(TA0IV_H);
 #define CM__BOTH                         (0xc000)        /* Capture on both rising and falling edges */
 #define CM__BOTH_H                       (0x00c0)
 
-/* TA0R Control Bits */
-#define TAXR                             (0xffff)        /* Timer_A count register */
-#define TAXR_L                           (0x00ff)
-#define TAXR_H                           (0x00ff)
-#define TAXR0                            (0x0001)        /* Timer_A count register */
-#define TAXR0_L                          (0x0001)
-#define TAXR1                            (0x0002)        /* Timer_A count register */
-#define TAXR1_L                          (0x0002)
-#define TAXR2                            (0x0004)        /* Timer_A count register */
-#define TAXR2_L                          (0x0004)
-#define TAXR3                            (0x0008)        /* Timer_A count register */
-#define TAXR3_L                          (0x0008)
-#define TAXR4                            (0x0010)        /* Timer_A count register */
-#define TAXR4_L                          (0x0010)
-#define TAXR5                            (0x0020)        /* Timer_A count register */
-#define TAXR5_L                          (0x0020)
-#define TAXR6                            (0x0040)        /* Timer_A count register */
-#define TAXR6_L                          (0x0040)
-#define TAXR7                            (0x0080)        /* Timer_A count register */
-#define TAXR7_L                          (0x0080)
-#define TAXR8                            (0x0100)        /* Timer_A count register */
-#define TAXR8_H                          (0x0001)
-#define TAXR9                            (0x0200)        /* Timer_A count register */
-#define TAXR9_H                          (0x0002)
-#define TAXR10                           (0x0400)        /* Timer_A count register */
-#define TAXR10_H                         (0x0004)
-#define TAXR11                           (0x0800)        /* Timer_A count register */
-#define TAXR11_H                         (0x0008)
-#define TAXR12                           (0x1000)        /* Timer_A count register */
-#define TAXR12_H                         (0x0010)
-#define TAXR13                           (0x2000)        /* Timer_A count register */
-#define TAXR13_H                         (0x0020)
-#define TAXR14                           (0x4000)        /* Timer_A count register */
-#define TAXR14_H                         (0x0040)
-#define TAXR15                           (0x8000)        /* Timer_A count register */
-#define TAXR15_H                         (0x0080)
-
 /* TA0EX0 Control Bits */
 #define TAIDEX                           (0x0007)        /* Input divider expansion */
 #define TAIDEX_L                         (0x0007)
@@ -9787,8 +9605,8 @@ sfr_b(TA0IV_H);
 #define TAIV_12                          (0x000c)        /* Interrupt Source: Capture/compare 6; Interrupt Flag: TAxCCR6 
                                                             CCIFG */
 #define TAIV_12_L                        (0x000c)
-#define TAIV_14                          (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TAxCTL TAIFG;
-                                                            Interrupt Priority: Lowest */
+#define TAIV_14                          (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TAxCTL 
+                                                            TAIFG; Interrupt Priority: Lowest */
 #define TAIV_14_L                        (0x000e)
 #define TAIV__NONE                       (0x0000)        /* No interrupt pending */
 #define TAIV__TACCR1                     (0x0002)        /* Interrupt Source: Capture/compare 1; Interrupt Flag: TAxCCR1 
@@ -9809,8 +9627,8 @@ sfr_b(TA0IV_H);
 #define TAIV__TACCR6                     (0x000c)        /* Interrupt Source: Capture/compare 6; Interrupt Flag: TAxCCR6 
                                                             CCIFG */
 #define TAIV__TACCR6_L                   (0x000c)
-#define TAIV__TAIFG                      (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TAxCTL TAIFG;
-                                                            Interrupt Priority: Lowest */
+#define TAIV__TAIFG                      (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TAxCTL 
+                                                            TAIFG; Interrupt Priority: Lowest */
 #define TAIV__TAIFG_L                    (0x000e)
 
 
@@ -10278,9 +10096,10 @@ sfr_b(TB0IV_H);
 #define TBCLGRP1                         (0x4000)        /* TBxCLn group */
 #define TBCLGRP1_H                       (0x0040)
 #define TBCLGRP_0                        (0x0000)        /* Each TBxCLn latch loads independently */
-#define TBCLGRP_1                        (0x2000)        /* TBxCL1+TBxCL2 (TBxCCR1 CLLD bits control the update); TBxCL3+
-                                                            TBxCL4 (TBxCCR3 CLLD bits control the update); TBxCL5+TBxCL6 (
-                                                            TBxCCR5 CLLD bits control the update); TBxCL0 independent */
+#define TBCLGRP_1                        (0x2000)        /* TBxCL1+TBxCL2 (TBxCCR1 CLLD bits control the update); 
+                                                            TBxCL3+TBxCL4 (TBxCCR3 CLLD bits control the update); 
+                                                            TBxCL5+TBxCL6 (TBxCCR5 CLLD bits control the update); TBxCL0 
+                                                            independent */
 #define TBCLGRP_1_H                      (0x0020)
 #define TBCLGRP_2                        (0x4000)        /* TBxCL1+TBxCL2+TBxCL3 (TBxCCR1 CLLD bits control the update); 
                                                             TBxCL4+TBxCL5+TBxCL6 (TBxCCR4 CLLD bits control the update); 
@@ -10301,85 +10120,11 @@ sfr_b(TB0IV_H);
 #define CLLD_1                           (0x0200)        /* TBxCLn loads when TBxR counts to 0 */
 #define CLLD_1_H                         (0x0002)
 #define CLLD_2                           (0x0400)        /* TBxCLn loads when TBxR counts to 0 (up or continuous mode). 
-                                                            TBxCLn loads when TBxR counts to TBxCL0 or to 0 (up/down mode).
- */
+                                                            TBxCLn loads when TBxR counts to TBxCL0 or to 0 (up/down 
+                                                            mode). */
 #define CLLD_2_H                         (0x0004)
 #define CLLD_3                           (0x0600)        /* TBxCLn loads when TBxR counts to TBxCLn */
 #define CLLD_3_H                         (0x0006)
-
-/* TB0R Control Bits */
-#define TBXR                             (0xffff)        /* Timer_B count register */
-#define TBXR_L                           (0x00ff)
-#define TBXR_H                           (0x00ff)
-#define TBXR0                            (0x0001)        /* Timer_B count register */
-#define TBXR0_L                          (0x0001)
-#define TBXR1                            (0x0002)        /* Timer_B count register */
-#define TBXR1_L                          (0x0002)
-#define TBXR2                            (0x0004)        /* Timer_B count register */
-#define TBXR2_L                          (0x0004)
-#define TBXR3                            (0x0008)        /* Timer_B count register */
-#define TBXR3_L                          (0x0008)
-#define TBXR4                            (0x0010)        /* Timer_B count register */
-#define TBXR4_L                          (0x0010)
-#define TBXR5                            (0x0020)        /* Timer_B count register */
-#define TBXR5_L                          (0x0020)
-#define TBXR6                            (0x0040)        /* Timer_B count register */
-#define TBXR6_L                          (0x0040)
-#define TBXR7                            (0x0080)        /* Timer_B count register */
-#define TBXR7_L                          (0x0080)
-#define TBXR8                            (0x0100)        /* Timer_B count register */
-#define TBXR8_H                          (0x0001)
-#define TBXR9                            (0x0200)        /* Timer_B count register */
-#define TBXR9_H                          (0x0002)
-#define TBXR10                           (0x0400)        /* Timer_B count register */
-#define TBXR10_H                         (0x0004)
-#define TBXR11                           (0x0800)        /* Timer_B count register */
-#define TBXR11_H                         (0x0008)
-#define TBXR12                           (0x1000)        /* Timer_B count register */
-#define TBXR12_H                         (0x0010)
-#define TBXR13                           (0x2000)        /* Timer_B count register */
-#define TBXR13_H                         (0x0020)
-#define TBXR14                           (0x4000)        /* Timer_B count register */
-#define TBXR14_H                         (0x0040)
-#define TBXR15                           (0x8000)        /* Timer_B count register */
-#define TBXR15_H                         (0x0080)
-
-/* TB0CCR Control Bits */
-#define TBXCCRN                          (0xffff)        /* Timer_B capture/compare register. */
-#define TBXCCRN_L                        (0x00ff)
-#define TBXCCRN_H                        (0x00ff)
-#define TBXCCRN0                         (0x0001)        /* Timer_B capture/compare register. */
-#define TBXCCRN0_L                       (0x0001)
-#define TBXCCRN1                         (0x0002)        /* Timer_B capture/compare register. */
-#define TBXCCRN1_L                       (0x0002)
-#define TBXCCRN2                         (0x0004)        /* Timer_B capture/compare register. */
-#define TBXCCRN2_L                       (0x0004)
-#define TBXCCRN3                         (0x0008)        /* Timer_B capture/compare register. */
-#define TBXCCRN3_L                       (0x0008)
-#define TBXCCRN4                         (0x0010)        /* Timer_B capture/compare register. */
-#define TBXCCRN4_L                       (0x0010)
-#define TBXCCRN5                         (0x0020)        /* Timer_B capture/compare register. */
-#define TBXCCRN5_L                       (0x0020)
-#define TBXCCRN6                         (0x0040)        /* Timer_B capture/compare register. */
-#define TBXCCRN6_L                       (0x0040)
-#define TBXCCRN7                         (0x0080)        /* Timer_B capture/compare register. */
-#define TBXCCRN7_L                       (0x0080)
-#define TBXCCRN8                         (0x0100)        /* Timer_B capture/compare register. */
-#define TBXCCRN8_H                       (0x0001)
-#define TBXCCRN9                         (0x0200)        /* Timer_B capture/compare register. */
-#define TBXCCRN9_H                       (0x0002)
-#define TBXCCRN10                        (0x0400)        /* Timer_B capture/compare register. */
-#define TBXCCRN10_H                      (0x0004)
-#define TBXCCRN11                        (0x0800)        /* Timer_B capture/compare register. */
-#define TBXCCRN11_H                      (0x0008)
-#define TBXCCRN12                        (0x1000)        /* Timer_B capture/compare register. */
-#define TBXCCRN12_H                      (0x0010)
-#define TBXCCRN13                        (0x2000)        /* Timer_B capture/compare register. */
-#define TBXCCRN13_H                      (0x0020)
-#define TBXCCRN14                        (0x4000)        /* Timer_B capture/compare register. */
-#define TBXCCRN14_H                      (0x0040)
-#define TBXCCRN15                        (0x8000)        /* Timer_B capture/compare register. */
-#define TBXCCRN15_H                      (0x0080)
 
 /* TB0EX0 Control Bits */
 #define TBIDEX                           (0x0007)        /* Input divider expansion */
@@ -10476,8 +10221,8 @@ sfr_b(TB0IV_H);
 #define TBIV_12                          (0x000c)        /* Interrupt Source: Capture/compare 6; Interrupt Flag: TBxCCR6 
                                                             CCIFG */
 #define TBIV_12_L                        (0x000c)
-#define TBIV_14                          (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL TBIFG;
-                                                            Interrupt Priority: Lowest */
+#define TBIV_14                          (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL 
+                                                            TBIFG; Interrupt Priority: Lowest */
 #define TBIV_14_L                        (0x000e)
 #define TBIV__NONE                       (0x0000)        /* No interrupt pending */
 #define TBIV__TBCCR1                     (0x0002)        /* Interrupt Source: Capture/compare 1; Interrupt Flag: TBxCCR1 
@@ -10498,8 +10243,8 @@ sfr_b(TB0IV_H);
 #define TBIV__TBCCR6                     (0x000c)        /* Interrupt Source: Capture/compare 6; Interrupt Flag: TBxCCR6 
                                                             CCIFG */
 #define TBIV__TBCCR6_L                   (0x000c)
-#define TBIV__TBIFG                      (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL TBIFG;
-                                                            Interrupt Priority: Lowest */
+#define TBIV__TBIFG                      (0x000e)        /* Interrupt Source: Timer overflow; Interrupt Flag: TBxCTL 
+                                                            TBIFG; Interrupt Priority: Lowest */
 #define TBIV__TBIFG_L                    (0x000e)
 
 
@@ -10730,8 +10475,8 @@ sfr_b(UCA0IV_H);
 #define UCDORM_L                         (0x0008)
 #define UCDORM_0                         (0x0000)        /* Not dormant. All received characters set UCRXIFG. */
 #define UCDORM_1                         (0x0008)        /* Dormant. Only characters that are preceded by an idle-line or 
-                                                            with address bit set UCRXIFG. In UART mode with automatic baud-
-                                                            rate detection, only the combination of a break and synch 
+                                                            with address bit set UCRXIFG. In UART mode with automatic 
+                                                            baud-rate detection, only the combination of a break and synch
                                                             field sets UCRXIFG. */
 #define UCDORM_1_L                       (0x0008)
 #define UCBRKIE                          (0x0010)        /* Receive break character interrupt enable */
@@ -10811,8 +10556,8 @@ sfr_b(UCA0IV_H);
 #define UCPEN_H                          (0x0080)
 #define UCPEN_0                          (0x0000)        /* Parity disabled */
 #define UCPEN_1                          (0x8000)        /* Parity enabled. Parity bit is generated (UCAxTXD) and expected
-                                                             (UCAxRXD). In address-bit multiprocessor mode, the address 
-                                                            bit is included in the parity calculation. */
+                                                            (UCAxRXD). In address-bit multiprocessor mode, the address bit
+                                                            is included in the parity calculation. */
 #define UCPEN_1_H                        (0x0080)
 
 /* UCA0CTLW0_SPI Control Bits */
@@ -11185,8 +10930,8 @@ sfr_b(UCA0IV_H);
 #define UCIV15                           (0x8000)        /* eUSCI_A interrupt vector value */
 #define UCIV15_H                         (0x0080)
 #define UCIV_0                           (0x0000)        /* No interrupt pending */
-#define UCIV_2                           (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: UCRXIFG;
-                                                            Interrupt Priority: Highest */
+#define UCIV_2                           (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: 
+                                                            UCRXIFG; Interrupt Priority: Highest */
 #define UCIV_2_L                         (0x0002)
 #define UCIV_4                           (0x0004)        /* Interrupt Source: Transmit buffer empty; Interrupt Flag: 
                                                             UCTXIFG */
@@ -11197,8 +10942,8 @@ sfr_b(UCA0IV_H);
                                                             UCTXCPTIFG; Interrupt Priority: Lowest */
 #define UCIV_8_L                         (0x0008)
 #define UCIV__NONE                       (0x0000)        /* No interrupt pending */
-#define UCIV__UCRXIFG                    (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: UCRXIFG;
-                                                            Interrupt Priority: Highest */
+#define UCIV__UCRXIFG                    (0x0002)        /* Interrupt Source: Receive buffer full; Interrupt Flag: 
+                                                            UCRXIFG; Interrupt Priority: Highest */
 #define UCIV__UCRXIFG_L                  (0x0002)
 #define UCIV__UCTXIFG                    (0x0004)        /* Interrupt Source: Transmit buffer empty; Interrupt Flag: 
                                                             UCTXIFG */
@@ -12544,43 +12289,43 @@ sfr_b(UCB3IV_H);
 * Interrupt Vectors (offset from 0xFF80 + 0x10 for Password)
 ************************************************************/
 
-#define LEA_VECTOR             (18)                     /* 0x0FFB4 */
-#define PORT8_VECTOR           (19)                     /* 0x0FFB6 */
-#define PORT7_VECTOR           (20)                     /* 0x0FFB8 */
-#define EUSCI_B3_VECTOR        (21)                     /* 0x0FFBA */
-#define EUSCI_B2_VECTOR        (22)                     /* 0x0FFBC */
-#define EUSCI_B1_VECTOR        (23)                     /* 0x0FFBE */
-#define EUSCI_A3_VECTOR        (24)                     /* 0x0FFC0 */
-#define EUSCI_A2_VECTOR        (25)                     /* 0x0FFC2 */
-#define PORT6_VECTOR           (26)                     /* 0x0FFC4 */
-#define PORT5_VECTOR           (27)                     /* 0x0FFC6 */
-#define TIMER4_A1_VECTOR       (28)                     /* 0x0FFC8 */
-#define TIMER4_A0_VECTOR       (29)                     /* 0x0FFCA */
-#define AES256_VECTOR          (30)                     /* 0x0FFCC */
-#define RTC_C_VECTOR           (31)                     /* 0x0FFCE */
-#define PORT4_VECTOR           (32)                     /* 0x0FFD0 */
-#define PORT3_VECTOR           (33)                     /* 0x0FFD2 */
-#define TIMER3_A1_VECTOR       (34)                     /* 0x0FFD4 */
-#define TIMER3_A0_VECTOR       (35)                     /* 0x0FFD6 */
-#define PORT2_VECTOR           (36)                     /* 0x0FFD8 */
-#define TIMER2_A1_VECTOR       (37)                     /* 0x0FFDA */
-#define TIMER2_A0_VECTOR       (38)                     /* 0x0FFDC */
-#define PORT1_VECTOR           (39)                     /* 0x0FFDE */
-#define TIMER1_A1_VECTOR       (40)                     /* 0x0FFE0 */
-#define TIMER1_A0_VECTOR       (41)                     /* 0x0FFE2 */
-#define DMA_VECTOR             (42)                     /* 0x0FFE4 */
-#define EUSCI_A1_VECTOR        (43)                     /* 0x0FFE6 */
-#define TIMER0_A1_VECTOR       (44)                     /* 0x0FFE8 */
-#define TIMER0_A0_VECTOR       (45)                     /* 0x0FFEA */
-#define ADC12_B_VECTOR         (46)                     /* 0x0FFEC */
-#define EUSCI_B0_VECTOR        (47)                     /* 0x0FFEE */
-#define EUSCI_A0_VECTOR        (48)                     /* 0x0FFF0 */
-#define WDT_VECTOR             (49)                     /* 0x0FFF2 */
-#define TIMER0_B1_VECTOR       (50)                     /* 0x0FFF4 */
-#define TIMER0_B0_VECTOR       (51)                     /* 0x0FFF6 */
-#define COMP_E_VECTOR          (52)                     /* 0x0FFF8 */
-#define UNMI_VECTOR            (53)                     /* 0x0FFFA */
-#define SYSNMI_VECTOR          (54)                     /* 0x0FFFC */
+#define LEA_VECTOR             (18)                     /* 0xFFB4 */
+#define PORT8_VECTOR           (19)                     /* 0xFFB6 */
+#define PORT7_VECTOR           (20)                     /* 0xFFB8 */
+#define EUSCI_B3_VECTOR        (21)                     /* 0xFFBA */
+#define EUSCI_B2_VECTOR        (22)                     /* 0xFFBC */
+#define EUSCI_B1_VECTOR        (23)                     /* 0xFFBE */
+#define EUSCI_A3_VECTOR        (24)                     /* 0xFFC0 */
+#define EUSCI_A2_VECTOR        (25)                     /* 0xFFC2 */
+#define PORT6_VECTOR           (26)                     /* 0xFFC4 */
+#define PORT5_VECTOR           (27)                     /* 0xFFC6 */
+#define TIMER4_A1_VECTOR       (28)                     /* 0xFFC8 */
+#define TIMER4_A0_VECTOR       (29)                     /* 0xFFCA */
+#define AES256_VECTOR          (30)                     /* 0xFFCC */
+#define RTC_C_VECTOR           (31)                     /* 0xFFCE */
+#define PORT4_VECTOR           (32)                     /* 0xFFD0 */
+#define PORT3_VECTOR           (33)                     /* 0xFFD2 */
+#define TIMER3_A1_VECTOR       (34)                     /* 0xFFD4 */
+#define TIMER3_A0_VECTOR       (35)                     /* 0xFFD6 */
+#define PORT2_VECTOR           (36)                     /* 0xFFD8 */
+#define TIMER2_A1_VECTOR       (37)                     /* 0xFFDA */
+#define TIMER2_A0_VECTOR       (38)                     /* 0xFFDC */
+#define PORT1_VECTOR           (39)                     /* 0xFFDE */
+#define TIMER1_A1_VECTOR       (40)                     /* 0xFFE0 */
+#define TIMER1_A0_VECTOR       (41)                     /* 0xFFE2 */
+#define DMA_VECTOR             (42)                     /* 0xFFE4 */
+#define EUSCI_A1_VECTOR        (43)                     /* 0xFFE6 */
+#define TIMER0_A1_VECTOR       (44)                     /* 0xFFE8 */
+#define TIMER0_A0_VECTOR       (45)                     /* 0xFFEA */
+#define ADC12_B_VECTOR         (46)                     /* 0xFFEC */
+#define EUSCI_B0_VECTOR        (47)                     /* 0xFFEE */
+#define EUSCI_A0_VECTOR        (48)                     /* 0xFFF0 */
+#define WDT_VECTOR             (49)                     /* 0xFFF2 */
+#define TIMER0_B1_VECTOR       (50)                     /* 0xFFF4 */
+#define TIMER0_B0_VECTOR       (51)                     /* 0xFFF6 */
+#define COMP_E_VECTOR          (52)                     /* 0xFFF8 */
+#define UNMI_VECTOR            (53)                     /* 0xFFFA */
+#define SYSNMI_VECTOR          (54)                     /* 0xFFFC */
 #define RESET_VECTOR           ("reset")                /* 0xFFFE Reset (Highest Priority) */
 
 

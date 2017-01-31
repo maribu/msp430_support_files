@@ -32,7 +32,7 @@
 
 /* This file supports MSP430FR59941 devices. */
 
-/* Version: 1.194 */
+/* Version: 1.198 */
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -775,6 +775,7 @@ PROVIDE(DMACTL4_H          = 0x0509);
 PROVIDE(DMAIV              = 0x050E);
 PROVIDE(DMAIV_L            = 0x050E);
 PROVIDE(DMAIV_H            = 0x050F);
+
 PROVIDE(DMA0CTL            = 0x0510);
 PROVIDE(DMA0CTL_L          = 0x0510);
 PROVIDE(DMA0CTL_H          = 0x0511);

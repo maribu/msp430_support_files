@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430F4371 devices. */
-/* Version: 1.194 */
+/* Version: 1.198 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
