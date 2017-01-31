@@ -33,7 +33,7 @@
 /* This file supports MSP430FR5962 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.191 */
+/* Version: 1.194 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -114,6 +114,7 @@ MEMORY {
 
 SECTIONS
 {
+  .leaRAM             : {} > LEARAM
   .jtagsignature      : {} > JTAGSIGNATURE
   .bslsignature       : {} > BSLSIGNATURE
   .ipe :

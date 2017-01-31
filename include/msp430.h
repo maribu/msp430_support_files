@@ -1806,6 +1806,7 @@
 #elif defined (__MSP430F5259__)
 #include "msp430f5259.h"
 
+
 #elif defined (__MSP430XGENERIC__)
 #include "msp430xgeneric.h"
 
@@ -1842,4 +1843,5 @@
 #endif
 
 #endif /* #ifndef __msp430 */
+
 

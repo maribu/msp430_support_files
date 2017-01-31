@@ -33,7 +33,7 @@
 /* This file supports MSP430FR5994 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.191 */
+/* Version: 1.194 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -114,6 +114,7 @@ MEMORY {
 
 SECTIONS
 {
+  .leaRAM             : {} > LEARAM
   .jtagsignature      : {} > JTAGSIGNATURE
   .bslsignature       : {} > BSLSIGNATURE
   .ipe :
@@ -140,7 +141,7 @@ SECTIONS
   __interrupt_vector_15   : { KEEP (*(__interrupt_vector_15  )) } > VECT15
   __interrupt_vector_16   : { KEEP (*(__interrupt_vector_16  )) } > VECT16
   __interrupt_vector_17   : { KEEP (*(__interrupt_vector_17  )) } > VECT17
-  __interrupt_vector_18  : { KEEP (*(__interrupt_vector_18)) KEEP (*(__interrupt_vector_lea_sc)) } > VECT18
+  __interrupt_vector_18  : { KEEP (*(__interrupt_vector_18)) KEEP (*(__interrupt_vector_lea)) } > VECT18
   __interrupt_vector_19  : { KEEP (*(__interrupt_vector_19)) KEEP (*(__interrupt_vector_port8)) } > VECT19
   __interrupt_vector_20  : { KEEP (*(__interrupt_vector_20)) KEEP (*(__interrupt_vector_port7)) } > VECT20
   __interrupt_vector_21  : { KEEP (*(__interrupt_vector_21)) KEEP (*(__interrupt_vector_eusci_b3)) } > VECT21

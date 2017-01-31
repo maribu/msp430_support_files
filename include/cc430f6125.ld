@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports CC430F6125 devices. */
-/* Version: 1.191 */
+/* Version: 1.194 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)

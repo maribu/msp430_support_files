@@ -1,8 +1,19 @@
 ==========================================================================================
 *                         Header and Support Files History:                              *
 ==========================================================================================
-Version: 1.191
+Version: 1.194
 
+26.09.2016   Updated in430.h for GCC and changed include order in GCC headers accordingly
+==========================================================================================
+release Package 19.09.2016
+==========================================================================================
+06.09.2016   Removed invalid INFOMEM definitions in GCC linker files for fr2xx devices
+06.09.2016   Updated legacy.h with old LEA_SC definitions
+06.09.2016   Renamed LEA_SC module to LEA (including all registers and other definitions)
+==========================================================================================
+release Package 10.06.2016
+==========================================================================================
+10.06.2016   Fixed typo in TI_COMPILER_VERSION check in CCS linker command files
 01.06.2016   Corrected TLV address offsets in header files for G2xx/F2xx devices
 ==========================================================================================
 release Package 20.05.2016

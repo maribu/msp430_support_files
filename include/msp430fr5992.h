@@ -44,7 +44,7 @@
 #ifndef __MSP430FR5992
 #define __MSP430FR5992
 
-#define __MSP430_HEADER_VERSION__ 1191
+#define __MSP430_HEADER_VERSION__ 1194
 
 #define __MSP430_TI_HEADERS__
 
@@ -110,8 +110,6 @@ extern "C" {
 #define LPM3_bits           (SCG1+SCG0+CPUOFF)
 #define LPM4_bits           (SCG1+SCG0+OSCOFF+CPUOFF)
 
-#include "in430.h"
-
 #define LPM0      __bis_SR_register(LPM0_bits)         /* Enter Low Power Mode 0 */
 #define LPM0_EXIT __bic_SR_register_on_exit(LPM0_bits) /* Exit Low Power Mode 0 */
 #define LPM1      __bis_SR_register(LPM1_bits)         /* Enter Low Power Mode 1 */
@@ -130,6 +128,8 @@ extern "C" {
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR5XX_6XX_FAMILY__
+
+#include "in430.h"
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -4896,7 +4896,7 @@ sfr_b(DMA5SZ_H);
 #define DMA0TSEL__UCB0RXIFG3             DMA0TSEL_24
 #define DMA0TSEL__UCB0TXIFG3             DMA0TSEL_25
 #define DMA0TSEL__ADC12IFG               DMA0TSEL_26
-#define DMA0TSEL__LEA_SC                 DMA0TSEL_27
+#define DMA0TSEL__LEA                    DMA0TSEL_27
 #define DMA0TSEL__MPY                    DMA0TSEL_29
 #define DMA0TSEL__DMA2IFG                DMA0TSEL_30
 #define DMA0TSEL__DMAE0                  DMA0TSEL_31
@@ -5066,7 +5066,7 @@ sfr_b(DMA5SZ_H);
 #define DMA1TSEL__UCB0RXIFG3             DMA1TSEL_24
 #define DMA1TSEL__UCB0TXIFG3             DMA1TSEL_25
 #define DMA1TSEL__ADC12IFG               DMA1TSEL_26
-#define DMA1TSEL__LEA_SC                 DMA1TSEL_27
+#define DMA1TSEL__LEA                    DMA1TSEL_27
 #define DMA1TSEL__MPY                    DMA1TSEL_29
 #define DMA1TSEL__DMA0IFG                DMA1TSEL_30
 #define DMA1TSEL__DMAE0                  DMA1TSEL_31
@@ -5238,7 +5238,7 @@ sfr_b(DMA5SZ_H);
 #define DMA2TSEL__UCB0RXIFG3             DMA2TSEL_24
 #define DMA2TSEL__UCB0TXIFG3             DMA2TSEL_25
 #define DMA2TSEL__ADC12IFG               DMA2TSEL_26
-#define DMA2TSEL__LEA_SC                 DMA2TSEL_27
+#define DMA2TSEL__LEA                    DMA2TSEL_27
 #define DMA2TSEL__MPY                    DMA2TSEL_29
 #define DMA2TSEL__DMA1IFG                DMA2TSEL_30
 #define DMA2TSEL__DMAE0                  DMA2TSEL_31
@@ -5408,7 +5408,7 @@ sfr_b(DMA5SZ_H);
 #define DMA3TSEL__UCB1RXIFG3             DMA3TSEL_24
 #define DMA3TSEL__UCB1TXIFG3             DMA3TSEL_25
 #define DMA3TSEL__ADC12IFG               DMA3TSEL_26
-#define DMA3TSEL__LEA_SC                 DMA3TSEL_27
+#define DMA3TSEL__LEA                    DMA3TSEL_27
 #define DMA3TSEL__MPY                    DMA3TSEL_29
 #define DMA3TSEL__DMA5IFG                DMA3TSEL_30
 #define DMA3TSEL__DMAE0                  DMA3TSEL_31
@@ -5580,7 +5580,7 @@ sfr_b(DMA5SZ_H);
 #define DMA4TSEL__UCB2RXIFG3             DMA4TSEL_24
 #define DMA4TSEL__UCB2TXIFG3             DMA4TSEL_25
 #define DMA4TSEL__ADC12IFG               DMA4TSEL_26
-#define DMA4TSEL__LEA_SC                 DMA4TSEL_27
+#define DMA4TSEL__LEA                    DMA4TSEL_27
 #define DMA4TSEL__MPY                    DMA4TSEL_29
 #define DMA4TSEL__DMA3IFG                DMA4TSEL_30
 #define DMA4TSEL__DMAE0                  DMA4TSEL_31
@@ -5750,7 +5750,7 @@ sfr_b(DMA5SZ_H);
 #define DMA5TSEL__UCB3RXIFG3             DMA5TSEL_24
 #define DMA5TSEL__UCB3TXIFG3             DMA5TSEL_25
 #define DMA5TSEL__ADC12IFG               DMA5TSEL_26
-#define DMA5TSEL__LEA_SC                 DMA5TSEL_27
+#define DMA5TSEL__LEA                    DMA5TSEL_27
 #define DMA5TSEL__MPY                    DMA5TSEL_29
 #define DMA5TSEL__DMA4IFG                DMA5TSEL_30
 #define DMA5TSEL__DMAE0                  DMA5TSEL_31
@@ -6371,145 +6371,145 @@ sfr_b(GCCTL1_H);
 
 
 /*****************************************************************************
- LEA_SC Registers
+ LEA Registers
 *****************************************************************************/
 
-#define __MSP430_HAS_LEA_SC__                 /* Definition to show that module is available */
-#define __MSP430_BASEADDRESS_LEA_SC__ 0x0A80
-#define LEA_SC_BASE            __MSP430_BASEADDRESS_LEA_SC__
+#define __MSP430_HAS_LEA__                    /* Definition to show that module is available */
+#define __MSP430_BASEADDRESS_LEA__ 0x0A80
+#define LEA_BASE               __MSP430_BASEADDRESS_LEA__
 
-sfr_l(LEASCCAP);                              /* LEASC Capability Register */
-sfr_w(LEASCCAPL);
-sfr_w(LEASCCAPH);
-sfr_l(LEASCCNF0);                             /* Configuration Register 0 */
-sfr_w(LEASCCNF0L);
-sfr_w(LEASCCNF0H);
-sfr_l(LEASCCNF1);                             /* Configuration Register 1 */
-sfr_w(LEASCCNF1L);
-sfr_w(LEASCCNF1H);
-sfr_l(LEASCCNF2);                             /* Configuration Register 2 */
-sfr_w(LEASCCNF2L);
-sfr_w(LEASCCNF2H);
-sfr_l(LEASCMB);                               /* Memory Bottom Register */
-sfr_w(LEASCMBL);
-sfr_w(LEASCMBH);
-sfr_l(LEASCMT);                               /* Memory Top Register */
-sfr_w(LEASCMTL);
-sfr_w(LEASCMTH);
-sfr_l(LEASCCMA);                              /* Code Memory Access Register */
-sfr_w(LEASCCMAL);
-sfr_w(LEASCCMAH);
-sfr_l(LEASCCMCTL);                            /* Code Memory Control Register */
-sfr_w(LEASCCMCTLL);
-sfr_w(LEASCCMCTLH);
-sfr_l(LEASCCMDSTAT);                          /* LEA Command Status Register */
-sfr_w(LEASCCMDSTATL);
-sfr_w(LEASCCMDSTATH);
-sfr_l(LEASCS1STAT);                           /* LEA Source 1 Status Register */
-sfr_w(LEASCS1STATL);
-sfr_w(LEASCS1STATH);
-sfr_l(LEASCS0STAT);                           /* LEA Source 0 Status Register */
-sfr_w(LEASCS0STATL);
-sfr_w(LEASCS0STATH);
-sfr_l(LEASCDSTSTAT);                          /* LEA Result Status Register */
-sfr_w(LEASCDSTSTATL);
-sfr_w(LEASCDSTSTATH);
-sfr_l(LEASCPMCTL);                            /* PM Control Register */
-sfr_w(LEASCPMCTLL);
-sfr_w(LEASCPMCTLH);
-sfr_l(LEASCPMDST);                            /* PM Result Register */
-sfr_w(LEASCPMDSTL);
-sfr_w(LEASCPMDSTH);
-sfr_l(LEASCPMS1);                             /* PM Source 1 Register */
-sfr_w(LEASCPMS1L);
-sfr_w(LEASCPMS1H);
-sfr_l(LEASCPMS0);                             /* PM Source 0 Register */
-sfr_w(LEASCPMS0L);
-sfr_w(LEASCPMS0H);
-sfr_l(LEASCPMCB);                             /* PM Command Buffer Register */
-sfr_w(LEASCPMCBL);
-sfr_w(LEASCPMCBH);
-sfr_l(LEASCIFGSET);                           /* Interrupt Flag and Set Register */
-sfr_w(LEASCIFGSETL);
-sfr_w(LEASCIFGSETH);
-sfr_l(LEASCIE);                               /* Interrupt Enable Register */
-sfr_w(LEASCIEL);
-sfr_w(LEASCIEH);
-sfr_l(LEASCIFG);                              /* Interrupt Flag and Clear Register */
-sfr_w(LEASCIFGL);
-sfr_w(LEASCIFGH);
-sfr_l(LEASCIV);                               /* Interrupt Vector Register */
-sfr_w(LEASCIVL);
-sfr_w(LEASCIVH);
+sfr_l(LEACAP);                                /* LEA Capability Register */
+sfr_w(LEACAPL);
+sfr_w(LEACAPH);
+sfr_l(LEACNF0);                               /* Configuration Register 0 */
+sfr_w(LEACNF0L);
+sfr_w(LEACNF0H);
+sfr_l(LEACNF1);                               /* Configuration Register 1 */
+sfr_w(LEACNF1L);
+sfr_w(LEACNF1H);
+sfr_l(LEACNF2);                               /* Configuration Register 2 */
+sfr_w(LEACNF2L);
+sfr_w(LEACNF2H);
+sfr_l(LEAMB);                                 /* Memory Bottom Register */
+sfr_w(LEAMBL);
+sfr_w(LEAMBH);
+sfr_l(LEAMT);                                 /* Memory Top Register */
+sfr_w(LEAMTL);
+sfr_w(LEAMTH);
+sfr_l(LEACMA);                                /* Code Memory Access Register */
+sfr_w(LEACMAL);
+sfr_w(LEACMAH);
+sfr_l(LEACMCTL);                              /* Code Memory Control Register */
+sfr_w(LEACMCTLL);
+sfr_w(LEACMCTLH);
+sfr_l(LEACMDSTAT);                            /* LEA Command Status Register */
+sfr_w(LEACMDSTATL);
+sfr_w(LEACMDSTATH);
+sfr_l(LEAS1STAT);                             /* LEA Source 1 Status Register */
+sfr_w(LEAS1STATL);
+sfr_w(LEAS1STATH);
+sfr_l(LEAS0STAT);                             /* LEA Source 0 Status Register */
+sfr_w(LEAS0STATL);
+sfr_w(LEAS0STATH);
+sfr_l(LEADSTSTAT);                            /* LEA Result Status Register */
+sfr_w(LEADSTSTATL);
+sfr_w(LEADSTSTATH);
+sfr_l(LEAPMCTL);                              /* PM Control Register */
+sfr_w(LEAPMCTLL);
+sfr_w(LEAPMCTLH);
+sfr_l(LEAPMDST);                              /* PM Result Register */
+sfr_w(LEAPMDSTL);
+sfr_w(LEAPMDSTH);
+sfr_l(LEAPMS1);                               /* PM Source 1 Register */
+sfr_w(LEAPMS1L);
+sfr_w(LEAPMS1H);
+sfr_l(LEAPMS0);                               /* PM Source 0 Register */
+sfr_w(LEAPMS0L);
+sfr_w(LEAPMS0H);
+sfr_l(LEAPMCB);                               /* PM Command Buffer Register */
+sfr_w(LEAPMCBL);
+sfr_w(LEAPMCBH);
+sfr_l(LEAIFGSET);                             /* Interrupt Flag and Set Register */
+sfr_w(LEAIFGSETL);
+sfr_w(LEAIFGSETH);
+sfr_l(LEAIE);                                 /* Interrupt Enable Register */
+sfr_w(LEAIEL);
+sfr_w(LEAIEH);
+sfr_l(LEAIFG);                                /* Interrupt Flag and Clear Register */
+sfr_w(LEAIFGL);
+sfr_w(LEAIFGH);
+sfr_l(LEAIV);                                 /* Interrupt Vector Register */
+sfr_w(LEAIVL);
+sfr_w(LEAIVH);
 
-/* LEA_SC Register Offsets */
-#define OFS_LEASCCAP                     (0x0000)
-#define OFS_LEASCCAP_L                   OFS_LEASCCAP
-#define OFS_LEASCCAP_H                   OFS_LEASCCAP+2
-#define OFS_LEASCCNF0                    (0x0004)
-#define OFS_LEASCCNF0_L                  OFS_LEASCCNF0
-#define OFS_LEASCCNF0_H                  OFS_LEASCCNF0+2
-#define OFS_LEASCCNF1                    (0x0008)
-#define OFS_LEASCCNF1_L                  OFS_LEASCCNF1
-#define OFS_LEASCCNF1_H                  OFS_LEASCCNF1+2
-#define OFS_LEASCCNF2                    (0x000C)
-#define OFS_LEASCCNF2_L                  OFS_LEASCCNF2
-#define OFS_LEASCCNF2_H                  OFS_LEASCCNF2+2
-#define OFS_LEASCMB                      (0x0010)
-#define OFS_LEASCMB_L                    OFS_LEASCMB
-#define OFS_LEASCMB_H                    OFS_LEASCMB+2
-#define OFS_LEASCMT                      (0x0014)
-#define OFS_LEASCMT_L                    OFS_LEASCMT
-#define OFS_LEASCMT_H                    OFS_LEASCMT+2
-#define OFS_LEASCCMA                     (0x0018)
-#define OFS_LEASCCMA_L                   OFS_LEASCCMA
-#define OFS_LEASCCMA_H                   OFS_LEASCCMA+2
-#define OFS_LEASCCMCTL                   (0x001C)
-#define OFS_LEASCCMCTL_L                 OFS_LEASCCMCTL
-#define OFS_LEASCCMCTL_H                 OFS_LEASCCMCTL+2
-#define OFS_LEASCCMDSTAT                 (0x0028)
-#define OFS_LEASCCMDSTAT_L               OFS_LEASCCMDSTAT
-#define OFS_LEASCCMDSTAT_H               OFS_LEASCCMDSTAT+2
-#define OFS_LEASCS1STAT                  (0x002C)
-#define OFS_LEASCS1STAT_L                OFS_LEASCS1STAT
-#define OFS_LEASCS1STAT_H                OFS_LEASCS1STAT+2
-#define OFS_LEASCS0STAT                  (0x0030)
-#define OFS_LEASCS0STAT_L                OFS_LEASCS0STAT
-#define OFS_LEASCS0STAT_H                OFS_LEASCS0STAT+2
-#define OFS_LEASCDSTSTAT                 (0x0034)
-#define OFS_LEASCDSTSTAT_L               OFS_LEASCDSTSTAT
-#define OFS_LEASCDSTSTAT_H               OFS_LEASCDSTSTAT+2
-#define OFS_LEASCPMCTL                   (0x0040)
-#define OFS_LEASCPMCTL_L                 OFS_LEASCPMCTL
-#define OFS_LEASCPMCTL_H                 OFS_LEASCPMCTL+2
-#define OFS_LEASCPMDST                   (0x0044)
-#define OFS_LEASCPMDST_L                 OFS_LEASCPMDST
-#define OFS_LEASCPMDST_H                 OFS_LEASCPMDST+2
-#define OFS_LEASCPMS1                    (0x0048)
-#define OFS_LEASCPMS1_L                  OFS_LEASCPMS1
-#define OFS_LEASCPMS1_H                  OFS_LEASCPMS1+2
-#define OFS_LEASCPMS0                    (0x004C)
-#define OFS_LEASCPMS0_L                  OFS_LEASCPMS0
-#define OFS_LEASCPMS0_H                  OFS_LEASCPMS0+2
-#define OFS_LEASCPMCB                    (0x0050)
-#define OFS_LEASCPMCB_L                  OFS_LEASCPMCB
-#define OFS_LEASCPMCB_H                  OFS_LEASCPMCB+2
-#define OFS_LEASCIFGSET                  (0x0070)
-#define OFS_LEASCIFGSET_L                OFS_LEASCIFGSET
-#define OFS_LEASCIFGSET_H                OFS_LEASCIFGSET+2
-#define OFS_LEASCIE                      (0x0074)
-#define OFS_LEASCIE_L                    OFS_LEASCIE
-#define OFS_LEASCIE_H                    OFS_LEASCIE+2
-#define OFS_LEASCIFG                     (0x0078)
-#define OFS_LEASCIFG_L                   OFS_LEASCIFG
-#define OFS_LEASCIFG_H                   OFS_LEASCIFG+2
-#define OFS_LEASCIV                      (0x007C)
-#define OFS_LEASCIV_L                    OFS_LEASCIV
-#define OFS_LEASCIV_H                    OFS_LEASCIV+2
+/* LEA Register Offsets */
+#define OFS_LEACAP                       (0x0000)
+#define OFS_LEACAP_L                     OFS_LEACAP
+#define OFS_LEACAP_H                     OFS_LEACAP+2
+#define OFS_LEACNF0                      (0x0004)
+#define OFS_LEACNF0_L                    OFS_LEACNF0
+#define OFS_LEACNF0_H                    OFS_LEACNF0+2
+#define OFS_LEACNF1                      (0x0008)
+#define OFS_LEACNF1_L                    OFS_LEACNF1
+#define OFS_LEACNF1_H                    OFS_LEACNF1+2
+#define OFS_LEACNF2                      (0x000C)
+#define OFS_LEACNF2_L                    OFS_LEACNF2
+#define OFS_LEACNF2_H                    OFS_LEACNF2+2
+#define OFS_LEAMB                        (0x0010)
+#define OFS_LEAMB_L                      OFS_LEAMB
+#define OFS_LEAMB_H                      OFS_LEAMB+2
+#define OFS_LEAMT                        (0x0014)
+#define OFS_LEAMT_L                      OFS_LEAMT
+#define OFS_LEAMT_H                      OFS_LEAMT+2
+#define OFS_LEACMA                       (0x0018)
+#define OFS_LEACMA_L                     OFS_LEACMA
+#define OFS_LEACMA_H                     OFS_LEACMA+2
+#define OFS_LEACMCTL                     (0x001C)
+#define OFS_LEACMCTL_L                   OFS_LEACMCTL
+#define OFS_LEACMCTL_H                   OFS_LEACMCTL+2
+#define OFS_LEACMDSTAT                   (0x0028)
+#define OFS_LEACMDSTAT_L                 OFS_LEACMDSTAT
+#define OFS_LEACMDSTAT_H                 OFS_LEACMDSTAT+2
+#define OFS_LEAS1STAT                    (0x002C)
+#define OFS_LEAS1STAT_L                  OFS_LEAS1STAT
+#define OFS_LEAS1STAT_H                  OFS_LEAS1STAT+2
+#define OFS_LEAS0STAT                    (0x0030)
+#define OFS_LEAS0STAT_L                  OFS_LEAS0STAT
+#define OFS_LEAS0STAT_H                  OFS_LEAS0STAT+2
+#define OFS_LEADSTSTAT                   (0x0034)
+#define OFS_LEADSTSTAT_L                 OFS_LEADSTSTAT
+#define OFS_LEADSTSTAT_H                 OFS_LEADSTSTAT+2
+#define OFS_LEAPMCTL                     (0x0040)
+#define OFS_LEAPMCTL_L                   OFS_LEAPMCTL
+#define OFS_LEAPMCTL_H                   OFS_LEAPMCTL+2
+#define OFS_LEAPMDST                     (0x0044)
+#define OFS_LEAPMDST_L                   OFS_LEAPMDST
+#define OFS_LEAPMDST_H                   OFS_LEAPMDST+2
+#define OFS_LEAPMS1                      (0x0048)
+#define OFS_LEAPMS1_L                    OFS_LEAPMS1
+#define OFS_LEAPMS1_H                    OFS_LEAPMS1+2
+#define OFS_LEAPMS0                      (0x004C)
+#define OFS_LEAPMS0_L                    OFS_LEAPMS0
+#define OFS_LEAPMS0_H                    OFS_LEAPMS0+2
+#define OFS_LEAPMCB                      (0x0050)
+#define OFS_LEAPMCB_L                    OFS_LEAPMCB
+#define OFS_LEAPMCB_H                    OFS_LEAPMCB+2
+#define OFS_LEAIFGSET                    (0x0070)
+#define OFS_LEAIFGSET_L                  OFS_LEAIFGSET
+#define OFS_LEAIFGSET_H                  OFS_LEAIFGSET+2
+#define OFS_LEAIE                        (0x0074)
+#define OFS_LEAIE_L                      OFS_LEAIE
+#define OFS_LEAIE_H                      OFS_LEAIE+2
+#define OFS_LEAIFG                       (0x0078)
+#define OFS_LEAIFG_L                     OFS_LEAIFG
+#define OFS_LEAIFG_H                     OFS_LEAIFG+2
+#define OFS_LEAIV                        (0x007C)
+#define OFS_LEAIV_L                      OFS_LEAIV
+#define OFS_LEAIV_H                      OFS_LEAIV+2
 
-/* LEA_SC Control Bits */
+/* LEA Control Bits */
 
-/* LEASCCAP Control Bits */
+/* LEACAP Control Bits */
 #define LEAMSIZ                          (0x0000000f)    /* */
 #define LEAMSIZ0                         (0x00000001)    /* */
 #define LEAMSIZ1                         (0x00000002)    /* */
@@ -6518,552 +6518,572 @@ sfr_w(LEASCIVH);
 #define LEAMSIZ_0                        (0x00000000)    /* no code RAM */
 #define LEAMSIZ_1                        (0x00000001)    /* 1KB Code RAM */
 
-/* LEASCCNF0 Control Bits */
-#define LEASCSWRST                       (0x00000001)    /* */
-#define LEASCFTHOLD                      (0x00000002)    /* */
-#define LEASCFTHOLD_0                    (0x00000000)    /* LEA-SC transfers continue on faults/NMIs */
-#define LEASCFTHOLD_1                    (0x00000002)    /* LEA-SC transfers enter HOLD on faults/NMIs */
-#define LEASCLPR                         (0x00000100)    /* */
-#define LEASCLPR_0                       (0x00000000)    /* LEA-SC command execution stops in deep low power modes */
-#define LEASCLPR_1                       (0x00000100)    /* LEA-SC command execution continues in deep low power modes */
-#define LEASCILPM                        (0x00000400)    /* */
-#define LEASCILPM_0                      (0x00000000)    /* Interrupt of LEA-SC is suppressed in LPM mode until AM is 
-                                                            entered then the LEA-SC interrupt is triggered as well */
-#define LEASCILPM_1                      (0x00000400)    /* Interrupt of LEA-SC is always triggered on completion of an 
-                                                            LEA command */
-#define LEASCILB                         (0x00000800)    /* */
-#define LEASCTIMFLTE                     (0x00002000)    /* */
-#define LEASCCFLT                        (0x00004000)    /* */
-#define LEASCCFLT_0                      (0x00000000)    /* LEASCHPCFLT is disabled */
-#define LEASCCFLT_1                      (0x00004000)    /* LEASCHPCFLT is enabled */
-#define LEASCMEMFLTE                     (0x00008000)    /* */
-#define LEASCMEMFLTE_0                   (0x00000000)    /* LEASC memory faults are disabled */
-#define LEASCMEMFLTE_1                   (0x00008000)    /* LEASC memory faults are enabled */
-#define LEASCDONES                       (0x00010000)    /* */
-#define LEASCFREES                       (0x00020000)    /* */
-#define LEASCTIMFLTS                     (0x00200000)    /* */
-#define LEASCCFLTS                       (0x00400000)    /* */
-#define LEASCCFLTS_0                     (0x00000000)    /* No command fault occurred since this bit was cleared */
-#define LEASCCFLTS_1                     (0x00400000)    /* At least one command fault occurred since this bit was cleared */
-#define LEASCMEMFLTS                     (0x00800000)    /* */
-#define LEASCMEMFLTS_0                   (0x00000000)    /* No memory fault occurred since this bit was cleared */
-#define LEASCMEMFLTS_1                   (0x00800000)    /* At least one memory fault since this bit was cleared */
-#define LEASCTRST                        (0x01000000)    /* */
-#define LEASCTEN                         (0x02000000)    /* */
-#define LEASCTISEL0                      (0x0000)        /* LEASCTISEL Bit 0 */
-#define LEASCTISEL1                      (0x0000)        /* LEASCTISEL Bit 1 */
-#define LEASCTISEL2                      (0x0000)        /* LEASCTISEL Bit 2 */
-#define LEASCTISEL3                      (0x0000)        /* LEASCTISEL Bit 3 */
-#define LEASCTISEL                       (0xf0000000)    /* */
-#define LEASCTISEL_0                     (0x00000000)    /* Timeout period: 128 × t#sub#CLK#/sub# (16 µs at 8 MHz); 
-                                                            Interval period: 256 × t#sub#CLK#/sub# (32 µs at 8 MHz) */
-#define LEASCTISEL_1                     (0x10000000)    /* Timeout period: 256 × t#sub#CLK#/sub# (32 µs at 8 MHz); 
-                                                            Interval period: 512 × t#sub#CLK#/sub# (64 µs at 8 MHz) */
-#define LEASCTISEL_2                     (0x20000000)    /* Timeout period: 512 × t#sub#CLK#/sub# (64 µs at 8 MHz); 
-                                                            Interval period: 1024 × t#sub#CLK#/sub# (128 µs at 8 MHz) */
-#define LEASCTISEL_3                     (0x30000000)    /* Timeout period: 1024 × t#sub#CLK#/sub# (128 µs at 8 MHz); 
-                                                            Interval period: 2048 × t#sub#CLK#/sub# (256 µs at 8 MHz) */
-#define LEASCTISEL_4                     (0x40000000)    /* Timeout period: 2048 × t#sub#CLK#/sub# (256 µs at 8 MHz); 
-                                                            Interval period: 4096 × t#sub#CLK#/sub# (512 µs at 8 MHz) */
-#define LEASCTISEL_5                     (0x50000000)    /* Timeout period: 4096 × t#sub#CLK#/sub# (512 µs at 8 MHz); 
-                                                            Interval period: 8192 × t#sub#CLK#/sub# (1ms at 8 MHz) */
-#define LEASCTISEL_6                     (0x60000000)    /* Timeout period: 8192 × t#sub#CLK#/sub# (1 ms at 8 MHz); 
-                                                            Interval period: 16384 × t#sub#CLK#/sub# (2 ms at 8 MHz) */
-#define LEASCTISEL_7                     (0x70000000)    /* Timeout period: 16384 × t#sub#CLK#/sub# (2 ms at 8 MHz); 
-                                                            Interval period: 32768 × t#sub#CLK#/sub# (4 ms at 8 MHz) */
-#define LEASCTISEL_8                     (0x80000000)    /* Timeout period: 32768 × t#sub#CLK#/sub# (4ms at 8 MHz); 
-                                                            Interval period: 65536 × t#sub#CLK#/sub# (8 ms at 8 MHz) */
-#define LEASCTISEL_9                     (0x90000000)    /* Timeout period: 65536 × t#sub#CLK#/sub# (8 ms at 8 MHz); 
-                                                            Interval period: 131072 × t#sub#CLK#/sub# (16 ms at 8 MHz) */
-#define LEASCTISEL_10                    (0xa0000000)    /* Timeout period: 131072 × t#sub#CLK#/sub# (16 ms at 8 MHz); 
-                                                            Interval period: 262144 × t#sub#CLK#/sub# (32 ms at 8 MHz) */
-#define LEASCTISEL_11                    (0xb0000000)    /* Timeout period: 524288 × t#sub#CLK#/sub# (65 ms at 8 MHz); 
-                                                            Interval period: 1048576 × t#sub#CLK#/sub# (131 ms at 8 MHz) */
-#define LEASCTISEL_12                    (0xc0000000)    /* Timeout period: 1048576 × t#sub#CLK#/sub# (131 ms at 8 MHz); 
-                                                            Interval period: 2097152 × t#sub#CLK#/sub# (262 ms at 8 MHz) */
-#define LEASCTISEL_13                    (0xd0000000)    /* Timeout period: 2097152 × t#sub#CLK#/sub# (262 ms at 8 MHz); 
-                                                            Interval period: 4194304 × t#sub#CLK#/sub# (524 ms at 8 MHz) */
-#define LEASCTISEL_14                    (0xe0000000)    /* Timeout period: 4194304 × t#sub#CLK#/sub# (524 ms at 8 MHz); 
-                                                            Interval period: 8388608 × t#sub#CLK#/sub# (1.05 s at 8 MHz) */
-#define LEASCTISEL_15                    (0xf0000000)    /* Timeout period: 8388608 × t#sub#CLK#/sub# (1.05 s at 8 MHz); 
-                                                            Interval period: 16777216 × t#sub#CLK#/sub# (2.1 s at 8 MHz) */
+/* LEACNF0 Control Bits */
+#define LEASWRST                         (0x00000001)    /* */
+#define LEAFTHOLD                        (0x00000002)    /* */
+#define LEAFTHOLD_0                      (0x00000000)    /* LEA transfers continue on faults/NMIs */
+#define LEAFTHOLD_1                      (0x00000002)    /* LEA transfers enter HOLD on faults/NMIs */
+#define LEALPR                           (0x00000100)    /* */
+#define LEALPR_0                         (0x00000000)    /* LEA command execution stops in deep low power modes */
+#define LEALPR_1                         (0x00000100)    /* LEA command execution continues in deep low power modes */
+#define LEAILPM                          (0x00000400)    /* */
+#define LEAILPM_0                        (0x00000000)    /* Interrupt of LEA is suppressed in LPM mode until AM is entered
+                                                            then the LEA interrupt is triggered as well */
+#define LEAILPM_1                        (0x00000400)    /* Interrupt of LEA is always triggered on completion of an LEA 
+                                                            command */
+#define LEAILB                           (0x00000800)    /* */
+#define LEATIMFLTE                       (0x00002000)    /* */
+#define LEATIMFLT_0                      (0x00000000)    /* LEA module timer timeout will not cause a fault indication */
+#define LEATIMFLTE_1                     (0x00002000)    /* LEA module timer timeout will cause a fault indication. LEA 
+                                                            stops operation and enters "Ready-state". */
+#define LEACFLT                          (0x00004000)    /* */
+#define LEACFLT_0                        (0x00000000)    /* LEAHPCFLT is disabled */
+#define LEACFLT_1                        (0x00004000)    /* LEAHPCFLT is enabled */
+#define LEAMEMFLTE                       (0x00008000)    /* */
+#define LEAMEMFLTE_0                     (0x00000000)    /* LEA memory faults are disabled */
+#define LEAMEMFLTE_1                     (0x00008000)    /* LEA memory faults are enabled */
+#define LEADONES                         (0x00010000)    /* */
+#define LEAFREES                         (0x00020000)    /* */
+#define LEATIMFLTS                       (0x00200000)    /* */
+#define LEACFLTS                         (0x00400000)    /* */
+#define LEACFLTS_0                       (0x00000000)    /* No command fault occurred since this bit was cleared */
+#define LEACFLTS_1                       (0x00400000)    /* At least one command fault occurred since this bit was cleared */
+#define LEAMEMFLTS                       (0x00800000)    /* */
+#define LEAMEMFLTS_0                     (0x00000000)    /* No memory fault occurred since this bit was cleared */
+#define LEAMEMFLTS_1                     (0x00800000)    /* At least one memory fault since this bit was cleared */
+#define LEATRST                          (0x01000000)    /* */
+#define LEATEN                           (0x02000000)    /* */
+#define LEATISEL0                        (0x0000)        /* LEATISEL Bit 0 */
+#define LEATISEL1                        (0x0000)        /* LEATISEL Bit 1 */
+#define LEATISEL2                        (0x0000)        /* LEATISEL Bit 2 */
+#define LEATISEL3                        (0x0000)        /* LEATISEL Bit 3 */
+#define LEATISEL                         (0xf0000000)    /* */
+#define LEATISEL_0                       (0x00000000)    /* Timeout period: 128 x t#sub#CLK#/sub# (16 us at 8 MHz); 
+                                                            Interval period: 256 x t#sub#CLK#/sub# (32 us at 8 MHz) */
+#define LEATISEL_1                       (0x10000000)    /* Timeout period: 256 x t#sub#CLK#/sub# (32 us at 8 MHz); 
+                                                            Interval period: 512 x t#sub#CLK#/sub# (64 us at 8 MHz) */
+#define LEATISEL_2                       (0x20000000)    /* Timeout period: 512 x t#sub#CLK#/sub# (64 us at 8 MHz); 
+                                                            Interval period: 1024 x t#sub#CLK#/sub# (128 us at 8 MHz) */
+#define LEATISEL_3                       (0x30000000)    /* Timeout period: 1024 x t#sub#CLK#/sub# (128 us at 8 MHz); 
+                                                            Interval period: 2048 x t#sub#CLK#/sub# (256 us at 8 MHz) */
+#define LEATISEL_4                       (0x40000000)    /* Timeout period: 2048 x t#sub#CLK#/sub# (256 us at 8 MHz); 
+                                                            Interval period: 4096 x t#sub#CLK#/sub# (512 us at 8 MHz) */
+#define LEATISEL_5                       (0x50000000)    /* Timeout period: 4096 x t#sub#CLK#/sub# (512 us at 8 MHz); 
+                                                            Interval period: 8192 x t#sub#CLK#/sub# (1ms at 8 MHz) */
+#define LEATISEL_6                       (0x60000000)    /* Timeout period: 8192 x t#sub#CLK#/sub# (1 ms at 8 MHz); 
+                                                            Interval period: 16384 x t#sub#CLK#/sub# (2 ms at 8 MHz) */
+#define LEATISEL_7                       (0x70000000)    /* Timeout period: 16384 x t#sub#CLK#/sub# (2 ms at 8 MHz); 
+                                                            Interval period: 32768 x t#sub#CLK#/sub# (4 ms at 8 MHz) */
+#define LEATISEL_8                       (0x80000000)    /* Timeout period: 32768 x t#sub#CLK#/sub# (4ms at 8 MHz); 
+                                                            Interval period: 65536 x t#sub#CLK#/sub# (8 ms at 8 MHz) */
+#define LEATISEL_9                       (0x90000000)    /* Timeout period: 65536 x t#sub#CLK#/sub# (8 ms at 8 MHz); 
+                                                            Interval period: 131072 x t#sub#CLK#/sub# (16 ms at 8 MHz) */
+#define LEATISEL_10                      (0xa0000000)    /* Timeout period: 131072 x t#sub#CLK#/sub# (16 ms at 8 MHz); 
+                                                            Interval period: 262144 x t#sub#CLK#/sub# (32 ms at 8 MHz) */
+#define LEATISEL_11                      (0xb0000000)    /* Timeout period: 524288 x t#sub#CLK#/sub# (65 ms at 8 MHz); 
+                                                            Interval period: 1048576 x t#sub#CLK#/sub# (131 ms at 8 MHz) */
+#define LEATISEL_12                      (0xc0000000)    /* Timeout period: 1048576 x t#sub#CLK#/sub# (131 ms at 8 MHz); 
+                                                            Interval period: 2097152 x t#sub#CLK#/sub# (262 ms at 8 MHz) */
+#define LEATISEL_13                      (0xd0000000)    /* Timeout period: 2097152 x t#sub#CLK#/sub# (262 ms at 8 MHz); 
+                                                            Interval period: 4194304 x t#sub#CLK#/sub# (524 ms at 8 MHz) */
+#define LEATISEL_14                      (0xe0000000)    /* Timeout period: 4194304 x t#sub#CLK#/sub# (524 ms at 8 MHz); 
+                                                            Interval period: 8388608 x t#sub#CLK#/sub# (1.05 s at 8 MHz) */
+#define LEATISEL_15                      (0xf0000000)    /* Timeout period: 8388608 x t#sub#CLK#/sub# (1.05 s at 8 MHz); 
+                                                            Interval period: 16777216 x t#sub#CLK#/sub# (2.1 s at 8 MHz) */
 
-/* LEASCCNF1 Control Bits */
-#define LEASCBUSY                        (0x00000001)    /* */
-#define LEASCBUSY_0                      (0x00000000)    /* LEA-SC is in Ready can accept new commands */
-#define LEASCBUSY_1                      (0x00000001)    /* LEA-SC is busy right now and cannot accept any commands */
-#define LEASCBUSY__READY                 (0x00000000)    /* LEA-SC is in Ready can accept new commands */
-#define LEASCBUSY__BUSY                  (0x00000001)    /* LEA-SC is busy right now and cannot accept any commands */
-#define LEASCMODE                        (0x000000f0)    /* */
-#define LEASCMODE0                       (0x00000010)    /* */
-#define LEASCMODE1                       (0x00000020)    /* */
-#define LEASCMODE2                       (0x00000040)    /* */
-#define LEASCMODE3                       (0x00000080)    /* */
-#define LEASCMODE_0                      (0x00000000)    /* Off (implicit) */
-#define LEASCMODE_1                      (0x00000010)    /* Ready */
-#define LEASCMODE_2                      (0x00000020)    /* RunS (SUSPEND) */
-#define LEASCMODE_3                      (0x00000030)    /* RunR (RESUME) */
-#define LEASCMODE_4                      (0x00000040)    /* RunA (regular command operation ) */
-#define LEASCMODE_5                      (0x00000050)    /* Notify */
-#define LEASCMODE_6                      (0x00000060)    /* Sleep */
-#define LEASCMODE_7                      (0x00000070)    /* RunL */
-#define LEASCMODE__OFF                   (0x00000000)    /* Off (implicit) */
-#define LEASCMODE__READY                 (0x00000010)    /* Ready */
-#define LEASCMODE__RUNS                  (0x00000020)    /* RunS (SUSPEND) */
-#define LEASCMODE__RUNR                  (0x00000030)    /* RunR (RESUME) */
-#define LEASCMODE__RUNA                  (0x00000040)    /* RunA (regular command operation ) */
-#define LEASCMODE__NOTIFY                (0x00000050)    /* Notify */
-#define LEASCMODE__SLEEP                 (0x00000060)    /* Sleep */
-#define LEASCMODE__RUNL                  (0x00000070)    /* RunL */
-#define LEASCPWST                        (0x00000f00)    /* */
-#define LEASCPWST0                       (0x00000100)    /* */
-#define LEASCPWST1                       (0x00000200)    /* */
-#define LEASCPWST2                       (0x00000400)    /* */
-#define LEASCPWST3                       (0x00000800)    /* */
-#define LEASCASST                        (0x0000f000)    /* */
-#define LEASCASST0                       (0x00001000)    /* */
-#define LEASCASST1                       (0x00002000)    /* */
-#define LEASCASST2                       (0x00004000)    /* */
-#define LEASCASST3                       (0x00008000)    /* */
-#define LEASCDONEC                       (0x00010000)    /* */
-#define LEASCFREEC                       (0x00020000)    /* */
-#define LEASCTIMFLTC                     (0x00200000)    /* */
-#define LEASCCFLTC                       (0x00400000)    /* LEA-SC command fault */
-#define LEASCCFLTC_0                     (0x00000000)    /* No command fault occurred since this bit was cleared */
-#define LEASCCFLTC_1                     (0x00400000)    /* At least one command fault occurred since this bit was cleared */
-#define LEASCMEMFLTC                     (0x00800000)    /* */
-#define LEASCMEMFLTC_0                   (0x00000000)    /* No memory fault occurred since this bit was cleared */
-#define LEASCMEMFLTC_1                   (0x00800000)    /* At least one memory fault since this bit was cleared */
-#define LEASCRDSTAT                      (0x0f000000)    /* */
-#define LEASCRDSTAT0                     (0x01000000)    /* */
-#define LEASCRDSTAT1                     (0x02000000)    /* */
-#define LEASCRDSTAT2                     (0x04000000)    /* */
-#define LEASCRDSTAT3                     (0x08000000)    /* */
-#define LEASCWRSTAT                      (0xf0000000)    /* */
-#define LEASCWRSTAT0                     (0x10000000)    /* */
-#define LEASCWRSTAT1                     (0x20000000)    /* */
-#define LEASCWRSTAT2                     (0x40000000)    /* */
-#define LEASCWRSTAT3                     (0x80000000)    /* */
+/* LEACNF1 Control Bits */
+#define LEABUSY                          (0x00000001)    /* */
+#define LEABUSY_0                        (0x00000000)    /* LEA is in Ready can accept new commands */
+#define LEABUSY_1                        (0x00000001)    /* LEA is busy right now and cannot accept any commands */
+#define LEABUSY__READY                   (0x00000000)    /* LEA is in Ready can accept new commands */
+#define LEABUSY__BUSY                    (0x00000001)    /* LEA is busy right now and cannot accept any commands */
+#define LEAMODE                          (0x000000f0)    /* */
+#define LEAMODE0                         (0x00000010)    /* */
+#define LEAMODE1                         (0x00000020)    /* */
+#define LEAMODE2                         (0x00000040)    /* */
+#define LEAMODE3                         (0x00000080)    /* */
+#define LEAMODE_0                        (0x00000000)    /* Off (implicit) */
+#define LEAMODE_1                        (0x00000010)    /* Ready */
+#define LEAMODE_2                        (0x00000020)    /* RunS (SUSPEND) */
+#define LEAMODE_3                        (0x00000030)    /* RunR (RESUME) */
+#define LEAMODE_4                        (0x00000040)    /* RunA (regular command operation ) */
+#define LEAMODE_5                        (0x00000050)    /* Notify */
+#define LEAMODE_6                        (0x00000060)    /* Sleep */
+#define LEAMODE_7                        (0x00000070)    /* RunL */
+#define LEAMODE__OFF                     (0x00000000)    /* Off (implicit) */
+#define LEAMODE__READY                   (0x00000010)    /* Ready */
+#define LEAMODE__RUNS                    (0x00000020)    /* RunS (SUSPEND) */
+#define LEAMODE__RUNR                    (0x00000030)    /* RunR (RESUME) */
+#define LEAMODE__RUNA                    (0x00000040)    /* RunA (regular command operation ) */
+#define LEAMODE__NOTIFY                  (0x00000050)    /* Notify */
+#define LEAMODE__SLEEP                   (0x00000060)    /* Sleep */
+#define LEAMODE__RUNL                    (0x00000070)    /* RunL */
+#define LEAPWST                          (0x00000f00)    /* */
+#define LEAPWST0                         (0x00000100)    /* */
+#define LEAPWST1                         (0x00000200)    /* */
+#define LEAPWST2                         (0x00000400)    /* */
+#define LEAPWST3                         (0x00000800)    /* */
+#define LEAASST                          (0x0000f000)    /* */
+#define LEAASST0                         (0x00001000)    /* */
+#define LEAASST1                         (0x00002000)    /* */
+#define LEAASST2                         (0x00004000)    /* */
+#define LEAASST3                         (0x00008000)    /* */
+#define LEADONEC                         (0x00010000)    /* */
+#define LEAFREEC                         (0x00020000)    /* */
+#define LEATIMFLTC                       (0x00200000)    /* */
+#define LEACFLTC                         (0x00400000)    /* LEA command fault */
+#define LEACFLTC_0                       (0x00000000)    /* No command fault occurred since this bit was cleared */
+#define LEACFLTC_1                       (0x00400000)    /* At least one command fault occurred since this bit was cleared */
+#define LEAMEMFLTC                       (0x00800000)    /* */
+#define LEAMEMFLTC_0                     (0x00000000)    /* No memory fault occurred since this bit was cleared */
+#define LEAMEMFLTC_1                     (0x00800000)    /* At least one memory fault since this bit was cleared */
+#define LEARDSTAT                        (0x0f000000)    /* */
+#define LEARDSTAT0                       (0x01000000)    /* */
+#define LEARDSTAT1                       (0x02000000)    /* */
+#define LEARDSTAT2                       (0x04000000)    /* */
+#define LEARDSTAT3                       (0x08000000)    /* */
+#define LEAWRSTAT                        (0xf0000000)    /* */
+#define LEAWRSTAT0                       (0x10000000)    /* */
+#define LEAWRSTAT1                       (0x20000000)    /* */
+#define LEAWRSTAT2                       (0x40000000)    /* */
+#define LEAWRSTAT3                       (0x80000000)    /* */
 
-/* LEASCCNF2 Control Bits */
-#define LEASCSPTR                        (0x0000ffff)    /* */
-#define LEASCSPTR0                       (0x00000001)    /* */
-#define LEASCSPTR1                       (0x00000002)    /* */
-#define LEASCSPTR2                       (0x00000004)    /* */
-#define LEASCSPTR3                       (0x00000008)    /* */
-#define LEASCSPTR4                       (0x00000010)    /* */
-#define LEASCSPTR5                       (0x00000020)    /* */
-#define LEASCSPTR6                       (0x00000040)    /* */
-#define LEASCSPTR7                       (0x00000080)    /* */
-#define LEASCSPTR8                       (0x00000100)    /* */
-#define LEASCSPTR9                       (0x00000200)    /* */
-#define LEASCSPTR10                      (0x00000400)    /* */
-#define LEASCSPTR11                      (0x00000800)    /* */
-#define LEASCSPTR12                      (0x00001000)    /* */
-#define LEASCSPTR13                      (0x00002000)    /* */
-#define LEASCSPTR14                      (0x00004000)    /* */
-#define LEASCSPTR15                      (0x00008000)    /* */
+/* LEACNF2 Control Bits */
+#define LEASPTR                          (0x0000ffff)    /* */
+#define LEASPTR0                         (0x00000001)    /* */
+#define LEASPTR1                         (0x00000002)    /* */
+#define LEASPTR2                         (0x00000004)    /* */
+#define LEASPTR3                         (0x00000008)    /* */
+#define LEASPTR4                         (0x00000010)    /* */
+#define LEASPTR5                         (0x00000020)    /* */
+#define LEASPTR6                         (0x00000040)    /* */
+#define LEASPTR7                         (0x00000080)    /* */
+#define LEASPTR8                         (0x00000100)    /* */
+#define LEASPTR9                         (0x00000200)    /* */
+#define LEASPTR10                        (0x00000400)    /* */
+#define LEASPTR11                        (0x00000800)    /* */
+#define LEASPTR12                        (0x00001000)    /* */
+#define LEASPTR13                        (0x00002000)    /* */
+#define LEASPTR14                        (0x00004000)    /* */
+#define LEASPTR15                        (0x00008000)    /* */
 
-/* LEASCMB Control Bits */
-#define LEASCMB0                         (0x00000001)    /* */
-#define LEASCMB1                         (0x00000002)    /* */
-#define LEASCMB2                         (0x00000004)    /* */
-#define LEASCMB3                         (0x00000008)    /* */
-#define LEASCMB4                         (0x00000010)    /* */
-#define LEASCMB5                         (0x00000020)    /* */
-#define LEASCMB6                         (0x00000040)    /* */
-#define LEASCMB7                         (0x00000080)    /* */
-#define LEASCMB8                         (0x00000100)    /* */
-#define LEASCMB9                         (0x00000200)    /* */
-#define LEASCMB10                        (0x00000400)    /* */
-#define LEASCMB11                        (0x00000800)    /* */
-#define LEASCMB12                        (0x00001000)    /* */
-#define LEASCMB13                        (0x00002000)    /* */
-#define LEASCMB14                        (0x00004000)    /* */
-#define LEASCMB15                        (0x00008000)    /* */
+/* LEAMB Control Bits */
+#define LEAMB0                           (0x00000001)    /* */
+#define LEAMB1                           (0x00000002)    /* */
+#define LEAMB2                           (0x00000004)    /* */
+#define LEAMB3                           (0x00000008)    /* */
+#define LEAMB4                           (0x00000010)    /* */
+#define LEAMB5                           (0x00000020)    /* */
+#define LEAMB6                           (0x00000040)    /* */
+#define LEAMB7                           (0x00000080)    /* */
+#define LEAMB8                           (0x00000100)    /* */
+#define LEAMB9                           (0x00000200)    /* */
+#define LEAMB10                          (0x00000400)    /* */
+#define LEAMB11                          (0x00000800)    /* */
+#define LEAMB12                          (0x00001000)    /* */
+#define LEAMB13                          (0x00002000)    /* */
+#define LEAMB14                          (0x00004000)    /* */
+#define LEAMB15                          (0x00008000)    /* */
 
-/* LEASCMT Control Bits */
-#define LEASCMT0                         (0x00000001)    /* */
-#define LEASCMT1                         (0x00000002)    /* */
-#define LEASCMT2                         (0x00000004)    /* */
-#define LEASCMT3                         (0x00000008)    /* */
-#define LEASCMT4                         (0x00000010)    /* */
-#define LEASCMT5                         (0x00000020)    /* */
-#define LEASCMT6                         (0x00000040)    /* */
-#define LEASCMT7                         (0x00000080)    /* */
-#define LEASCMT8                         (0x00000100)    /* */
-#define LEASCMT9                         (0x00000200)    /* */
-#define LEASCMT10                        (0x00000400)    /* */
-#define LEASCMT11                        (0x00000800)    /* */
-#define LEASCMT12                        (0x00001000)    /* */
-#define LEASCMT13                        (0x00002000)    /* */
-#define LEASCMT14                        (0x00004000)    /* */
-#define LEASCMT15                        (0x00008000)    /* */
+/* LEAMT Control Bits */
+#define LEAMT0                           (0x00000001)    /* */
+#define LEAMT1                           (0x00000002)    /* */
+#define LEAMT2                           (0x00000004)    /* */
+#define LEAMT3                           (0x00000008)    /* */
+#define LEAMT4                           (0x00000010)    /* */
+#define LEAMT5                           (0x00000020)    /* */
+#define LEAMT6                           (0x00000040)    /* */
+#define LEAMT7                           (0x00000080)    /* */
+#define LEAMT8                           (0x00000100)    /* */
+#define LEAMT9                           (0x00000200)    /* */
+#define LEAMT10                          (0x00000400)    /* */
+#define LEAMT11                          (0x00000800)    /* */
+#define LEAMT12                          (0x00001000)    /* */
+#define LEAMT13                          (0x00002000)    /* */
+#define LEAMT14                          (0x00004000)    /* */
+#define LEAMT15                          (0x00008000)    /* */
 
-/* LEASCCMA Control Bits */
-#define LEASCCMDP                        (0xffffffff)    /* */
-#define LEASCCMDP0                       (0x00000001)    /* */
-#define LEASCCMDP1                       (0x00000002)    /* */
-#define LEASCCMDP2                       (0x00000004)    /* */
-#define LEASCCMDP3                       (0x00000008)    /* */
-#define LEASCCMDP4                       (0x00000010)    /* */
-#define LEASCCMDP5                       (0x00000020)    /* */
-#define LEASCCMDP6                       (0x00000040)    /* */
-#define LEASCCMDP7                       (0x00000080)    /* */
-#define LEASCCMDP8                       (0x00000100)    /* */
-#define LEASCCMDP9                       (0x00000200)    /* */
-#define LEASCCMDP10                      (0x00000400)    /* */
-#define LEASCCMDP11                      (0x00000800)    /* */
-#define LEASCCMDP12                      (0x00001000)    /* */
-#define LEASCCMDP13                      (0x00002000)    /* */
-#define LEASCCMDP14                      (0x00004000)    /* */
-#define LEASCCMDP15                      (0x00008000)    /* */
-#define LEASCCMDP16                      (0x00010000)    /* */
-#define LEASCCMDP17                      (0x00020000)    /* */
-#define LEASCCMDP18                      (0x00040000)    /* */
-#define LEASCCMDP19                      (0x00080000)    /* */
-#define LEASCCMDP20                      (0x00100000)    /* */
-#define LEASCCMDP21                      (0x00200000)    /* */
-#define LEASCCMDP22                      (0x00400000)    /* */
-#define LEASCCMDP23                      (0x00800000)    /* */
-#define LEASCCMDP24                      (0x01000000)    /* */
-#define LEASCCMDP25                      (0x02000000)    /* */
-#define LEASCCMDP26                      (0x04000000)    /* */
-#define LEASCCMDP27                      (0x08000000)    /* */
-#define LEASCCMDP28                      (0x10000000)    /* */
-#define LEASCCMDP29                      (0x20000000)    /* */
-#define LEASCCMDP30                      (0x40000000)    /* */
-#define LEASCCMDP31                      (0x80000000)    /* */
+/* LEACMA Control Bits */
+#define LEACMDP                          (0xffffffff)    /* */
+#define LEACMDP0                         (0x00000001)    /* */
+#define LEACMDP1                         (0x00000002)    /* */
+#define LEACMDP2                         (0x00000004)    /* */
+#define LEACMDP3                         (0x00000008)    /* */
+#define LEACMDP4                         (0x00000010)    /* */
+#define LEACMDP5                         (0x00000020)    /* */
+#define LEACMDP6                         (0x00000040)    /* */
+#define LEACMDP7                         (0x00000080)    /* */
+#define LEACMDP8                         (0x00000100)    /* */
+#define LEACMDP9                         (0x00000200)    /* */
+#define LEACMDP10                        (0x00000400)    /* */
+#define LEACMDP11                        (0x00000800)    /* */
+#define LEACMDP12                        (0x00001000)    /* */
+#define LEACMDP13                        (0x00002000)    /* */
+#define LEACMDP14                        (0x00004000)    /* */
+#define LEACMDP15                        (0x00008000)    /* */
+#define LEACMDP16                        (0x00010000)    /* */
+#define LEACMDP17                        (0x00020000)    /* */
+#define LEACMDP18                        (0x00040000)    /* */
+#define LEACMDP19                        (0x00080000)    /* */
+#define LEACMDP20                        (0x00100000)    /* */
+#define LEACMDP21                        (0x00200000)    /* */
+#define LEACMDP22                        (0x00400000)    /* */
+#define LEACMDP23                        (0x00800000)    /* */
+#define LEACMDP24                        (0x01000000)    /* */
+#define LEACMDP25                        (0x02000000)    /* */
+#define LEACMDP26                        (0x04000000)    /* */
+#define LEACMDP27                        (0x08000000)    /* */
+#define LEACMDP28                        (0x10000000)    /* */
+#define LEACMDP29                        (0x20000000)    /* */
+#define LEACMDP30                        (0x40000000)    /* */
+#define LEACMDP31                        (0x80000000)    /* */
 
-/* LEASCCMCTL Control Bits */
-#define LEASCCMAE                        (0x00000001)    /* */
-#define LEASCINC                         (0x00000004)    /* */
-#define LEASCDEC                         (0x00000008)    /* */
-#define LEASCCROFF                       (0x00000030)    /* */
-#define LEASCCROFF0                      (0x00000010)    /* */
-#define LEASCCROFF1                      (0x00000020)    /* */
-#define LEASCCROFF_0                     (0x00000000)    /* Contents of LEA-SC code RAM are retained in LPM3/LPM4. */
-#define LEASCCROFF_1                     (0x00000010)    /* Turns off the LEA-SC code RAM in LPM3/LPM4, re-activates it on
-                                                             wake-up. All data of the code RAM is lost after wakeup from 
+/* LEACMCTL Control Bits */
+#define LEACMAE                          (0x00000001)    /* */
+#define LEACMAE_0                        (0x00000000)    /* Code memory access disabled. Accesses to LEA code memory are 
+                                                            not possible. LEA does accept commands for execution. Reads to
+                                                            LEA code memory will return zeroes and writes are ignored. */
+#define LEACMAE_1                        (0x00000001)    /* Code memory access enabled. Accesses to LEA code memory are 
+                                                            possible. LEA does not accept commands during this mode (
+                                                            command is ignored). Coprocessor interface accesses by the CPU
+                                                            cause a Coprocessor not available indication. */
+#define LEAINC                           (0x00000004)    /* */
+#define LEADEC                           (0x00000008)    /* */
+#define LEACROFF                         (0x00000030)    /* */
+#define LEACROFF0                        (0x00000010)    /* */
+#define LEACROFF1                        (0x00000020)    /* */
+#define LEACROFF_0                       (0x00000000)    /* Contents of LEA code RAM are retained in LPM3/LPM4. */
+#define LEACROFF_1                       (0x00000010)    /* Turns off the LEA code RAM in LPM3/LPM4, re-activates it on 
+                                                            wake-up. All data of the code RAM is lost after wakeup from 
                                                             LPM3/LPM4. See the device specific data sheet for presence and
                                                             size of Code RAM. */
-#define LEASCCROFF_2                     (0x00000020)    /* Turns off the code RAM entering LPM3/LPM4, the code RAM sector
+#define LEACROFF_2                       (0x00000020)    /* Turns off the code RAM entering LPM3/LPM4, the code RAM sector
                                                              remains off after wake-up. All data of the code RAM is lost. 
                                                             See the device-specific data sheet for presence and size of 
                                                             Code RAM. */
-#define LEASCCROFF_3                     (0x00000030)    /* Reserved (Future: Turns off the code RAM immediately. All data
+#define LEACROFF_3                       (0x00000030)    /* Reserved (Future: Turns off the code RAM immediately. All data
                                                              of the Code RAM is lost. See the device-specific data sheet 
                                                             for presence and size of Code RAM.) */
-#define LEASCCRACTION                    (0x00000040)    /* Code RAM action */
-#define LEASCCMAP                        (0xffff0000)    /* */
-#define LEASCCMAP0                       (0x00010000)    /* */
-#define LEASCCMAP1                       (0x00020000)    /* */
-#define LEASCCMAP2                       (0x00040000)    /* */
-#define LEASCCMAP3                       (0x00080000)    /* */
-#define LEASCCMAP4                       (0x00100000)    /* */
-#define LEASCCMAP5                       (0x00200000)    /* */
-#define LEASCCMAP6                       (0x00400000)    /* */
-#define LEASCCMAP7                       (0x00800000)    /* */
-#define LEASCCMAP8                       (0x01000000)    /* */
-#define LEASCCMAP9                       (0x02000000)    /* */
-#define LEASCCMAP10                      (0x04000000)    /* */
-#define LEASCCMAP11                      (0x08000000)    /* */
-#define LEASCCMAP12                      (0x10000000)    /* */
-#define LEASCCMAP13                      (0x20000000)    /* */
-#define LEASCCMAP14                      (0x40000000)    /* */
-#define LEASCCMAP15                      (0x80000000)    /* */
+#define LEACRACTION                      (0x00000040)    /* Code RAM action */
+#define LEACMAP                          (0xffff0000)    /* */
+#define LEACMAP0                         (0x00010000)    /* */
+#define LEACMAP1                         (0x00020000)    /* */
+#define LEACMAP2                         (0x00040000)    /* */
+#define LEACMAP3                         (0x00080000)    /* */
+#define LEACMAP4                         (0x00100000)    /* */
+#define LEACMAP5                         (0x00200000)    /* */
+#define LEACMAP6                         (0x00400000)    /* */
+#define LEACMAP7                         (0x00800000)    /* */
+#define LEACMAP8                         (0x01000000)    /* */
+#define LEACMAP9                         (0x02000000)    /* */
+#define LEACMAP10                        (0x04000000)    /* */
+#define LEACMAP11                        (0x08000000)    /* */
+#define LEACMAP12                        (0x10000000)    /* */
+#define LEACMAP13                        (0x20000000)    /* */
+#define LEACMAP14                        (0x40000000)    /* */
+#define LEACMAP15                        (0x80000000)    /* */
 
-/* LEASCCMDSTAT Control Bits */
-#define LEASCITFLG                       (0x00000003)    /* */
-#define LEASCITFLG0                      (0x00000001)    /* */
-#define LEASCITFLG1                      (0x00000002)    /* */
-#define LEASCITFLG_0                     (0x00000000)    /* LEA-SC command without any further indication */
-#define LEASCITFLG_1                     (0x00000001)    /* LEA-SC command with explicit result update */
-#define LEASCITFLG_2                     (0x00000002)    /* LEA-SC command with interrupt upon completion */
-#define LEASCITFLG_3                     (0x00000003)    /* LEA-SC command with interrupt and explicit result update */
-#define LEASCCMD                         (0x000003fc)    /* */
-#define LEASCCMD0                        (0x00000004)    /* */
-#define LEASCCMD1                        (0x00000008)    /* */
-#define LEASCCMD2                        (0x00000010)    /* */
-#define LEASCCMD3                        (0x00000020)    /* */
-#define LEASCCMD4                        (0x00000040)    /* */
-#define LEASCCMD5                        (0x00000080)    /* */
-#define LEASCCMD6                        (0x00000100)    /* */
-#define LEASCCMD7                        (0x00000200)    /* */
-#define LEASCCMD_0                       (0x00000000)    /* Suspends ongoing action an enters Ready */
-#define LEASCCMD_2                       (0x00000008)    /* Resumes an previously suspended command execution */
-#define LEASCCMD_4                       (0x00000010)    /* Complex FFT on 16 bit fractional numbers fix scaling */
-#define LEASCCMD_6                       (0x00000018)    /* Real FIR on 16 bit fractional numbers */
-#define LEASCCMD_8                       (0x00000020)    /* Real vector polynomial calculations 16 args all fractional */
-#define LEASCCMD_10                      (0x00000028)    /* Real FFT-extension on 16 bit fractional numbers */
-#define LEASCCMD_12                      (0x00000030)    /* Real vector polynomial calculations 32 bit args all fractional */
-#define LEASCCMD_13                      (0x00000034)    /* Real row oriented matrix multiply */
-#define LEASCCMD_15                      (0x0000003c)    /* Real matrix multiply 16 with 16 to 16 bit fractional */
-#define LEASCCMD_16                      (0x00000040)    /* Real point wise matrix add of 16 and 16 to 16 bit number 
+/* LEACMDSTAT Control Bits */
+#define LEAITFLG                         (0x00000003)    /* */
+#define LEAITFLG0                        (0x00000001)    /* */
+#define LEAITFLG1                        (0x00000002)    /* */
+#define LEAITFLG_0                       (0x00000000)    /* LEA command without any further indication */
+#define LEAITFLG_1                       (0x00000001)    /* LEA command with explicit result update */
+#define LEAITFLG_2                       (0x00000002)    /* LEA command with interrupt upon completion */
+#define LEAITFLG_3                       (0x00000003)    /* LEA command with interrupt and explicit result update */
+#define LEACMD                           (0x000003fc)    /* */
+#define LEACMD0                          (0x00000004)    /* */
+#define LEACMD1                          (0x00000008)    /* */
+#define LEACMD2                          (0x00000010)    /* */
+#define LEACMD3                          (0x00000020)    /* */
+#define LEACMD4                          (0x00000040)    /* */
+#define LEACMD5                          (0x00000080)    /* */
+#define LEACMD6                          (0x00000100)    /* */
+#define LEACMD7                          (0x00000200)    /* */
+#define LEACMD_0                         (0x00000000)    /* Suspends ongoing action an enters Ready */
+#define LEACMD_2                         (0x00000008)    /* Resumes an previously suspended command execution */
+#define LEACMD_4                         (0x00000010)    /* Complex FFT on 16 bit fractional numbers fix scaling */
+#define LEACMD_6                         (0x00000018)    /* Real FIR on 16 bit fractional numbers */
+#define LEACMD_8                         (0x00000020)    /* Real vector polynomial calculations 16 args all fractional */
+#define LEACMD_10                        (0x00000028)    /* Real FFT-extension on 16 bit fractional numbers */
+#define LEACMD_12                        (0x00000030)    /* Real vector polynomial calculations 32 bit args all fractional */
+#define LEACMD_13                        (0x00000034)    /* Real row oriented matrix multiply */
+#define LEACMD_15                        (0x0000003c)    /* Real matrix multiply 16 with 16 to 16 bit fractional */
+#define LEACMD_16                        (0x00000040)    /* Real point wise matrix add of 16 and 16 to 16 bit number 
                                                             vector */
-#define LEASCCMD_17                      (0x00000044)    /* Real maximum value and position of 16 bit matrices */
-#define LEASCCMD_18                      (0x00000048)    /* Real minimum value and position of 16 bit matrices */
-#define LEASCCMD_19                      (0x0000004c)    /* Real bi-quad element (IIR, PID,..)with 16 bit fractional */
-#define LEASCCMD_21                      (0x00000054)    /* Real matrix MAC short with 16Bt to 16B fract */
-#define LEASCCMD_22                      (0x00000058)    /* Split 16B vector even to even words */
-#define LEASCCMD_23                      (0x0000005c)    /* Split 16Bt vector even to odd words */
-#define LEASCCMD_24                      (0x00000060)    /* Split 16B vector odd to even words */
-#define LEASCCMD_25                      (0x00000064)    /* Split 16B vector odd to odd words */
-#define LEASCCMD_26                      (0x00000068)    /* Complex Dot Product */
-#define LEASCCMD_27                      (0x0000006c)    /* Complex conjugate Dot Product */
-#define LEASCCMD_28                      (0x00000070)    /* Real point wise matrix Subtraction of 16 and 16 to 16 bit */
-#define LEASCCMD_29                      (0x00000074)    /* Real point wise matrix multiply 32 with 32 to 32 bit 
+#define LEACMD_17                        (0x00000044)    /* Real maximum value and position of 16 bit matrices */
+#define LEACMD_18                        (0x00000048)    /* Real minimum value and position of 16 bit matrices */
+#define LEACMD_19                        (0x0000004c)    /* Real second order biquad using DF1 with 16 bit fractional */
+#define LEACMD_21                        (0x00000054)    /* Real matrix MAC short with 16Bt to 16B fract */
+#define LEACMD_22                        (0x00000058)    /* Split 16B vector even to even words */
+#define LEACMD_23                        (0x0000005c)    /* Split 16Bt vector even to odd words */
+#define LEACMD_24                        (0x00000060)    /* Split 16B vector odd to even words */
+#define LEACMD_25                        (0x00000064)    /* Split 16B vector odd to odd words */
+#define LEACMD_26                        (0x00000068)    /* Complex Dot Product */
+#define LEACMD_27                        (0x0000006c)    /* Complex conjugate Dot Product */
+#define LEACMD_28                        (0x00000070)    /* Real point wise matrix Subtraction of 16 and 16 to 16 bit */
+#define LEACMD_29                        (0x00000074)    /* Real point wise matrix multiply 32 with 32 to 32 bit 
                                                             fractional */
-#define LEASCCMD_30                      (0x00000078)    /* Complex point wise matrix multiply complex with complex */
-#define LEASCCMD_31                      (0x0000007c)    /* Real point wise matrix add of 32 and 32 to 32 bit number */
-#define LEASCCMD_32                      (0x00000080)    /* List move 32 to 32 bit */
-#define LEASCCMD_33                      (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers ?even? */
-#define LEASCCMD_34                      (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers ?odd? */
-#define LEASCCMD_36                      (0x00000090)    /* Extended Bi-Quad element for 16 bit fractional */
-#define LEASCCMD_39                      (0x0000009c)    /* Complex FFT on 32B bit fractional numbers, fix scaling */
-#define LEASCCMD_41                      (0x000000a4)    /* Real FFT-extension on 32 bit fractional numbers */
-#define LEASCCMD_43                      (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers ?even? */
-#define LEASCCMD_45                      (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers ?odd? */
-#define LEASCCMD_47                      (0x000000bc)    /* Scalar Polynomial for math on 32bit fractional */
-#define LEASCCMD_48                      (0x000000c0)    /* Complex FFT on 16B bit fractional numbers with auto scaling 
+#define LEACMD_30                        (0x00000078)    /* Complex point wise matrix multiply complex with complex */
+#define LEACMD_31                        (0x0000007c)    /* Real point wise matrix add of 32 and 32 to 32 bit number */
+#define LEACMD_32                        (0x00000080)    /* List move 32 to 32 bit */
+#define LEACMD_33                        (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers ?even? */
+#define LEACMD_34                        (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers ?odd? */
+#define LEACMD_36                        (0x00000090)    /* Real second order biquad using DF2 with 16 bit fractional, 
+                                                            extended to include bias and intermediate state min/max */
+#define LEACMD_39                        (0x0000009c)    /* Complex FFT on 32B bit fractional numbers, fix scaling */
+#define LEACMD_41                        (0x000000a4)    /* Real FFT-extension on 32 bit fractional numbers */
+#define LEACMD_43                        (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers ?even? */
+#define LEACMD_45                        (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers ?odd? */
+#define LEACMD_47                        (0x000000bc)    /* Scalar Polynomial for math on 32bit fractional */
+#define LEACMD_48                        (0x000000c0)    /* Complex FFT on 16B bit fractional numbers with auto scaling 
                                                             for enhanced accuracy */
-#define LEASCCMD_50                      (0x000000c8)    /* Real FIR on 32 bit fractional numbers */
-#define LEASCCMD_52                      (0x000000d0)    /* Real block MAC on 32B fractional numbers */
-#define LEASCCMD_53                      (0x000000d4)    /* Real point wise matrix Subtraction of 32 and 32 to 32 bit */
-#define LEASCCMD_54                      (0x000000d8)    /* Real maximum value and position of signed 32B matrices */
-#define LEASCCMD_55                      (0x000000dc)    /* Real minimum value and position of signed 32B matrices */
-#define LEASCCMD_56                      (0x000000e0)    /* Complex FIR on 16B fractional numbers */
-#define LEASCCMD_58                      (0x000000e8)    /* Real maximum value and position of unsigned 16B matrices */
-#define LEASCCMD_59                      (0x000000ec)    /* Real minimum value and position of unsigned 32B matrices */
-#define LEASCCMD_64                      (0x00000100)    /* Real Matrix MAC on 16B fractional */
-#define LEASCCMD_65                      (0x00000104)    /* Vector maximum on 16B signed numbers */
-#define LEASCCMD_66                      (0x00000108)    /* Vector minimum on 16B signed numbers */
-#define LEASCCMD_67                      (0x0000010c)    /* Vector maximum on 16B unsigned numbers */
-#define LEASCCMD_68                      (0x00000110)    /* Vector minimum on 16B unsigned numbers */
-#define LEASCCMD_69                      (0x00000114)    /* Matrix maximum on 32B unsigned numbers */
-#define LEASCCMD_70                      (0x00000118)    /* Matrix minimum on 32B unsigned numbers */
-#define LEASCCMD_71                      (0x0000011c)    /* Real Goertzel on 16B fractional numbers */
-#define LEASCCMD_73                      (0x00000124)    /* Complex FIR on 32B fractional numbers */
-#define LEASCCMD_75                      (0x0000012c)    /* Split Function on 32B Vectors/Matrices */
-#define LEASCCMD__SUSPEND                (0x00000000)    /* Suspends ongoing action an enters Ready */
-#define LEASCCMD__RESUME                 (0x00000008)    /* Resumes an previously suspended command execution */
-#define LEASCCMD__FFTCOMPLEXFIXEDSCALING (0x00000010)    /* Complex FFT on 16 bit fractional numbers fix scaling */
-#define LEASCCMD__FIR                    (0x00000018)    /* Real FIR on 16 bit fractional numbers */
-#define LEASCCMD__POLYNOMIAL             (0x00000020)    /* Real vector polynomial calculations 16 args all fractional */
-#define LEASCCMD__FFT                    (0x00000028)    /* Real FFT-extension on 16 bit fractional numbers */
-#define LEASCCMD__POLYNOMIALLONG         (0x00000030)    /* Real vector polynomial calculations 32 bit args all fractional */
-#define LEASCCMD__MPYMATRIXROW           (0x00000034)    /* Real row oriented matrix multiply */
-#define LEASCCMD__MPYMATRIX              (0x0000003c)    /* Real matrix multiply 16 with 16 to 16 bit fractional */
-#define LEASCCMD__ADDMATRIX              (0x00000040)    /* Real point wise matrix add of 16 and 16 to 16 bit number 
+#define LEACMD_50                        (0x000000c8)    /* Real FIR on 32 bit fractional numbers */
+#define LEACMD_52                        (0x000000d0)    /* Real block MAC on 32B fractional numbers */
+#define LEACMD_53                        (0x000000d4)    /* Real point wise matrix Subtraction of 32 and 32 to 32 bit */
+#define LEACMD_54                        (0x000000d8)    /* Real maximum value and position of signed 32B matrices */
+#define LEACMD_55                        (0x000000dc)    /* Real minimum value and position of signed 32B matrices */
+#define LEACMD_56                        (0x000000e0)    /* Complex FIR on 16B fractional numbers */
+#define LEACMD_58                        (0x000000e8)    /* Real maximum value and position of unsigned 16B matrices */
+#define LEACMD_59                        (0x000000ec)    /* Real minimum value and position of unsigned 32B matrices */
+#define LEACMD_64                        (0x00000100)    /* Real Matrix MAC on 16B fractional */
+#define LEACMD_65                        (0x00000104)    /* Vector maximum on 16B signed numbers */
+#define LEACMD_66                        (0x00000108)    /* Vector minimum on 16B signed numbers */
+#define LEACMD_67                        (0x0000010c)    /* Vector maximum on 16B unsigned numbers */
+#define LEACMD_68                        (0x00000110)    /* Vector minimum on 16B unsigned numbers */
+#define LEACMD_69                        (0x00000114)    /* Matrix maximum on 32B unsigned numbers */
+#define LEACMD_70                        (0x00000118)    /* Matrix minimum on 32B unsigned numbers */
+#define LEACMD_71                        (0x0000011c)    /* Real second order biquad using DF2 with 16 bit fractional */
+#define LEACMD_73                        (0x00000124)    /* Complex FIR on 32B fractional numbers */
+#define LEACMD_75                        (0x0000012c)    /* Split Function on 32B Vectors/Matrices */
+#define LEACMD_76                        (0x00000130)    /* In-place symmetrical window on 16B fractional numbers */
+#define LEACMD_77                        (0x00000134)    /* Vector MAC at three points, real 16-bit with 32-bit result */
+#define LEACMD_78                        (0x00000138)    /* Scaled vector multiply and accumulate (MAC) */
+#define LEACMD_79                        (0x0000013c)    /* Scaled FIR, 16-bit real fractional numbers */
+#define LEACMD__SUSPEND                  (0x00000000)    /* Suspends ongoing action an enters Ready */
+#define LEACMD__RESUME                   (0x00000008)    /* Resumes an previously suspended command execution */
+#define LEACMD__FFTCOMPLEXFIXEDSCALING   (0x00000010)    /* Complex FFT on 16 bit fractional numbers fix scaling */
+#define LEACMD__FIR                      (0x00000018)    /* Real FIR on 16 bit fractional numbers */
+#define LEACMD__POLYNOMIAL               (0x00000020)    /* Real vector polynomial calculations 16 args all fractional */
+#define LEACMD__FFT                      (0x00000028)    /* Real FFT-extension on 16 bit fractional numbers */
+#define LEACMD__POLYNOMIALLONG           (0x00000030)    /* Real vector polynomial calculations 32 bit args all fractional */
+#define LEACMD__MPYMATRIXROW             (0x00000034)    /* Real row oriented matrix multiply */
+#define LEACMD__MPYMATRIX                (0x0000003c)    /* Real matrix multiply 16 with 16 to 16 bit fractional */
+#define LEACMD__ADDMATRIX                (0x00000040)    /* Real point wise matrix add of 16 and 16 to 16 bit number 
                                                             vector */
-#define LEASCCMD__MAXMATRIX              (0x00000044)    /* Real maximum value and position of 16 bit matrices */
-#define LEASCCMD__MINMATRIX              (0x00000048)    /* Real minimum value and position of 16 bit matrices */
-#define LEASCCMD__IIR                    (0x0000004c)    /* Real bi-quad element (IIR, PID,..)with 16 bit fractional */
-#define LEASCCMD__MAC                    (0x00000054)    /* Real matrix MAC short with 16Bt to 16B fract */
-#define LEASCCMD__DEINTERLEAVEEVENEVEN   (0x00000058)    /* Split 16B vector even to even words */
-#define LEASCCMD__DEINTERLEAVEEVENODD    (0x0000005c)    /* Split 16Bt vector even to odd words */
-#define LEASCCMD__DEINTERLEAVEODDEVEN    (0x00000060)    /* Split 16B vector odd to even words */
-#define LEASCCMD__DEINTERLEAVEODDODD     (0x00000064)    /* Split 16B vector odd to odd words */
-#define LEASCCMD__MACCOMPLEXMATRIX       (0x00000068)    /* Complex Dot Product */
-#define LEASCCMD__MACCOMPLEXCONJUGATEMATRIX (0x0000006c)    /* Complex conjugate Dot Product */
-#define LEASCCMD__SUBMATRIX              (0x00000070)    /* Real point wise matrix Subtraction of 16 and 16 to 16 bit */
-#define LEASCCMD__MPYLONGMATRIX          (0x00000074)    /* Real point wise matrix multiply 32 with 32 to 32 bit 
+#define LEACMD__MAXMATRIX                (0x00000044)    /* Real maximum value and position of 16 bit matrices */
+#define LEACMD__MINMATRIX                (0x00000048)    /* Real minimum value and position of 16 bit matrices */
+#define LEACMD__IIRBQ1                   (0x0000004c)    /* Real second order biquad using DF1 with 16 bit fractional */
+#define LEACMD__MAC                      (0x00000054)    /* Real matrix MAC short with 16Bt to 16B fract */
+#define LEACMD__DEINTERLEAVEEVENEVEN     (0x00000058)    /* Split 16B vector even to even words */
+#define LEACMD__DEINTERLEAVEEVENODD      (0x0000005c)    /* Split 16Bt vector even to odd words */
+#define LEACMD__DEINTERLEAVEODDEVEN      (0x00000060)    /* Split 16B vector odd to even words */
+#define LEACMD__DEINTERLEAVEODDODD       (0x00000064)    /* Split 16B vector odd to odd words */
+#define LEACMD__MACCOMPLEXMATRIX         (0x00000068)    /* Complex Dot Product */
+#define LEACMD__MACCOMPLEXCONJUGATEMATRIX (0x0000006c)    /* Complex conjugate Dot Product */
+#define LEACMD__SUBMATRIX                (0x00000070)    /* Real point wise matrix Subtraction of 16 and 16 to 16 bit */
+#define LEACMD__MPYLONGMATRIX            (0x00000074)    /* Real point wise matrix multiply 32 with 32 to 32 bit 
                                                             fractional */
-#define LEASCCMD__MPYCOMPLEXMATRIX       (0x00000078)    /* Complex point wise matrix multiply complex with complex */
-#define LEASCCMD__ADDLONGMATRIX          (0x0000007c)    /* Real point wise matrix add of 32 and 32 to 32 bit number */
-#define LEASCCMD__MOVELONGLIST           (0x00000080)    /* List move 32 to 32 bit */
-#define LEASCCMD__BITREVERSECOMPLEXEVEN  (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers ?even? */
-#define LEASCCMD__BITREVERSECOMPLEXODD   (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers ?odd? */
-#define LEASCCMD__BIQUADWITHBIASANDMINMAX (0x00000090)    /* Extended Bi-Quad element for 16 bit fractional */
-#define LEASCCMD__FFTCOMPLEXLONG         (0x0000009c)    /* Complex FFT on 32B bit fractional numbers, fix scaling */
-#define LEASCCMD__FFTLONG                (0x000000a4)    /* Real FFT-extension on 32 bit fractional numbers */
-#define LEASCCMD__BITREVERSECOMPLEXLONGEVEN (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers ?even? */
-#define LEASCCMD__BITREVERSECOMPLEXLONGODD (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers ?odd? */
-#define LEASCCMD__POLYNOMIALSCALAR       (0x000000bc)    /* Scalar Polynomial for math on 32bit fractional */
-#define LEASCCMD__FFTCOMPLEXAUTOSCALING  (0x000000c0)    /* Complex FFT on 16B bit fractional numbers with auto scaling 
+#define LEACMD__MPYCOMPLEXMATRIX         (0x00000078)    /* Complex point wise matrix multiply complex with complex */
+#define LEACMD__ADDLONGMATRIX            (0x0000007c)    /* Real point wise matrix add of 32 and 32 to 32 bit number */
+#define LEACMD__MOVELONGLIST             (0x00000080)    /* List move 32 to 32 bit */
+#define LEACMD__BITREVERSECOMPLEXEVEN    (0x00000084)    /* Complex bit reversal for 16 bit fractional numbers ?even? */
+#define LEACMD__BITREVERSECOMPLEXODD     (0x00000088)    /* Complex bit reversal for 16 bit fractional Numbers ?odd? */
+#define LEACMD__IIRBQ2EXTENDED           (0x00000090)    /* Real second order biquad using DF2 with 16 bit fractional, 
+                                                            extended to include bias and intermediate state min/max */
+#define LEACMD__FFTCOMPLEXLONG           (0x0000009c)    /* Complex FFT on 32B bit fractional numbers, fix scaling */
+#define LEACMD__FFTLONG                  (0x000000a4)    /* Real FFT-extension on 32 bit fractional numbers */
+#define LEACMD__BITREVERSECOMPLEXLONGEVEN (0x000000ac)    /* Complex bit reversal for 32 bit fractional numbers ?even? */
+#define LEACMD__BITREVERSECOMPLEXLONGODD (0x000000b4)    /* Complex bit reversal for 16 bit fractional numbers ?odd? */
+#define LEACMD__POLYNOMIALSCALAR         (0x000000bc)    /* Scalar Polynomial for math on 32bit fractional */
+#define LEACMD__FFTCOMPLEXAUTOSCALING    (0x000000c0)    /* Complex FFT on 16B bit fractional numbers with auto scaling 
                                                             for enhanced accuracy */
-#define LEASCCMD__FIRLONG                (0x000000c8)    /* Real FIR on 32 bit fractional numbers */
-#define LEASCCMD__MACLONGMATRIX          (0x000000d0)    /* Real block MAC on 32B fractional numbers */
-#define LEASCCMD__SUBLONGMATRIX          (0x000000d4)    /* Real point wise matrix Subtraction of 32 and 32 to 32 bit */
-#define LEASCCMD__MAXLONGMATRIX          (0x000000d8)    /* Real maximum value and position of signed 32B matrices */
-#define LEASCCMD__MINLONGMATRIX          (0x000000dc)    /* Real minimum value and position of signed 32B matrices */
-#define LEASCCMD__FIRCOMPLEX             (0x000000e0)    /* Complex FIR on 16B fractional numbers */
-#define LEASCCMD__MAXUNSIGNEDMATRIX      (0x000000e8)    /* Real maximum value and position of unsigned 16B matrices */
-#define LEASCCMD__MINUNSIGNEDMATRIX      (0x000000ec)    /* Real minimum value and position of unsigned 32B matrices */
-#define LEASCCMD__MACMATRIX              (0x00000100)    /* Real Matrix MAC on 16B fractional */
-#define LEASCCMD__MAX                    (0x00000104)    /* Vector maximum on 16B signed numbers */
-#define LEASCCMD__MIN                    (0x00000108)    /* Vector minimum on 16B signed numbers */
-#define LEASCCMD__MAXUNSIGNED            (0x0000010c)    /* Vector maximum on 16B unsigned numbers */
-#define LEASCCMD__MINUNSIGNED            (0x00000110)    /* Vector minimum on 16B unsigned numbers */
-#define LEASCCMD__MAXUNSIGNEDLONGMATRIX  (0x00000114)    /* Matrix maximum on 32B unsigned numbers */
-#define LEASCCMD__MINUNSIGNEDLONGMATRIX  (0x00000118)    /* Matrix minimum on 32B unsigned numbers */
-#define LEASCCMD__GOERTZEL               (0x0000011c)    /* Real Goertzel on 16B fractional numbers */
-#define LEASCCMD__FIRCOMPLEXLONG         (0x00000124)    /* Complex FIR on 32B fractional numbers */
-#define LEASCCMD__DEINTERLEAVELONG       (0x0000012c)    /* Split Function on 32B Vectors/Matrices */
+#define LEACMD__FIRLONG                  (0x000000c8)    /* Real FIR on 32 bit fractional numbers */
+#define LEACMD__MACLONGMATRIX            (0x000000d0)    /* Real block MAC on 32B fractional numbers */
+#define LEACMD__SUBLONGMATRIX            (0x000000d4)    /* Real point wise matrix Subtraction of 32 and 32 to 32 bit */
+#define LEACMD__MAXLONGMATRIX            (0x000000d8)    /* Real maximum value and position of signed 32B matrices */
+#define LEACMD__MINLONGMATRIX            (0x000000dc)    /* Real minimum value and position of signed 32B matrices */
+#define LEACMD__FIRCOMPLEX               (0x000000e0)    /* Complex FIR on 16B fractional numbers */
+#define LEACMD__MAXUNSIGNEDMATRIX        (0x000000e8)    /* Real maximum value and position of unsigned 16B matrices */
+#define LEACMD__MINUNSIGNEDMATRIX        (0x000000ec)    /* Real minimum value and position of unsigned 32B matrices */
+#define LEACMD__MACMATRIX                (0x00000100)    /* Real Matrix MAC on 16B fractional */
+#define LEACMD__MAX                      (0x00000104)    /* Vector maximum on 16B signed numbers */
+#define LEACMD__MIN                      (0x00000108)    /* Vector minimum on 16B signed numbers */
+#define LEACMD__MAXUNSIGNED              (0x0000010c)    /* Vector maximum on 16B unsigned numbers */
+#define LEACMD__MINUNSIGNED              (0x00000110)    /* Vector minimum on 16B unsigned numbers */
+#define LEACMD__MAXUNSIGNEDLONGMATRIX    (0x00000114)    /* Matrix maximum on 32B unsigned numbers */
+#define LEACMD__MINUNSIGNEDLONGMATRIX    (0x00000118)    /* Matrix minimum on 32B unsigned numbers */
+#define LEACMD__IIRBQ2                   (0x0000011c)    /* Real second order biquad using DF2 with 16 bit fractional */
+#define LEACMD__FIRCOMPLEXLONG           (0x00000124)    /* Complex FIR on 32B fractional numbers */
+#define LEACMD__DEINTERLEAVELONG         (0x0000012c)    /* Split Function on 32B Vectors/Matrices */
+#define LEACMD__WINDOW                   (0x00000130)    /* In-place symmetrical window on 16B fractional numbers */
+#define LEACMD__MAC3                     (0x00000134)    /* Vector MAC at three points, real 16-bit with 32-bit result */
+#define LEACMD__SCALEDMAC                (0x00000138)    /* Scaled vector multiply and accumulate (MAC) */
+#define LEACMD__SCALEDFIR                (0x0000013c)    /* Scaled FIR, 16-bit real fractional numbers */
 
-/* LEASCS1STAT Control Bits */
-#define LEASCS1VAL                       (0xffffffff)    /* */
-#define LEASCS1VAL0                      (0x00000001)    /* */
-#define LEASCS1VAL1                      (0x00000002)    /* */
-#define LEASCS1VAL2                      (0x00000004)    /* */
-#define LEASCS1VAL3                      (0x00000008)    /* */
-#define LEASCS1VAL4                      (0x00000010)    /* */
-#define LEASCS1VAL5                      (0x00000020)    /* */
-#define LEASCS1VAL6                      (0x00000040)    /* */
-#define LEASCS1VAL7                      (0x00000080)    /* */
-#define LEASCS1VAL8                      (0x00000100)    /* */
-#define LEASCS1VAL9                      (0x00000200)    /* */
-#define LEASCS1VAL10                     (0x00000400)    /* */
-#define LEASCS1VAL11                     (0x00000800)    /* */
-#define LEASCS1VAL12                     (0x00001000)    /* */
-#define LEASCS1VAL13                     (0x00002000)    /* */
-#define LEASCS1VAL14                     (0x00004000)    /* */
-#define LEASCS1VAL15                     (0x00008000)    /* */
-#define LEASCS1VAL16                     (0x00010000)    /* */
-#define LEASCS1VAL17                     (0x00020000)    /* */
-#define LEASCS1VAL18                     (0x00040000)    /* */
-#define LEASCS1VAL19                     (0x00080000)    /* */
-#define LEASCS1VAL20                     (0x00100000)    /* */
-#define LEASCS1VAL21                     (0x00200000)    /* */
-#define LEASCS1VAL22                     (0x00400000)    /* */
-#define LEASCS1VAL23                     (0x00800000)    /* */
-#define LEASCS1VAL24                     (0x01000000)    /* */
-#define LEASCS1VAL25                     (0x02000000)    /* */
-#define LEASCS1VAL26                     (0x04000000)    /* */
-#define LEASCS1VAL27                     (0x08000000)    /* */
-#define LEASCS1VAL28                     (0x10000000)    /* */
-#define LEASCS1VAL29                     (0x20000000)    /* */
-#define LEASCS1VAL30                     (0x40000000)    /* */
-#define LEASCS1VAL31                     (0x80000000)    /* */
+/* LEAS1STAT Control Bits */
+#define LEAS1VAL                         (0xffffffff)    /* */
+#define LEAS1VAL0                        (0x00000001)    /* */
+#define LEAS1VAL1                        (0x00000002)    /* */
+#define LEAS1VAL2                        (0x00000004)    /* */
+#define LEAS1VAL3                        (0x00000008)    /* */
+#define LEAS1VAL4                        (0x00000010)    /* */
+#define LEAS1VAL5                        (0x00000020)    /* */
+#define LEAS1VAL6                        (0x00000040)    /* */
+#define LEAS1VAL7                        (0x00000080)    /* */
+#define LEAS1VAL8                        (0x00000100)    /* */
+#define LEAS1VAL9                        (0x00000200)    /* */
+#define LEAS1VAL10                       (0x00000400)    /* */
+#define LEAS1VAL11                       (0x00000800)    /* */
+#define LEAS1VAL12                       (0x00001000)    /* */
+#define LEAS1VAL13                       (0x00002000)    /* */
+#define LEAS1VAL14                       (0x00004000)    /* */
+#define LEAS1VAL15                       (0x00008000)    /* */
+#define LEAS1VAL16                       (0x00010000)    /* */
+#define LEAS1VAL17                       (0x00020000)    /* */
+#define LEAS1VAL18                       (0x00040000)    /* */
+#define LEAS1VAL19                       (0x00080000)    /* */
+#define LEAS1VAL20                       (0x00100000)    /* */
+#define LEAS1VAL21                       (0x00200000)    /* */
+#define LEAS1VAL22                       (0x00400000)    /* */
+#define LEAS1VAL23                       (0x00800000)    /* */
+#define LEAS1VAL24                       (0x01000000)    /* */
+#define LEAS1VAL25                       (0x02000000)    /* */
+#define LEAS1VAL26                       (0x04000000)    /* */
+#define LEAS1VAL27                       (0x08000000)    /* */
+#define LEAS1VAL28                       (0x10000000)    /* */
+#define LEAS1VAL29                       (0x20000000)    /* */
+#define LEAS1VAL30                       (0x40000000)    /* */
+#define LEAS1VAL31                       (0x80000000)    /* */
 
-/* LEASCS0STAT Control Bits */
-#define LEASCS0VAL                       (0xffffffff)    /* */
-#define LEASCS0VAL0                      (0x00000001)    /* */
-#define LEASCS0VAL1                      (0x00000002)    /* */
-#define LEASCS0VAL2                      (0x00000004)    /* */
-#define LEASCS0VAL3                      (0x00000008)    /* */
-#define LEASCS0VAL4                      (0x00000010)    /* */
-#define LEASCS0VAL5                      (0x00000020)    /* */
-#define LEASCS0VAL6                      (0x00000040)    /* */
-#define LEASCS0VAL7                      (0x00000080)    /* */
-#define LEASCS0VAL8                      (0x00000100)    /* */
-#define LEASCS0VAL9                      (0x00000200)    /* */
-#define LEASCS0VAL10                     (0x00000400)    /* */
-#define LEASCS0VAL11                     (0x00000800)    /* */
-#define LEASCS0VAL12                     (0x00001000)    /* */
-#define LEASCS0VAL13                     (0x00002000)    /* */
-#define LEASCS0VAL14                     (0x00004000)    /* */
-#define LEASCS0VAL15                     (0x00008000)    /* */
-#define LEASCS0VAL16                     (0x00010000)    /* */
-#define LEASCS0VAL17                     (0x00020000)    /* */
-#define LEASCS0VAL18                     (0x00040000)    /* */
-#define LEASCS0VAL19                     (0x00080000)    /* */
-#define LEASCS0VAL20                     (0x00100000)    /* */
-#define LEASCS0VAL21                     (0x00200000)    /* */
-#define LEASCS0VAL22                     (0x00400000)    /* */
-#define LEASCS0VAL23                     (0x00800000)    /* */
-#define LEASCS0VAL24                     (0x01000000)    /* */
-#define LEASCS0VAL25                     (0x02000000)    /* */
-#define LEASCS0VAL26                     (0x04000000)    /* */
-#define LEASCS0VAL27                     (0x08000000)    /* */
-#define LEASCS0VAL28                     (0x10000000)    /* */
-#define LEASCS0VAL29                     (0x20000000)    /* */
-#define LEASCS0VAL30                     (0x40000000)    /* */
-#define LEASCS0VAL31                     (0x80000000)    /* */
+/* LEAS0STAT Control Bits */
+#define LEAS0VAL                         (0xffffffff)    /* */
+#define LEAS0VAL0                        (0x00000001)    /* */
+#define LEAS0VAL1                        (0x00000002)    /* */
+#define LEAS0VAL2                        (0x00000004)    /* */
+#define LEAS0VAL3                        (0x00000008)    /* */
+#define LEAS0VAL4                        (0x00000010)    /* */
+#define LEAS0VAL5                        (0x00000020)    /* */
+#define LEAS0VAL6                        (0x00000040)    /* */
+#define LEAS0VAL7                        (0x00000080)    /* */
+#define LEAS0VAL8                        (0x00000100)    /* */
+#define LEAS0VAL9                        (0x00000200)    /* */
+#define LEAS0VAL10                       (0x00000400)    /* */
+#define LEAS0VAL11                       (0x00000800)    /* */
+#define LEAS0VAL12                       (0x00001000)    /* */
+#define LEAS0VAL13                       (0x00002000)    /* */
+#define LEAS0VAL14                       (0x00004000)    /* */
+#define LEAS0VAL15                       (0x00008000)    /* */
+#define LEAS0VAL16                       (0x00010000)    /* */
+#define LEAS0VAL17                       (0x00020000)    /* */
+#define LEAS0VAL18                       (0x00040000)    /* */
+#define LEAS0VAL19                       (0x00080000)    /* */
+#define LEAS0VAL20                       (0x00100000)    /* */
+#define LEAS0VAL21                       (0x00200000)    /* */
+#define LEAS0VAL22                       (0x00400000)    /* */
+#define LEAS0VAL23                       (0x00800000)    /* */
+#define LEAS0VAL24                       (0x01000000)    /* */
+#define LEAS0VAL25                       (0x02000000)    /* */
+#define LEAS0VAL26                       (0x04000000)    /* */
+#define LEAS0VAL27                       (0x08000000)    /* */
+#define LEAS0VAL28                       (0x10000000)    /* */
+#define LEAS0VAL29                       (0x20000000)    /* */
+#define LEAS0VAL30                       (0x40000000)    /* */
+#define LEAS0VAL31                       (0x80000000)    /* */
 
-/* LEASCPMCTL Control Bits */
-#define LEASCCMDEN                       (0x00000001)    /* Command enable */
-#define LEASCCMDEN_0                     (0x00000000)    /* Command triggering by writing to LEASCPMCB is disabled */
-#define LEASCCMDEN_1                     (0x00000001)    /* Command triggering by writing to LEASCPMCB is enabled */
-#define LEASCTRG                         (0x00000080)    /* Command trigger */
+/* LEAPMCTL Control Bits */
+#define LEACMDEN                         (0x00000001)    /* Command enable */
+#define LEACMDEN_0                       (0x00000000)    /* Command triggering by writing to LEAPMCB is disabled */
+#define LEACMDEN_1                       (0x00000001)    /* Command triggering by writing to LEAPMCB is enabled */
+#define LEATRG                           (0x00000080)    /* Command trigger */
 
-/* LEASCPMCB Control Bits */
-#define LEASCCTX                         (0xfff00000)    /* */
-#define LEASCCTX0                        (0x00100000)    /* */
-#define LEASCCTX1                        (0x00200000)    /* */
-#define LEASCCTX2                        (0x00400000)    /* */
-#define LEASCCTX3                        (0x00800000)    /* */
-#define LEASCCTX4                        (0x01000000)    /* */
-#define LEASCCTX5                        (0x02000000)    /* */
-#define LEASCCTX6                        (0x04000000)    /* */
-#define LEASCCTX7                        (0x08000000)    /* */
-#define LEASCCTX8                        (0x10000000)    /* */
-#define LEASCCTX9                        (0x20000000)    /* */
-#define LEASCCTX10                       (0x40000000)    /* */
-#define LEASCCTX11                       (0x80000000)    /* */
+/* LEAPMCB Control Bits */
+#define LEACTX                           (0xfff00000)    /* */
+#define LEACTX0                          (0x00100000)    /* */
+#define LEACTX1                          (0x00200000)    /* */
+#define LEACTX2                          (0x00400000)    /* */
+#define LEACTX3                          (0x00800000)    /* */
+#define LEACTX4                          (0x01000000)    /* */
+#define LEACTX5                          (0x02000000)    /* */
+#define LEACTX6                          (0x04000000)    /* */
+#define LEACTX7                          (0x08000000)    /* */
+#define LEACTX8                          (0x10000000)    /* */
+#define LEACTX9                          (0x20000000)    /* */
+#define LEACTX10                         (0x40000000)    /* */
+#define LEACTX11                         (0x80000000)    /* */
 
-/* LEASCIFGSET Control Bits */
-#define LEASCCOVLIS                      (0x00000001)    /* */
-#define LEASCCOVLIS_0                    (0x00000000)    /* No interrupt pending */
-#define LEASCCOVLIS_1                    (0x00000001)    /* Interrupt pending */
-#define LEASCTIS                         (0x00000002)    /* */
-#define LEASCTIS_0                       (0x00000000)    /* No interrupt pending */
-#define LEASCTIS_1                       (0x00000002)    /* Interrupt pending */
-#define LEASCOORIS                       (0x00000004)    /* */
-#define LEASCOORIS_0                     (0x00000000)    /* No interrupt pending */
-#define LEASCOORIS_1                     (0x00000004)    /* Interrupt pending */
-#define LEASCSDIIS                       (0x00000008)    /* */
-#define LEASCSDIIS_0                     (0x00000000)    /* No interrupt pending */
-#define LEASCSDIIS_1                     (0x00000008)    /* Interrupt pending */
-#define LEASCPMCMDIS                     (0x00000010)    /* */
-#define LEASCPMCMDIS_0                   (0x00000000)    /* No interrupt pending */
-#define LEASCPMCMDIS_1                   (0x00000010)    /* Interrupt pending */
+/* LEAIFGSET Control Bits */
+#define LEACOVLIS                        (0x00000001)    /* */
+#define LEACOVLIS_0                      (0x00000000)    /* No interrupt pending */
+#define LEACOVLIS_1                      (0x00000001)    /* Interrupt pending */
+#define LEATIS                           (0x00000002)    /* */
+#define LEATIS_0                         (0x00000000)    /* No interrupt pending */
+#define LEATIS_1                         (0x00000002)    /* Interrupt pending */
+#define LEAOORIS                         (0x00000004)    /* */
+#define LEAOORIS_0                       (0x00000000)    /* No interrupt pending */
+#define LEAOORIS_1                       (0x00000004)    /* Interrupt pending */
+#define LEASDIIS                         (0x00000008)    /* */
+#define LEASDIIS_0                       (0x00000000)    /* No interrupt pending */
+#define LEASDIIS_1                       (0x00000008)    /* Interrupt pending */
+#define LEAPMCMDIS                       (0x00000010)    /* */
+#define LEAPMCMDIS_0                     (0x00000000)    /* No interrupt pending */
+#define LEAPMCMDIS_1                     (0x00000010)    /* Interrupt pending */
 
-/* LEASCIE Control Bits */
-#define LEASCCOVLIE                      (0x00000001)    /* */
-#define LEASCCOVLIE_0                    (0x00000000)    /* Interrupt disabled */
-#define LEASCCOVLIE_1                    (0x00000001)    /* Interrupt enabled */
-#define LEASCTIE                         (0x00000002)    /* */
-#define LEASCTIE_0                       (0x00000000)    /* Interrupt disabled */
-#define LEASCTIE_1                       (0x00000002)    /* Interrupt enabled */
-#define LEASCOORIE                       (0x00000004)    /* */
-#define LEASCOORIE_0                     (0x00000000)    /* Interrupt disabled */
-#define LEASCOORIE_1                     (0x00000004)    /* Interrupt enabled */
-#define LEASCSDIIE                       (0x00000008)    /* */
-#define LEASCSDIIE_0                     (0x00000000)    /* Interrupt disabled */
-#define LEASCSDIIE_1                     (0x00000008)    /* Interrupt enabled */
-#define LEASCPMCMDIE                     (0x00000010)    /* */
-#define LEASCPMCMDIE_0                   (0x00000000)    /* Interrupt disabled */
-#define LEASCPMCMDIE_1                   (0x00000010)    /* Interrupt enabled */
+/* LEAIE Control Bits */
+#define LEACOVLIE                        (0x00000001)    /* */
+#define LEACOVLIE_0                      (0x00000000)    /* Interrupt disabled */
+#define LEACOVLIE_1                      (0x00000001)    /* Interrupt enabled */
+#define LEATIE                           (0x00000002)    /* */
+#define LEATIE_0                         (0x00000000)    /* Interrupt disabled */
+#define LEATIE_1                         (0x00000002)    /* Interrupt enabled */
+#define LEAOORIE                         (0x00000004)    /* */
+#define LEAOORIE_0                       (0x00000000)    /* Interrupt disabled */
+#define LEAOORIE_1                       (0x00000004)    /* Interrupt enabled */
+#define LEASDIIE                         (0x00000008)    /* */
+#define LEASDIIE_0                       (0x00000000)    /* Interrupt disabled */
+#define LEASDIIE_1                       (0x00000008)    /* Interrupt enabled */
+#define LEAPMCMDIE                       (0x00000010)    /* */
+#define LEAPMCMDIE_0                     (0x00000000)    /* Interrupt disabled */
+#define LEAPMCMDIE_1                     (0x00000010)    /* Interrupt enabled */
 
-/* LEASCIFG Control Bits */
-#define LEASCCOVLIFG                     (0x00000001)    /* */
-#define LEASCCOVLIFG_0                   (0x00000000)    /* No interrupt pending */
-#define LEASCCOVLIFG_1                   (0x00000001)    /* Interrupt pending */
-#define LEASCTIFG                        (0x00000002)    /* */
-#define LEASCTIFG_0                      (0x00000000)    /* No interrupt pending */
-#define LEASCTIFG_1                      (0x00000002)    /* Interrupt pending */
-#define LEASCOORIFG                      (0x00000004)    /* */
-#define LEASCOORIFG_0                    (0x00000000)    /* No interrupt pending */
-#define LEASCOORIFG_1                    (0x00000004)    /* Interrupt pending */
-#define LEASCSDIIFG                      (0x00000008)    /* */
-#define LEASCSDIIFG_0                    (0x00000000)    /* No interrupt pending */
-#define LEASCSDIIFG_1                    (0x00000008)    /* Interrupt pending */
-#define LEASCPMCMDIFG                    (0x00000010)    /* */
-#define LEASCPMCMDIFG_0                  (0x00000000)    /* No interrupt pending */
-#define LEASCPMCMDIFG_1                  (0x00000010)    /* Interrupt pending */
+/* LEAIFG Control Bits */
+#define LEACOVLIFG                       (0x00000001)    /* */
+#define LEACOVLIFG_0                     (0x00000000)    /* No interrupt pending */
+#define LEACOVLIFG_1                     (0x00000001)    /* Interrupt pending */
+#define LEATIFG                          (0x00000002)    /* */
+#define LEATIFG_0                        (0x00000000)    /* No interrupt pending */
+#define LEATIFG_1                        (0x00000002)    /* Interrupt pending */
+#define LEAOORIFG                        (0x00000004)    /* */
+#define LEAOORIFG_0                      (0x00000000)    /* No interrupt pending */
+#define LEAOORIFG_1                      (0x00000004)    /* Interrupt pending */
+#define LEASDIIFG                        (0x00000008)    /* */
+#define LEASDIIFG_0                      (0x00000000)    /* No interrupt pending */
+#define LEASDIIFG_1                      (0x00000008)    /* Interrupt pending */
+#define LEAPMCMDIFG                      (0x00000010)    /* */
+#define LEAPMCMDIFG_0                    (0x00000000)    /* No interrupt pending */
+#define LEAPMCMDIFG_1                    (0x00000010)    /* Interrupt pending */
 
-/* LEASCIV Control Bits */
-#define LEASCIV0                         (0x00000001)    /* */
-#define LEASCIV1                         (0x00000002)    /* */
-#define LEASCIV2                         (0x00000004)    /* */
-#define LEASCIV3                         (0x00000008)    /* */
-#define LEASCIV4                         (0x00000010)    /* */
-#define LEASCIV5                         (0x00000020)    /* */
-#define LEASCIV6                         (0x00000040)    /* */
-#define LEASCIV7                         (0x00000080)    /* */
-#define LEASCIV_0                        (0x00000000)    /* No interrupt pending */
-#define LEASCIV_2                        (0x00000002)    /* LEA command overflow */
-#define LEASCIV_4                        (0x00000004)    /* LEA timer interrupt */
-#define LEASCIV_6                        (0x00000006)    /* LEA out of range interrupt */
-#define LEASCIV_8                        (0x00000008)    /* LEA scalar data inconsistency */
-#define LEASCIV_10                       (0x0000000a)    /* PMCMD complete interrupt */
-#define LEASCIV__NONE                    (0x00000000)    /* No interrupt pending */
-#define LEASCIV__COVLIFG                 (0x00000002)    /* LEA command overflow */
-#define LEASCIV__TIFG                    (0x00000004)    /* LEA timer interrupt */
-#define LEASCIV__OORIFG                  (0x00000006)    /* LEA out of range interrupt */
-#define LEASCIV__SDIIFG                  (0x00000008)    /* LEA scalar data inconsistency */
-#define LEASCIV__PMCMDIFG                (0x0000000a)    /* PMCMD complete interrupt */
+/* LEAIV Control Bits */
+#define LEAIV0                           (0x00000001)    /* */
+#define LEAIV1                           (0x00000002)    /* */
+#define LEAIV2                           (0x00000004)    /* */
+#define LEAIV3                           (0x00000008)    /* */
+#define LEAIV4                           (0x00000010)    /* */
+#define LEAIV5                           (0x00000020)    /* */
+#define LEAIV6                           (0x00000040)    /* */
+#define LEAIV7                           (0x00000080)    /* */
+#define LEAIV_0                          (0x00000000)    /* No interrupt pending */
+#define LEAIV_2                          (0x00000002)    /* LEA command overflow */
+#define LEAIV_4                          (0x00000004)    /* LEA timer interrupt */
+#define LEAIV_6                          (0x00000006)    /* LEA out of range interrupt */
+#define LEAIV_8                          (0x00000008)    /* LEA scalar data inconsistency */
+#define LEAIV_10                         (0x0000000a)    /* PMCMD complete interrupt */
+#define LEAIV__NONE                      (0x00000000)    /* No interrupt pending */
+#define LEAIV__COVLIFG                   (0x00000002)    /* LEA command overflow */
+#define LEAIV__TIFG                      (0x00000004)    /* LEA timer interrupt */
+#define LEAIV__OORIFG                    (0x00000006)    /* LEA out of range interrupt */
+#define LEAIV__SDIIFG                    (0x00000008)    /* LEA scalar data inconsistency */
+#define LEAIV__PMCMDIFG                  (0x0000000a)    /* PMCMD complete interrupt */
 
 
 /*****************************************************************************
@@ -9249,10 +9269,10 @@ sfr_b(SYSRSTIV_H);
 #define SYSSNIV__CBDIFG_L                (0x0018)
 #define SYSSNIV__WPROT                   (0x001a)        /* FRAM write protection detection */
 #define SYSSNIV__WPROT_L                 (0x001a)
-#define SYSSNIV__LEASCTO                 (0x001c)        /* LEA time-out fault */
-#define SYSSNIV__LEASCTO_L               (0x001c)
-#define SYSSNIV__LEASCCMD                (0x001e)        /* LEA command fault */
-#define SYSSNIV__LEASCCMD_L              (0x001e)
+#define SYSSNIV__LEATO                   (0x001c)        /* LEA time-out fault */
+#define SYSSNIV__LEATO_L                 (0x001c)
+#define SYSSNIV__LEACMD                  (0x001e)        /* LEA command fault */
+#define SYSSNIV__LEACMD_L                (0x001e)
 
 /* SYSRSTIV Control Bits */
 #define SYSRSTIV0                        (0x0001)        /* Reset interrupt vector */
@@ -12524,7 +12544,7 @@ sfr_b(UCB3IV_H);
 * Interrupt Vectors (offset from 0xFF80 + 0x10 for Password)
 ************************************************************/
 
-#define LEA_SC_VECTOR          (18)                     /* 0x0FFB4 */
+#define LEA_VECTOR             (18)                     /* 0x0FFB4 */
 #define PORT8_VECTOR           (19)                     /* 0x0FFB6 */
 #define PORT7_VECTOR           (20)                     /* 0x0FFB8 */
 #define EUSCI_B3_VECTOR        (21)                     /* 0x0FFBA */

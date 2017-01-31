@@ -47,7 +47,7 @@
 #ifndef __RF430FRL153H_ROM
 #define __RF430FRL153H_ROM
 
-#define __MSP430_HEADER_VERSION__ 1191
+#define __MSP430_HEADER_VERSION__ 1194
 
 #ifdef __cplusplus
 extern "C" {
@@ -115,8 +115,6 @@ extern "C" {
 #define LPM3_bits              (SCG1+SCG0+CPUOFF)
 #define LPM4_bits              (SCG1+SCG0+OSCOFF+CPUOFF)
 
-#include "in430.h"
-
 #define LPM0      __bis_SR_register(LPM0_bits)         /* Enter Low Power Mode 0 */
 #define LPM0_EXIT __bic_SR_register_on_exit(LPM0_bits) /* Exit Low Power Mode 0 */
 #define LPM1      __bis_SR_register(LPM1_bits)         /* Enter Low Power Mode 1 */
@@ -133,6 +131,8 @@ extern "C" {
 * CPU
 ************************************************************/
 #define __MSP430_HAS_MSP430XV2_CPU__                /* Definition to show that it has MSP430XV2 CPU */
+
+#include "in430.h"
 
 /************************************************************
 * PERIPHERAL FILE MAP

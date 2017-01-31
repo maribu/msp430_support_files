@@ -50,7 +50,7 @@
 #ifndef __msp430xE42x2
 #define __msp430xE42x2
 
-#define __MSP430_HEADER_VERSION__ 1191
+#define __MSP430_HEADER_VERSION__ 1194
 
 #ifdef __cplusplus
 extern "C" {
@@ -118,8 +118,6 @@ extern "C" {
 #define LPM3_bits              (SCG1+SCG0+CPUOFF)
 #define LPM4_bits              (SCG1+SCG0+OSCOFF+CPUOFF)
 
-#include "in430.h"
-
 #define LPM0      __bis_SR_register(LPM0_bits)         /* Enter Low Power Mode 0 */
 #define LPM0_EXIT __bic_SR_register_on_exit(LPM0_bits) /* Exit Low Power Mode 0 */
 #define LPM1      __bis_SR_register(LPM1_bits)         /* Enter Low Power Mode 1 */
@@ -131,6 +129,8 @@ extern "C" {
 #define LPM4      __bis_SR_register(LPM4_bits)         /* Enter Low Power Mode 4 */
 #define LPM4_EXIT __bic_SR_register_on_exit(LPM4_bits) /* Exit Low Power Mode 4 */
 #endif /* End #defines for C */
+
+#include "in430.h"
 
 /************************************************************
 * PERIPHERAL FILE MAP

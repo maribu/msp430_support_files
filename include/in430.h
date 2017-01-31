@@ -57,6 +57,22 @@ typedef unsigned int __istate_t;
 	__x; \
 })
 
+#if defined(__MSP430_HAS_MSP430XV2_CPU__)  || defined(__MSP430_HAS_MSP430X_CPU__)
+#define _set_interrupt_state(x) \
+({ \
+    __asm__ __volatile__ ("mov %0, SR { nop" \
+        : : "ri"((unsigned int) x) \
+    );\
+})
+
+#define _enable_interrupts()                __asm__ __volatile__ ("nop { eint { nop")
+
+#define _bis_SR_register(x) \
+    __asm__ __volatile__ ("bis.w %0, SR { nop" \
+        : : "ri"((unsigned int) x) \
+    )
+#else
+
 #define _set_interrupt_state(x) \
 ({ \
     __asm__ __volatile__ ("mov %0, SR" \
@@ -64,19 +80,21 @@ typedef unsigned int __istate_t;
     );\
 })
 
-#define _disable_interrupts()               __asm__ __volatile__ ("dint")
-
 #define _enable_interrupts()                __asm__ __volatile__ ("eint { nop")
-
-#define _bic_SR_register(x) \
-    __asm__ __volatile__ ("bic.w %0, SR" \
-        : : "ri"((unsigned int) x) \
-    )
 
 #define _bis_SR_register(x) \
     __asm__ __volatile__ ("bis.w %0, SR" \
         : : "ri"((unsigned int) x) \
     )
+
+#endif
+
+#define _disable_interrupts()               __asm__ __volatile__ ("dint { nop")
+
+#define _bic_SR_register(x) \
+    __asm__ __volatile__ ("bic.w %0, SR { nop" \
+        : : "ri"((unsigned int) x) \
+   )
 
 #define _get_SR_register() \
 ({ \

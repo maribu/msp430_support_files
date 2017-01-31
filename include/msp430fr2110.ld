@@ -33,7 +33,7 @@
 /* This file supports MSP430FR2110 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.191 */
+/* Version: 1.194 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -41,7 +41,6 @@ ENTRY(_start)
 MEMORY {
   BSL0             : ORIGIN = 0x1000, LENGTH = 0x0400
   RAM              : ORIGIN = 0x2000, LENGTH = 0x0400
-  INFOMEM          : ORIGIN = 0xFFFF, LENGTH = 0x0000
   ROM (rx)         : ORIGIN = 0xF800, LENGTH = 0x0780 /* END=0xFF7F, size 1920 */
   JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
   BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004

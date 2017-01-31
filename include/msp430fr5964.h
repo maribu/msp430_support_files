@@ -44,7 +44,7 @@
 #ifndef __MSP430FR5964
 #define __MSP430FR5964
 
-#define __MSP430_HEADER_VERSION__ 1191
+#define __MSP430_HEADER_VERSION__ 1194
 
 #define __MSP430_TI_HEADERS__
 
@@ -110,8 +110,6 @@ extern "C" {
 #define LPM3_bits           (SCG1+SCG0+CPUOFF)
 #define LPM4_bits           (SCG1+SCG0+OSCOFF+CPUOFF)
 
-#include "in430.h"
-
 #define LPM0      __bis_SR_register(LPM0_bits)         /* Enter Low Power Mode 0 */
 #define LPM0_EXIT __bic_SR_register_on_exit(LPM0_bits) /* Exit Low Power Mode 0 */
 #define LPM1      __bis_SR_register(LPM1_bits)         /* Enter Low Power Mode 1 */
@@ -130,6 +128,8 @@ extern "C" {
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR5XX_6XX_FAMILY__
+
+#include "in430.h"
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -4896,7 +4896,7 @@ sfr_b(DMA5SZ_H);
 #define DMA0TSEL__UCB0RXIFG3             DMA0TSEL_24
 #define DMA0TSEL__UCB0TXIFG3             DMA0TSEL_25
 #define DMA0TSEL__ADC12IFG               DMA0TSEL_26
-#define DMA0TSEL__LEA_SC                 DMA0TSEL_27
+#define DMA0TSEL__LEA                    DMA0TSEL_27
 #define DMA0TSEL__MPY                    DMA0TSEL_29
 #define DMA0TSEL__DMA2IFG                DMA0TSEL_30
 #define DMA0TSEL__DMAE0                  DMA0TSEL_31
@@ -5066,7 +5066,7 @@ sfr_b(DMA5SZ_H);
 #define DMA1TSEL__UCB0RXIFG3             DMA1TSEL_24
 #define DMA1TSEL__UCB0TXIFG3             DMA1TSEL_25
 #define DMA1TSEL__ADC12IFG               DMA1TSEL_26
-#define DMA1TSEL__LEA_SC                 DMA1TSEL_27
+#define DMA1TSEL__LEA                    DMA1TSEL_27
 #define DMA1TSEL__MPY                    DMA1TSEL_29
 #define DMA1TSEL__DMA0IFG                DMA1TSEL_30
 #define DMA1TSEL__DMAE0                  DMA1TSEL_31
@@ -5238,7 +5238,7 @@ sfr_b(DMA5SZ_H);
 #define DMA2TSEL__UCB0RXIFG3             DMA2TSEL_24
 #define DMA2TSEL__UCB0TXIFG3             DMA2TSEL_25
 #define DMA2TSEL__ADC12IFG               DMA2TSEL_26
-#define DMA2TSEL__LEA_SC                 DMA2TSEL_27
+#define DMA2TSEL__LEA                    DMA2TSEL_27
 #define DMA2TSEL__MPY                    DMA2TSEL_29
 #define DMA2TSEL__DMA1IFG                DMA2TSEL_30
 #define DMA2TSEL__DMAE0                  DMA2TSEL_31
@@ -5408,7 +5408,7 @@ sfr_b(DMA5SZ_H);
 #define DMA3TSEL__UCB1RXIFG3             DMA3TSEL_24
 #define DMA3TSEL__UCB1TXIFG3             DMA3TSEL_25
 #define DMA3TSEL__ADC12IFG               DMA3TSEL_26
-#define DMA3TSEL__LEA_SC                 DMA3TSEL_27
+#define DMA3TSEL__LEA                    DMA3TSEL_27
 #define DMA3TSEL__MPY                    DMA3TSEL_29
 #define DMA3TSEL__DMA5IFG                DMA3TSEL_30
 #define DMA3TSEL__DMAE0                  DMA3TSEL_31
@@ -5580,7 +5580,7 @@ sfr_b(DMA5SZ_H);
 #define DMA4TSEL__UCB2RXIFG3             DMA4TSEL_24
 #define DMA4TSEL__UCB2TXIFG3             DMA4TSEL_25
 #define DMA4TSEL__ADC12IFG               DMA4TSEL_26
-#define DMA4TSEL__LEA_SC                 DMA4TSEL_27
+#define DMA4TSEL__LEA                    DMA4TSEL_27
 #define DMA4TSEL__MPY                    DMA4TSEL_29
 #define DMA4TSEL__DMA3IFG                DMA4TSEL_30
 #define DMA4TSEL__DMAE0                  DMA4TSEL_31
@@ -5750,7 +5750,7 @@ sfr_b(DMA5SZ_H);
 #define DMA5TSEL__UCB3RXIFG3             DMA5TSEL_24
 #define DMA5TSEL__UCB3TXIFG3             DMA5TSEL_25
 #define DMA5TSEL__ADC12IFG               DMA5TSEL_26
-#define DMA5TSEL__LEA_SC                 DMA5TSEL_27
+#define DMA5TSEL__LEA                    DMA5TSEL_27
 #define DMA5TSEL__MPY                    DMA5TSEL_29
 #define DMA5TSEL__DMA4IFG                DMA5TSEL_30
 #define DMA5TSEL__DMAE0                  DMA5TSEL_31
@@ -8553,10 +8553,10 @@ sfr_b(SYSRSTIV_H);
 #define SYSSNIV__CBDIFG_L                (0x0018)
 #define SYSSNIV__WPROT                   (0x001a)        /* FRAM write protection detection */
 #define SYSSNIV__WPROT_L                 (0x001a)
-#define SYSSNIV__LEASCTO                 (0x001c)        /* LEA time-out fault */
-#define SYSSNIV__LEASCTO_L               (0x001c)
-#define SYSSNIV__LEASCCMD                (0x001e)        /* LEA command fault */
-#define SYSSNIV__LEASCCMD_L              (0x001e)
+#define SYSSNIV__LEATO                   (0x001c)        /* LEA time-out fault */
+#define SYSSNIV__LEATO_L                 (0x001c)
+#define SYSSNIV__LEACMD                  (0x001e)        /* LEA command fault */
+#define SYSSNIV__LEACMD_L                (0x001e)
 
 /* SYSRSTIV Control Bits */
 #define SYSRSTIV0                        (0x0001)        /* Reset interrupt vector */
