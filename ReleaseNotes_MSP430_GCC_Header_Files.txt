@@ -1,5 +1,38 @@
+Build 1.200
+===========
+05/05/2017
+
+New device support:
+------------------
+- MSP430FR6047, MSP430FR60471, MSP4306045, MSP430FR6037, MSP430FR60371, MSP430FR6035
+
+New features / changes:
+-----------------------
+- Moved toolchain specific data from CCS device XMLs to separate _TI/_GNU XMLs
+- Added list of memory boundary defines to header files for newer devices
+- Changed CCS device XMLs to activate MPU by default for applicable devices
+
+Bug fixes:
+----------
+- Removed invalid linker- and IDE integration files for "generic" devices
+- Fixed RAM boundaries for MSP430F67641 and MSP430F67641A
+
+Known Limitations:
+------------------
+- MPU is not enabled by default on FR57xx family devices
+
 ==========================================================================================
-*                         Header and Support Files History:                              *
+Build 1.199 - 27.02.2017
+==========================================================================================
+15.02.2017   Several updates in legacy.h
+10.02.2017   Minor change for calculated interrupt vector definitions in IAR header files
+07.02.2017   Added --near_data=none option for devices with RAM in memory > 0x10000
+06.02.2017   Fixed WDT base address and WDTCTL offset for FR4xx/FR2xx family devices
+02.02.2017   Fixed an issue with INFO memory of FRAM devices being initialized on reset
+02.02.2017   Fixed RAM boundaries for FR596x devices
+02.02.2017   Changed I/O offset definitions to be relative to PORTx base for newer devices
+13.12.2016   Enabled --gc-section compiler option for GCC builds
+08.12.2016   Added mirrored RAM ranges to IAR menu files for applicable devices
 ==========================================================================================
 Build 1.198 - 22.11.2016
 ==========================================================================================

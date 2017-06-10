@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2016, Texas Instruments Incorporated                           */
+/* Copyright (c) 2017, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR5847 devices. */
-/* Version: 1.198 */
+/* Version: 1.200 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -335,10 +335,10 @@ SECTIONS
     *(.stack)
   }
 
-  .infoA     : {} > INFOA              /* MSP430 INFO FLASH MEMORY SEGMENTS */
-  .infoB     : {} > INFOB
-  .infoC     : {} > INFOC
-  .infoD     : {} > INFOD
+  .infoA (NOLOAD) : {} > INFOA              /* MSP430 INFO FLASH MEMORY SEGMENTS */
+  .infoB (NOLOAD) : {} > INFOB
+  .infoC (NOLOAD) : {} > INFOC
+  .infoD (NOLOAD) : {} > INFOD
 
   .MSP430.attributes 0 :
   {

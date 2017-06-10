@@ -33,7 +33,7 @@
 /* This file supports MSP430FR59941 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.198 */
+/* Version: 1.200 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -441,10 +441,10 @@ SECTIONS
   } > HIFRAM
 
   /* MSP430 INFO FLASH MEMORY SEGMENTS */
-  .infoD     : {} > INFOD
-  .infoC     : {} > INFOC
-  .infoB     : {} > INFOB
-  .infoA     : {} > INFOA
+  .infoD (NOLOAD) : {} > INFOD
+  .infoC (NOLOAD) : {} > INFOC
+  .infoB (NOLOAD) : {} > INFOB
+  .infoA (NOLOAD) : {} > INFOA
 
 
   /* The rest are all not normally part of the runtime image.  */

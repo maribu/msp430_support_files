@@ -33,7 +33,7 @@
 /* This file supports MSP430FR5962 devices. */
 /* Default linker script, for normal executables */
 
-/* Version: 1.198 */
+/* Version: 1.200 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -41,9 +41,7 @@ ENTRY(_start)
 MEMORY {
   TINYRAM          : ORIGIN = 0xA, LENGTH = 0x0016
   BSL              : ORIGIN = 0x1000, LENGTH = 0x0800
-  RAM              : ORIGIN = 0x1C00, LENGTH = 0x1000
-  LEARAM           : ORIGIN = 0x2C00, LENGTH = 0x0EC8
-  LEASTACK         : ORIGIN = 0x3AC8, LENGTH = 0x0138
+  RAM              : ORIGIN = 0x1C00, LENGTH = 0x2000
   INFOMEM          : ORIGIN = 0x1800, LENGTH = 0x0200
   INFOD            : ORIGIN = 0x1800, LENGTH = 0x0080
   INFOC            : ORIGIN = 0x1880, LENGTH = 0x0080
@@ -114,7 +112,6 @@ MEMORY {
 
 SECTIONS
 {
-  .leaRAM             : {} > LEARAM
   .jtagsignature      : {} > JTAGSIGNATURE
   .bslsignature       : {} > BSLSIGNATURE
   .ipe :
@@ -441,10 +438,10 @@ SECTIONS
   } > HIFRAM
 
   /* MSP430 INFO FLASH MEMORY SEGMENTS */
-  .infoD     : {} > INFOD
-  .infoC     : {} > INFOC
-  .infoB     : {} > INFOB
-  .infoA     : {} > INFOA
+  .infoD (NOLOAD) : {} > INFOD
+  .infoC (NOLOAD) : {} > INFOC
+  .infoB (NOLOAD) : {} > INFOB
+  .infoA (NOLOAD) : {} > INFOA
 
 
   /* The rest are all not normally part of the runtime image.  */
