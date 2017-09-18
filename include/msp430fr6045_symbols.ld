@@ -32,7 +32,7 @@
 
 /* This file supports MSP430FR6045 devices. */
 
-/* Version: 1.200 */
+/* 1.201 */
 
 /************************************************************
 * PERIPHERAL FILE MAP

@@ -60,7 +60,7 @@
 #ifndef __msp430x12x
 #define __msp430x12x
 
-#define __MSP430_HEADER_VERSION__ 1200
+#define __MSP430_HEADER_VERSION__ 1201
 
 #ifdef __cplusplus
 extern "C" {

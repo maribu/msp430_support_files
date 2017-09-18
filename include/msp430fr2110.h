@@ -44,7 +44,7 @@
 #ifndef __MSP430FR2110
 #define __MSP430FR2110
 
-#define __MSP430_HEADER_VERSION__ 1200
+#define __MSP430_HEADER_VERSION__ 1201
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR2XX_4XX_FAMILY__
@@ -1582,7 +1582,7 @@ sfr_b(CSCTL8_H);
 #define __MSP430_BASEADDRESS_PORT1_R__ 0x200
 #define P1_BASE                __MSP430_BASEADDRESS_PORT1_R__
 #define __MSP430_HAS_PORT2_R__                /* Definition to show that port is available */
-#define __MSP430_BASEADDRESS_PORT2_R__ 0x201
+#define __MSP430_BASEADDRESS_PORT2_R__ 0x200
 #define P2_BASE                __MSP430_BASEADDRESS_PORT2_R__
 #define __MSP430_HAS_PASEL0__                 /* Define for DriverLib */
 #define __MSP430_HAS_PASEL1__                 /* Define for DriverLib */
@@ -1728,25 +1728,25 @@ sfr_b(P2IFG);                                 /* Port 2 Interrupt Flag */
 #define OFS_P2IV                         (0x001E)
 #define OFS_P2IV_L                       OFS_P2IV
 #define OFS_P2IV_H                       OFS_P2IV+1
-#define OFS_PJIN                         (0x0120)
+#define OFS_PJIN                         (0x0000)
 #define OFS_PJIN_L                       OFS_PJIN
 #define OFS_PJIN_H                       OFS_PJIN+1
-#define OFS_PJOUT                        (0x0122)
+#define OFS_PJOUT                        (0x0002)
 #define OFS_PJOUT_L                      OFS_PJOUT
 #define OFS_PJOUT_H                      OFS_PJOUT+1
-#define OFS_PJDIR                        (0x0124)
+#define OFS_PJDIR                        (0x0004)
 #define OFS_PJDIR_L                      OFS_PJDIR
 #define OFS_PJDIR_H                      OFS_PJDIR+1
-#define OFS_PJREN                        (0x0126)
+#define OFS_PJREN                        (0x0006)
 #define OFS_PJREN_L                      OFS_PJREN
 #define OFS_PJREN_H                      OFS_PJREN+1
-#define OFS_PJSEL0                       (0x012A)
+#define OFS_PJSEL0                       (0x000A)
 #define OFS_PJSEL0_L                     OFS_PJSEL0
 #define OFS_PJSEL0_H                     OFS_PJSEL0+1
-#define OFS_PJSEL1                       (0x012C)
+#define OFS_PJSEL1                       (0x000C)
 #define OFS_PJSEL1_L                     OFS_PJSEL1
 #define OFS_PJSEL1_H                     OFS_PJSEL1+1
-#define OFS_PJSELC                       (0x0136)
+#define OFS_PJSELC                       (0x0016)
 #define OFS_PJSELC_L                     OFS_PJSELC
 #define OFS_PJSELC_H                     OFS_PJSELC+1
 #define OFS_P1IN                         (0x0000)

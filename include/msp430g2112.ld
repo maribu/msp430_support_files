@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430G2112 devices. */
-/* Version: 1.200 */
+/* Version: 1.201 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)

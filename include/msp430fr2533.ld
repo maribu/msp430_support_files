@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR2533 devices. */
-/* Version: 1.200 */
+/* Version: 1.201 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -230,6 +230,17 @@ SECTIONS
     KEEP (*(.dtors))
   } > ROM
 
+  /* This section contains data that is initialised during load
+     but not on application reset.  */  
+  .persistent :
+  {
+    . = ALIGN(2);
+    PROVIDE (__persistent_start = .);
+    *(.persistent)
+    . = ALIGN(2);
+    PROVIDE (__persistent_end = .);
+  } > ROM
+  
   .text :
   {
     . = ALIGN(2);

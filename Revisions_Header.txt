@@ -1,6 +1,31 @@
+Build 1.201
+===========
+06/28/2017
+
+New device support:
+------------------
+- MSP430FR2100, MSP430FR2000
+
+New features / changes:
+-----------------------
+- Enabled MPU by default for FR57xx family devices
+- Moved toolchain specific CCS device XML files to separate folder (targetdb/options)
+- Changed GCC linker files to place .persistent section into lower FRAM
+- Changed GCC linker files to properly split rodata, data, bss and text sections for
+  devices with large memory
+- Added a workaround to enable GCC project builds for FR6047 family in CCS
+
+Bug fixes:
+----------
+- Fixed offset definitions for port registers in header files for newer devices
+- Fixed linker options in *_TI CCS device XML files using -D instead of --define
+- Fixed CCS linker files using __LARGE_DATA_MODEL__ instead of __LARGE_CODE_MODEL__
+- Fixed inconsistencies in IAR SFR files for newer devices
+
+
 Build 1.200
 ===========
-05/05/2017
+05/31/2017
 
 New device support:
 ------------------
@@ -16,6 +41,8 @@ Bug fixes:
 ----------
 - Removed invalid linker- and IDE integration files for "generic" devices
 - Fixed RAM boundaries for MSP430F67641 and MSP430F67641A
+- As of last support files release 7.2.4: Fixed wrong -mmcu flags in GCC specific device 
+  XML files
 
 Known Limitations:
 ------------------

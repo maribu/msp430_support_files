@@ -1353,12 +1353,12 @@
 #define SAPHPGC                 SAPH_APGC
 #define SAPHPGC_L               SAPH_APGC_L
 #define SAPHPGC_H               SAPH_APGC_H
-#define SAPHLPGPER              SAPH_ALPGPER
-#define SAPHLPGPER_L            SAPH_ALPGPER_L
-#define SAPHLPGPER_H            SAPH_ALPGPER_H
-#define SAPHHPGPER              SAPH_AHPGPER
-#define SAPHHPGPER_L            SAPH_AHPGPER_L
-#define SAPHHPGPER_H            SAPH_AHPGPER_H
+#define SAPHPGLPER              SAPH_APGLPER
+#define SAPHPGLPER_L            SAPH_APGLPER_L
+#define SAPHPGLPER_H            SAPH_APGLPER_H
+#define SAPHPGHPER              SAPH_APGHPER
+#define SAPHPGHPER_L            SAPH_APGHPER_L
+#define SAPHPGHPER_H            SAPH_APGHPER_H
 #define SAPHPGCTL               SAPH_APGCTL
 #define SAPHPGCTL_L             SAPH_APGCTL_L
 #define SAPHPGCTL_H             SAPH_APGCTL_H
@@ -1484,12 +1484,12 @@
 #define OFS_SAPHPGC            OFS_SAPH_APGC
 #define OFS_SAPHPGC_L          OFS_SAPH_APGC
 #define OFS_SAPHPGC_H          OFS_SAPH_APGC+1
-#define OFS_SAPHLPGPER         OFS_SAPH_ALPGPER
-#define OFS_SAPHLPGPER_L       OFS_SAPH_ALPGPER
-#define OFS_SAPHLPGPER_H       OFS_SAPH_ALPGPER+1
-#define OFS_SAPHHPGPER         OFS_SAPH_AHPGPER
-#define OFS_SAPHHPGPER_L       OFS_SAPH_AHPGPER
-#define OFS_SAPHHPGPER_H       OFS_SAPH_AHPGPER+1
+#define OFS_SAPHPGLPER         OFS_SAPH_APGLPER
+#define OFS_SAPHPGLPER_L       OFS_SAPH_APGLPER
+#define OFS_SAPHPGLPER_H       OFS_SAPH_APGLPER+1
+#define OFS_SAPHPGHPER         OFS_SAPH_APGHPER
+#define OFS_SAPHPGHPER_L       OFS_SAPH_APGHPER
+#define OFS_SAPHPGHPER_H       OFS_SAPH_APGHPER+1
 #define OFS_SAPHPGCTL          OFS_SAPH_APGCTL
 #define OFS_SAPHPGCTL_L        OFS_SAPH_APGCTL
 #define OFS_SAPHPGCTL_H        OFS_SAPH_APGCTL+1
@@ -1548,6 +1548,8 @@
 #define OFS_SAPHATIMHI         OFS_SAPH_AATIMHI
 #define OFS_SAPHATIMHI_L       OFS_SAPH_AATIMHI
 #define OFS_SAPHATIMHI_H       OFS_SAPH_AATIMHI+1
+
+#define SAPH_VECTOR            SAPH_A_VECTOR
 
 #endif
 
