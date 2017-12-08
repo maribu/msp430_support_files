@@ -32,7 +32,7 @@
 
 /* This file supports MSP430FR6047 devices. */
 
-/* 1.201 */
+/* 1.203 */
 
 /************************************************************
 * PERIPHERAL FILE MAP
@@ -1510,6 +1510,9 @@ PROVIDE(SAPHCH1PDT_H       = 0x0E29);
 PROVIDE(SAPHCH1TT          = 0x0E2A);
 PROVIDE(SAPHCH1TT_L        = 0x0E2A);
 PROVIDE(SAPHCH1TT_H        = 0x0E2B);
+PROVIDE(SAPHMCNF           = 0x0E2C);
+PROVIDE(SAPHMCNF_L         = 0x0E2C);
+PROVIDE(SAPHMCNF_H         = 0x0E2D);
 PROVIDE(SAPHTACTL          = 0x0E2E);
 PROVIDE(SAPHTACTL_L        = 0x0E2E);
 PROVIDE(SAPHTACTL_H        = 0x0E2F);

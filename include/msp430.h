@@ -1773,8 +1773,17 @@
 #elif defined (__MSP430FR2311__)
 #include "msp430fr2311.h"
 
+#elif defined (__MSP430FR2422__)
+#include "msp430fr2422.h"
+
 #elif defined (__MSP430FR2433__)
 #include "msp430fr2433.h"
+
+#elif defined (__MSP430FR2512__)
+#include "msp430fr2512.h"
+
+#elif defined (__MSP430FR2522__)
+#include "msp430fr2522.h"
 
 #elif defined (__MSP430FR2532__)
 #include "msp430fr2532.h"

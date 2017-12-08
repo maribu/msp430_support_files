@@ -44,7 +44,7 @@
 #ifndef __MSP430FR6047
 #define __MSP430FR6047
 
-#define __MSP430_HEADER_VERSION__ 1201
+#define __MSP430_HEADER_VERSION__ 1203
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR5XX_6XX_FAMILY__
@@ -10618,6 +10618,9 @@ sfr_b(SAPHCH1PDT_H);
 sfr_w(SAPHCH1TT);                             /* Channel 1 Termination Trim */
 sfr_b(SAPHCH1TT_L);
 sfr_b(SAPHCH1TT_H);
+sfr_w(SAPHMCNF);                              /* Mode Configuration Register */
+sfr_b(SAPHMCNF_L);
+sfr_b(SAPHMCNF_H);
 sfr_w(SAPHTACTL);                             /* Trim Access Control */
 sfr_b(SAPHTACTL_L);
 sfr_b(SAPHTACTL_H);
@@ -10742,6 +10745,9 @@ sfr_b(SAPHATIMHI_H);
 #define OFS_SAPHCH1TT                    (0x002A)
 #define OFS_SAPHCH1TT_L                  OFS_SAPHCH1TT
 #define OFS_SAPHCH1TT_H                  OFS_SAPHCH1TT+1
+#define OFS_SAPHMCNF                     (0x002C)
+#define OFS_SAPHMCNF_L                   OFS_SAPHMCNF
+#define OFS_SAPHMCNF_H                   OFS_SAPHMCNF+1
 #define OFS_SAPHTACTL                    (0x002E)
 #define OFS_SAPHTACTL_L                  OFS_SAPHTACTL
 #define OFS_SAPHTACTL_H                  OFS_SAPHTACTL+1
@@ -11046,6 +11052,50 @@ sfr_b(SAPHATIMHI_H);
 #define CH1TT2_L                         (0x0004)
 #define CH1TT3                           (0x0008)        /* */
 #define CH1TT3_L                         (0x0008)
+
+/* SAPHMCNF Control Bits */
+#define LPBE                             (0x0800)        /* */
+#define LPBE_H                           (0x0008)
+#define LPBE_0                           (0x0000)        /* For manual bias mode and regular ASQ bias mode. In this 
+                                                            configuration the user controls by the ASQBSW has full control
+                                                            over the TxBias and RxBias switches. */
+#define LPBE_1                           (0x0800)        /* Low power bias mode. In this mode the ASQ uses the CHxEBSW and
+                                                            PGABSW as auxiliary values to achieve faster channel setting 
+                                                            on reactive input loads. The ASQ has full controls over the 
+                                                            bias switch multiplexer. */
+#define LPBE_1_H                         (0x0008)
+#define RSV1                             (0x0600)        /* */
+#define RSV1_H                           (0x0006)
+#define RSV10                            (0x0200)        /* */
+#define RSV10_H                          (0x0002)
+#define RSV11                            (0x0400)        /* */
+#define RSV11_H                          (0x0004)
+#define CPEO                             (0x0100)        /* */
+#define CPEO_H                           (0x0001)
+#define CPEO_0                           (0x0000)        /* Charge pump is turned on by SDHS and ASQ related requests 
+                                                            only. */
+#define CPEO_1                           (0x0100)        /* Charge pump is turned on regardless of SDHS and ASQ related 
+                                                            charge pump requests. */
+#define CPEO_1_H                         (0x0001)
+#define RSV0                             (0x000c)        /* */
+#define RSV0_L                           (0x000c)
+#define RSV00                            (0x0004)        /* */
+#define RSV00_L                          (0x0004)
+#define RSV01                            (0x0008)        /* */
+#define RSV01_L                          (0x0008)
+#define BIMP                             (0x0003)        /* */
+#define BIMP_L                           (0x0003)
+#define BIMP0                            (0x0001)        /* */
+#define BIMP0_L                          (0x0001)
+#define BIMP1                            (0x0002)        /* */
+#define BIMP1_L                          (0x0002)
+#define BIMP_0                           (0x0000)        /* 200 Ohms buffer impedance for RxBias and TxBias */
+#define BIMP_1                           (0x0001)        /* 600 Ohms buffer impedance for RxBias and TxBias */
+#define BIMP_1_L                         (0x0001)
+#define BIMP_2                           (0x0002)        /* 1200 Ohms buffer impedance for RxBias and TxBias (default) */
+#define BIMP_2_L                         (0x0002)
+#define BIMP_3                           (0x0003)        /* 2800 Ohms buffer impedance for RxBias and TxBias */
+#define BIMP_3_L                         (0x0003)
 
 /* SAPHTACTL Control Bits */
 #define UNLOCK                           (0x0001)        /* */
@@ -13931,6 +13981,19 @@ sfr_b(UUPSCTL_H);
 #define LDORDY_0                         (0x0000)        /* USS LDO is powered down or in transition mode */
 #define LDORDY_1                         (0x0001)        /* USS LDO is powered on */
 #define LDORDY_1_L                       (0x0001)
+#define LBHDEL                           (0x3000)        /* Reserved_2 */
+#define LBHDEL_H                         (0x0030)
+#define LBHDEL0                          (0x1000)        /* Reserved_2 */
+#define LBHDEL0_H                        (0x0010)
+#define LBHDEL1                          (0x2000)        /* Reserved_2 */
+#define LBHDEL1_H                        (0x0020)
+#define LBHDEL_0                         (0x0000)        /* no additional delay */
+#define LBHDEL_1                         (0x1000)        /* additional hold off delay of ~100us (512 REFCLKs) */
+#define LBHDEL_1_H                       (0x0010)
+#define LBHDEL_2                         (0x2000)        /* additional hold off delay of ~200us (1024 REFCLKs) */
+#define LBHDEL_2_H                       (0x0020)
+#define LBHDEL_3                         (0x3000)        /* additional hold off delay of ~300us (1536 REFCLKs) */
+#define LBHDEL_3_H                       (0x0030)
 #define USSPWRDN                         (0x4000)        /* USS Power Down */
 #define USSPWRDN_H                       (0x0040)
 #define USSPWRDN_0                       (0x0000)        /* No action */
@@ -13972,6 +14035,11 @@ sfr_b(UUPSCTL_H);
 #define USS_BUSY_0                       (0x0000)        /* The USS module is not busy. */
 #define USS_BUSY_1                       (0x0008)        /* The USS module is busy. */
 #define USS_BUSY_1_L                     (0x0008)
+#define USSSWRST                         (0x0080)        /* */
+#define USSSWRST_L                       (0x0080)
+#define USSSWRST_0                       (0x0000)        /* Disabled. USS (and sub modules) reset released for operation */
+#define USSSWRST_1                       (0x0080)        /* Enabled. USS (and sub modules) logic held in reset state */
+#define USSSWRST_1_L                     (0x0080)
 
 
 /*****************************************************************************

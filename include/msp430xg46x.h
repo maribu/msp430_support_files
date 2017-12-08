@@ -64,7 +64,7 @@
 
 #define __MSP430_HAS_MSP430X_CPU__                /* Definition to show that it has MSP430X CPU */
 
-#define __MSP430_HEADER_VERSION__ 1201
+#define __MSP430_HEADER_VERSION__ 1203
 
 #ifdef __cplusplus
 extern "C" {

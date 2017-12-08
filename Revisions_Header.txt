@@ -1,3 +1,20 @@
+Build 1.203
+===========
+10/05/2017
+
+New device support:
+------------------
+- MSP430FR2522, MSP430FR2512, MSP430FR2422
+
+New features / changes:
+-----------------------
+- Added -minrt option for GCC builds on devices with .5K of MAIN memory
+
+Bug fixes:
+----------
+- Fixed name conflict in GCC linker files for FR2xx devices (INFO vs. INFOMEM)
+
+
 Build 1.201
 ===========
 06/28/2017

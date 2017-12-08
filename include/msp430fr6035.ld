@@ -33,7 +33,7 @@
 /* This file supports MSP430FR6035 devices. */
 /* Default linker script, for normal executables */
 
-/* 1.201 */
+/* 1.203 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
