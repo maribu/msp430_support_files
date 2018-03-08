@@ -33,7 +33,7 @@
 /* This file supports MSP430FR60471 devices. */
 /* Default linker script, for normal executables */
 
-/* 1.203 */
+/* 1.204 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -271,6 +271,8 @@ SECTIONS
        work properly.  */
     *(.upper.rodata.* .upper.rodata)
   } > HIFRAM
+
+  .tinyram : {} > TINYRAM
 
   .lower.data :
   {

@@ -1341,6 +1341,9 @@
 #define SAPHCH1TT               SAPH_ACH1TT
 #define SAPHCH1TT_L             SAPH_ACH1TT_L
 #define SAPHCH1TT_H             SAPH_ACH1TT_H
+#define SAPHMCNF                SAPH_AMCNF
+#define SAPHMCNF_L              SAPH_AMCNF_L
+#define SAPHMCNF_H              SAPH_AMCNF_H
 #define SAPHTACTL               SAPH_ATACTL
 #define SAPHTACTL_L             SAPH_ATACTL_L
 #define SAPHTACTL_H             SAPH_ATACTL_H

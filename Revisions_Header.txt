@@ -1,3 +1,23 @@
+Build 1.204 (GCC)
+=================
+12/21/2017
+
+New device support:
+------------------
+- MSP430FR6043, MSP430FR6041, MSP430FR5043, MSP430FR5041,
+  MSP430FR60431, MSP430FR50431
+
+New features / changes:
+-----------------------
+- Separated release notes by toolchain (CCS, IAR, GCC)
+- Added build version number to device XML and GNU compiler options file
+- Minor update in legacy.h
+
+Bug fixes:
+----------
+- Added missing .tinyram assignments in applicable linker command files
+
+
 Build 1.203
 ===========
 10/05/2017

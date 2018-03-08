@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR59721 devices. */
-/* Version: 1.203 */
+/* Version: 1.204 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -252,7 +252,9 @@ SECTIONS
     . = ALIGN(2);
     PROVIDE (__persistent_end = .);
   } > ROM
-
+  
+  .tinyram : {} > TINYRAM
+  
   .lower.data :
   {
     . = ALIGN(2);
