@@ -1857,6 +1857,18 @@
 #elif defined (__MSP430FR60431__)
 #include "msp430fr60431.h"
 
+#elif defined (__MSP430FR2153__)
+#include "msp430fr2153.h"
+
+#elif defined (__MSP430FR2155__)
+#include "msp430fr2155.h"
+
+#elif defined (__MSP430FR2353__)
+#include "msp430fr2353.h"
+
+#elif defined (__MSP430FR2355__)
+#include "msp430fr2355.h"
+
 #elif defined (__MSP430XGENERIC__)
 #include "msp430xgeneric.h"
 

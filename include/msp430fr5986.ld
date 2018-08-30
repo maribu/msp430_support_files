@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2017, Texas Instruments Incorporated                           */
+/* Copyright (c) 2018, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR5986 devices. */
-/* Version: 1.204 */
+/* Version: 1.205 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -230,8 +230,6 @@ SECTIONS
     KEEP (*(.dtors))
   } > ROM
 
-  .tinyram : {} > TINYRAM
-  
   /* This section contains data that is initialised during load
      but not on application reset.  */  
   .persistent :
@@ -261,6 +259,8 @@ SECTIONS
     KEEP (*(.fini))
     KEEP (*(.tm_clone_table))
   } > ROM
+
+  .tinyram : {} > TINYRAM
 
   .data : 
   {
