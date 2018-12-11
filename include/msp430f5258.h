@@ -50,7 +50,7 @@
 #define __MSP430_HAS_MSP430XV2_CPU__                /* Definition to show that it has MSP430XV2 CPU */
 #define __MSP430F5XX_6XX_FAMILY__
 
-#define __MSP430_HEADER_VERSION__ 1205
+#define __MSP430_HEADER_VERSION__ 1206
 
 #ifdef __cplusplus
 extern "C" {
@@ -2387,7 +2387,7 @@ sfr_b(SYSRSTIV_H);                            /* Reset vector generator */
 #define SYSRSTIV_WDTTO         (0x0016)       /* SYSRSTIV : WDT Time out */
 #define SYSRSTIV_WDTKEY        (0x0018)       /* SYSRSTIV : WDTKEY violation */
 #define SYSRSTIV_KEYV          (0x001A)       /* SYSRSTIV : Flash Key violation */
-#define SYSRSTIV_FLLUL         (0x001C)       /* SYSRSTIV : FLL unlock */
+//#define RESERVED             (0x001C)       /* SYSRSTIV : Reserved */
 #define SYSRSTIV_PERF          (0x001E)       /* SYSRSTIV : peripheral/config area fetch */
 #define SYSRSTIV_PMMKEY        (0x0020)       /* SYSRSTIV : PMMKEY violation */
 

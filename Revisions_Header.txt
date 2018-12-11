@@ -1,3 +1,21 @@
+Build 1.206 (GCC)
+=================
+07/26/2018
+
+New device support:
+------------------
+- None
+
+New features / changes:
+-----------------------
+- None
+
+Bug fixes:
+----------
+- Added missing CPU errata compiler switches for MSP430FR2522, FR2512, FR2422
+- Removed invalid SYSRSTIV_FLLUL #define from MSP430F5/F6 device header files
+
+
 Build 1.205 (GCC)
 =================
 04/23/2018
