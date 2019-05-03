@@ -1,3 +1,22 @@
+Build 1.207 (GCC)
+=================
+02/14/2019
+
+New device support:
+------------------
+- MSP430FR2676, MSP430FR2675, MSP430FR2476, MSP430FR2475
+
+New features / changes:
+-----------------------
+- Updated definition of "__no_init" in in430.h
+
+Bug fixes:
+----------
+- Corrected usage of NOPs in enable/disable interrupt macros in in430.h
+- Removed invalid byte-access #defines (*_L/*_H) for DMA registers which only 
+  allow word access from applicable device header files
+
+
 Build 1.206 (GCC)
 =================
 07/26/2018

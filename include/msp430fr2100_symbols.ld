@@ -1,5 +1,5 @@
 /* ============================================================================ */
-/* Copyright (c) 2018, Texas Instruments Incorporated                           */
+/* Copyright (c) 2019, Texas Instruments Incorporated                           */
 /*  All rights reserved.                                                        */
 /*                                                                              */
 /*  Redistribution and use in source and binary forms, with or without          */
@@ -32,7 +32,7 @@
 
 /* This file supports MSP430FR2100 devices. */
 
-/* 1.206 */
+/* 1.207 */
 
 /************************************************************
 * PERIPHERAL FILE MAP
