@@ -1,3 +1,22 @@
+Build 1.208 (GCC)
+=================
+08/29/2019
+
+New device support:
+------------------
+- None
+
+New features / changes:
+-----------------------
+- Added support for blinking LED example
+
+Bug fixes:
+----------
+- Fixed GNU compiler build options
+- Added missing ALIGN directives for .preinit/init/fini_array sections in GCC
+  linker command files
+
+
 Build 1.207 (GCC)
 =================
 02/14/2019

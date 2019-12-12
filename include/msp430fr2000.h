@@ -44,7 +44,7 @@
 #ifndef __MSP430FR2000
 #define __MSP430FR2000
 
-#define __MSP430_HEADER_VERSION__ 1207
+#define __MSP430_HEADER_VERSION__ 1208
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR2XX_4XX_FAMILY__
