@@ -1,3 +1,21 @@
+Build 1.209 (GCC)
+=================
+02/03/2020
+
+New device support:
+------------------
+- MSP430FR2673, MSP430FR2672
+- MSP430FR6005, MSP430FR6007
+
+New features / changes:
+-----------------------
+- None
+
+Bug fixes:
+----------
+- None
+
+
 Build 1.208 (GCC)
 =================
 08/29/2019
