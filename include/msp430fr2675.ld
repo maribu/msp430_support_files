@@ -33,7 +33,7 @@
 /* This file supports MSP430FR2675 devices. */
 /* Default linker script, for normal executables */
 
-/* 1.209 */
+/* 1.210 */
 
 OUTPUT_ARCH(msp430)
 ENTRY(_start)
@@ -47,7 +47,7 @@ MEMORY {
   BSL1             : ORIGIN = 0xFFC00, LENGTH = 0x0400
   RAM              : ORIGIN = 0x2000, LENGTH = 0x1800
   INFOMEM          : ORIGIN = 0x1800, LENGTH = 0x0200
-  ROM (rx)         : ORIGIN = 0x8000, LENGTH = 0x7F80 /* END=0xFF7F, size 32640 */
+  FRAM (rx)        : ORIGIN = 0x8000, LENGTH = 0x7F80 /* END=0xFF7F, size 32640 */
   JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
   BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004
   BSLCONFIGURATIONSIGNATURE : ORIGIN = 0xFF88, LENGTH = 0x0002
@@ -181,7 +181,7 @@ SECTIONS
        .either.text, .either.data and .either.bss sections as well.  */
 
     KEEP (*(.gcc_except_table)) *(.gcc_except_table.*)
-  } > ROM
+  } > FRAM
 
   /* Note: Separate .rodata section for sections which are
      read only but which older linkers treat as read-write.
@@ -225,7 +225,7 @@ SECTIONS
     KEEP (*(EXCLUDE_FILE (*crtend*.o ) .dtors))
     KEEP (*(SORT(.dtors.*)))
     KEEP (*(.dtors))
-  } > ROM
+  } > FRAM
   
   /* This section contains data that is not initialised during load
      or application reset. */
@@ -236,7 +236,7 @@ SECTIONS
     *(.persistent)
     . = ALIGN(2);
     PROVIDE (__persistent_end = .);
-  } > ROM
+  } > FRAM
   
 
   .tinyram : {} > TINYRAM
@@ -273,7 +273,7 @@ SECTIONS
     _edata = .;
     PROVIDE (edata = .);
     PROVIDE (__dataend = .);
-  } > RAM AT> ROM
+  } > RAM AT> FRAM
 
   /* Note that crt0 assumes this is a multiple of two; all the
      start/stop symbols are also assumed word-aligned.  */
@@ -370,7 +370,7 @@ SECTIONS
     KEEP (*(.init))
     KEEP (*(.fini))
     KEEP (*(.tm_clone_table))
-  } > ROM
+  } > FRAM
 
 
   /* MSP430 INFO FLASH MEMORY SEGMENTS */

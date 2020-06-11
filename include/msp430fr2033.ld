@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR2033 devices. */
-/* Version: 1.209 */
+/* Version: 1.210 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -43,7 +43,7 @@ MEMORY {
   RAM              : ORIGIN = 0x2000, LENGTH = 0x0800 /* END=0x27FF, size 2048 */
   INFOMEM          : ORIGIN = 0x1800, LENGTH = 0x0200 /* END=0x19FF, size 512 as 1 512-byte segments */
   INFOA            : ORIGIN = 0x1800, LENGTH = 0x0200 /* END=0x19FF, size 512 */
-  ROM (rx)         : ORIGIN = 0xC400, LENGTH = 0x3B80 /* END=0xFF7F, size 15232 */
+  FRAM (rx)        : ORIGIN = 0xC400, LENGTH = 0x3B80 /* END=0xFF7F, size 15232 */
   JTAGSIGNATURE    : ORIGIN = 0xFF80, LENGTH = 0x0004
   BSLSIGNATURE     : ORIGIN = 0xFF84, LENGTH = 0x0004
   VECT1            : ORIGIN = 0xFF88, LENGTH = 0x0002
@@ -178,20 +178,20 @@ SECTIONS
     KEEP (*(.resetvec))
   } > RESETVEC
 
-  .rodata : 
+  .rodata :
   {
     . = ALIGN(2);
     *(.plt)
     *(.rodata .rodata.* .gnu.linkonce.r.* .const .const:*)
     *(.rodata1)
     KEEP (*(.gcc_except_table)) *(.gcc_except_table.*)
-  } > ROM
+  } > FRAM
 
   /* Note: This is a separate .rodata section for sections which are
      read only but which older linkers treat as read-write.
      This prevents older linkers from marking the entire .rodata
      section as read-write.  */
-  .rodata2 : 
+  .rodata2 :
   {
     . = ALIGN(2);
     PROVIDE (__preinit_array_start = .);
@@ -231,10 +231,10 @@ SECTIONS
     KEEP (*(EXCLUDE_FILE (*crtend*.o ) .dtors))
     KEEP (*(SORT(.dtors.*)))
     KEEP (*(.dtors))
-  } > ROM
+  } > FRAM
 
   /* This section contains data that is initialised during load
-     but not on application reset.  */  
+     but not on application reset.  */
   .persistent :
   {
     . = ALIGN(2);
@@ -242,8 +242,8 @@ SECTIONS
     *(.persistent)
     . = ALIGN(2);
     PROVIDE (__persistent_end = .);
-  } > ROM
-  
+  } > FRAM
+
   .text :
   {
     . = ALIGN(2);
@@ -261,9 +261,9 @@ SECTIONS
     KEEP (*(.init))
     KEEP (*(.fini))
     KEEP (*(.tm_clone_table))
-  } > ROM
+  } > FRAM
 
-  .data : 
+  .data :
   {
     . = ALIGN(2);
     PROVIDE (__datastart = .);
@@ -288,14 +288,14 @@ SECTIONS
     _edata = .;
     PROVIDE (edata = .);
     PROVIDE (__dataend = .);
-  } > RAM AT>ROM
+  } > RAM AT>FRAM
 
   /* Note that crt0 assumes this is a multiple of two; all the
      start/stop symbols are also assumed word-aligned.  */
   PROVIDE(__romdatastart = LOADADDR(.data));
   PROVIDE (__romdatacopysize = SIZEOF(.data));
 
-  .bss : 
+  .bss :
   {
     . = ALIGN(2);
     PROVIDE (__bssstart = .);
@@ -310,7 +310,7 @@ SECTIONS
 
   /* This section contains data that is not initialised during load
      or application reset.  */
-  .noinit (NOLOAD) : 
+  .noinit (NOLOAD) :
   {
     . = ALIGN(2);
     PROVIDE (__noinit_start = .);
@@ -328,7 +328,7 @@ SECTIONS
     . = ALIGN(2);
     __heap_start__ = .;
     _end = __heap_start__;
-    PROVIDE (end = .); 
+    PROVIDE (end = .);
     KEEP (*(.heap))
     _end = .;
     PROVIDE (end = .);

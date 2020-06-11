@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430F5309 devices. */
-/* Version: 1.209 */
+/* Version: 1.210 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -185,7 +185,7 @@ SECTIONS
     KEEP (*(.resetvec))
   } > RESETVEC
 
-  .rodata : 
+  .rodata :
   {
     . = ALIGN(2);
     *(.plt)
@@ -198,7 +198,7 @@ SECTIONS
      read only but which older linkers treat as read-write.
      This prevents older linkers from marking the entire .rodata
      section as read-write.  */
-  .rodata2 : 
+  .rodata2 :
   {
     . = ALIGN(2);
     PROVIDE (__preinit_array_start = .);
@@ -259,7 +259,7 @@ SECTIONS
     KEEP (*(.tm_clone_table))
   } > ROM
 
-  .data : 
+  .data :
   {
     . = ALIGN(2);
     PROVIDE (__datastart = .);
@@ -291,7 +291,7 @@ SECTIONS
   PROVIDE(__romdatastart = LOADADDR(.data));
   PROVIDE (__romdatacopysize = SIZEOF(.data));
 
-  .bss : 
+  .bss :
   {
     . = ALIGN(2);
     PROVIDE (__bssstart = .);
@@ -306,7 +306,7 @@ SECTIONS
 
   /* This section contains data that is not initialised during load
      or application reset.  */
-  .noinit (NOLOAD) : 
+  .noinit (NOLOAD) :
   {
     . = ALIGN(2);
     PROVIDE (__noinit_start = .);
@@ -324,7 +324,7 @@ SECTIONS
     . = ALIGN(2);
     __heap_start__ = .;
     _end = __heap_start__;
-    PROVIDE (end = .); 
+    PROVIDE (end = .);
     KEEP (*(.heap))
     _end = .;
     PROVIDE (end = .);

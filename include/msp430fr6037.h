@@ -44,7 +44,7 @@
 #ifndef __MSP430FR6037
 #define __MSP430FR6037
 
-#define __MSP430_HEADER_VERSION__ 1209
+#define __MSP430_HEADER_VERSION__ 1210
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR5XX_6XX_FAMILY__
@@ -3612,9 +3612,6 @@ sfr_b(CSCTL6_H);
 #define __MSP430_HAS_PORT9_R__                /* Definition to show that port is available */
 #define __MSP430_BASEADDRESS_PORT9_R__ 0x280
 #define P9_BASE                __MSP430_BASEADDRESS_PORT9_R__
-#define __MSP430_HAS_PORT10_R__                /* Definition to show that port is available */
-#define __MSP430_BASEADDRESS_PORT10_R__ 0x280
-#define P10_BASE                __MSP430_BASEADDRESS_PORT10_R__
 #define __MSP430_HAS_PASEL0__                 /* Define for DriverLib */
 #define __MSP430_HAS_PASEL1__                 /* Define for DriverLib */
 #define __MSP430_HAS_PBSEL0__                 /* Define for DriverLib */
@@ -3644,9 +3641,7 @@ sfr_b(CSCTL6_H);
 #define __MSP430_HAS_P7SEL1__                 /* Define for DriverLib */
 #define __MSP430_HAS_P8SEL1__                 /* Define for DriverLib */
 #define __MSP430_HAS_P9SEL0__                 /* Define for DriverLib */
-#define __MSP430_HAS_P10SEL0__                 /* Define for DriverLib */
 #define __MSP430_HAS_P9SEL1__                 /* Define for DriverLib */
-#define __MSP430_HAS_P10SEL1__                 /* Define for DriverLib */
 
 sfr_w(PAIN);                                  /* Port A Input */
 sfr_b(PAIN_L);
@@ -13072,7 +13067,6 @@ sfr_b(UCB1IV_H);
 ************************************************************/
 
 #define __MSP430_HAS_TLV__                    /* Definition to show that Module is available */
-#define TLV_BASE               __MSP430_BASEADDRESS_TLV__
 
 #define TLV_START              (0x1A08)       /* Start Address of the TLV structure */
 #define TLV_END                (0x1AFF)       /* End Address of the TLV structure */
