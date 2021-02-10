@@ -31,7 +31,7 @@
 /* ============================================================================ */
 
 /* This file supports MSP430FR6877 devices. */
-/* Version: 1.210 */
+/* Version: 1.211 */
 /* Default linker script, for normal executables */
 
 OUTPUT_ARCH(msp430)
@@ -117,7 +117,8 @@ SECTIONS
   {
     KEEP (*(.ipesignature))
     KEEP (*(.jtagpassword))
-  } > IPESIGNATURE  __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
+  } > IPESIGNATURE
+  __interrupt_vector_1   : { KEEP (*(__interrupt_vector_1 )) } > VECT1
   __interrupt_vector_2   : { KEEP (*(__interrupt_vector_2 )) } > VECT2
   __interrupt_vector_3   : { KEEP (*(__interrupt_vector_3 )) } > VECT3
   __interrupt_vector_4   : { KEEP (*(__interrupt_vector_4 )) } > VECT4
@@ -226,10 +227,10 @@ SECTIONS
        directory crtbegin.o is in.  */
     KEEP (*crtbegin*.o(.ctors))
 
-    /* We don't want to include the .ctor section from from the
-       crtend.o file until after the sorted ctors.  The .ctor section
-       from the crtend file contains the end of ctors marker and it
-       must be last */
+    /* We don't want to include the .ctor section from the crtend.o
+       file until after the sorted ctors.  The .ctor section from
+       the crtend file contains the end of ctors marker and it must
+       be last */
     KEEP (*(EXCLUDE_FILE (*crtend*.o ) .ctors))
     KEEP (*(SORT(.ctors.*)))
     KEEP (*(.ctors))

@@ -44,7 +44,7 @@
 #ifndef __MSP430FR2000
 #define __MSP430FR2000
 
-#define __MSP430_HEADER_VERSION__ 1210
+#define __MSP430_HEADER_VERSION__ 1211
 
 #define __MSP430_HAS_MSP430XV2_CPU__  /* CPU type */
 #define __MSP430FR2XX_4XX_FAMILY__
@@ -971,7 +971,7 @@ sfr_b(CSCTL8_H);
  DIO Registers
 *****************************************************************************/
 
-#define __MSP430_HAS_DIO__                    /* Definition to show that module is available */
+#define __MSP430_HAS_DIO__ 2                  /* Definition to show that module is available */
 #define __MSP430_BASEADDRESS_DIO__ 0x0200
 #define DIO_BASE               __MSP430_BASEADDRESS_DIO__
 #define __MSP430_HAS_PORTA_R__                /* Definition to show that port is available */
@@ -983,12 +983,17 @@ sfr_b(CSCTL8_H);
 #define __MSP430_HAS_PORT1_R__                /* Definition to show that port is available */
 #define __MSP430_BASEADDRESS_PORT1_R__ 0x200
 #define P1_BASE                __MSP430_BASEADDRESS_PORT1_R__
+#define __MSP430_HAS_PORT2_R__                /* Definition to show that port is available */
+#define __MSP430_BASEADDRESS_PORT2_R__ 0x200
+#define P2_BASE                __MSP430_BASEADDRESS_PORT2_R__
 #define __MSP430_HAS_PASEL0__                 /* Define for DriverLib */
 #define __MSP430_HAS_PASEL1__                 /* Define for DriverLib */
 #define __MSP430_HAS_PJSEL0__                 /* Define for DriverLib */
 #define __MSP430_HAS_PJSEL1__                 /* Define for DriverLib */
 #define __MSP430_HAS_P1SEL0__                 /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL0__                 /* Define for DriverLib */
 #define __MSP430_HAS_P1SEL1__                 /* Define for DriverLib */
+#define __MSP430_HAS_P2SEL1__                 /* Define for DriverLib */
 
 sfr_w(PAIN);                                  /* Port A Input */
 sfr_b(PAIN_L);
