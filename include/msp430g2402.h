@@ -47,7 +47,7 @@
 #ifndef __MSP430G2402
 #define __MSP430G2402
 
-#define __MSP430_HEADER_VERSION__ 1211
+#define __MSP430_HEADER_VERSION__ 1212
 
 #ifdef __cplusplus
 extern "C" {

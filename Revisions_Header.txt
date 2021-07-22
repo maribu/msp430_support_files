@@ -1,3 +1,19 @@
+Build 1.212 (GCC)
+=================
+07/19/2021
+
+New device support:
+------------------
+- None
+
+New features / changes:
+-----------------------
+- None
+
+Bug fixes:
+----------
+- Fix missing lowtext section for GCC linker files
+
 Build 1.211 (GCC)
 =================
 11/16/2020
