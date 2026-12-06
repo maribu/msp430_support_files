@@ -1,0 +1,227 @@
+[
+  {
+    "version": "1.109",
+    "date": "2013-12-10",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/1_00_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/1_00_00_00/exports/GCC_RH_20131206.zip",
+    "md5": "95fc1bf517e49ac25b40b9a47862e56f",
+    "strip_prefix": ""
+  },
+  {
+    "version": "1.131",
+    "date": "2014-05-08",
+    "date_source": "newest file in zip (TI release page states 2013-12-10)",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/1_01_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/1_01_00_00/exports/GCC_RH_20140508.zip",
+    "md5": "d6501e9ccddb0daac50112f7c5bdc7c8",
+    "strip_prefix": ""
+  },
+  {
+    "version": "1.146",
+    "date": "2014-08-19",
+    "date_source": "newest file in zip (TI release page states 2014-08-04)",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/2_00_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/2_00_00_00/exports/msp430-gcc-support-files.zip",
+    "md5": "109ce29224ed12ac8230dfb9adb28212",
+    "strip_prefix": ""
+  },
+  {
+    "version": "1.153",
+    "date": "2014-09-03",
+    "date_source": "newest file in zip (TI release page states 2014-08-04)",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/2_01_01_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/2_01_01_00/exports/msp430-support-files.zip",
+    "md5": "dffac28bf64f06e61e1dd74c2a7e630c",
+    "strip_prefix": ""
+  },
+  {
+    "version": "1.155",
+    "date": "2014-11-25",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_02_02_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_02_02_00/exports/msp430-gcc-support-files.zip",
+    "md5": "f853e2d14051cc9ffa4b0500a2407e9b",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.159",
+    "date": "2015-02-11",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_02_03_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_02_03_00/exports/msp430-gcc-support-files.zip",
+    "md5": "e38c4abba82eab4445e47b1f769c4c64",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.167",
+    "date": "2015-05-12",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_03_04_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_03_04_00/exports/msp430-gcc-support-files.zip",
+    "md5": "bc1b348039ec79e25cdb6c3810da5cc4",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.173",
+    "date": "2015-07-31",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_04_05_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/3_04_05_00/exports/msp430-gcc-support-files.zip",
+    "md5": "275abf6fa4ad0903867d804273f5431a",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.180",
+    "date": "2016-01-14",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_00_00_900/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_00_00_900/exports/msp430-gcc-support-files-beta.zip",
+    "md5": "40502469e410f3f861ec193dd9ebe851",
+    "strip_prefix": ""
+  },
+  {
+    "version": "1.188",
+    "date": "2016-04-01",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_00_01_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_00_01_00/exports/msp430-gcc-support-files.zip",
+    "md5": "0bb3ad5891eea1cb88f14323f8f39986",
+    "strip_prefix": "GCC_RH/"
+  },
+  {
+    "version": "1.191",
+    "date": "2016-07-15",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_01_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_01_00_00/exports/msp430-gcc-support-files-1.191.zip",
+    "md5": "22c1225e5c36cf59389d4513f3d39af4",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.194",
+    "date": "2017-01-31",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_02_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/4_02_00_00/exports/msp430-gcc-support-files-1.194.zip",
+    "md5": "4f2c545bc2670a229447eb87d775c254",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.198",
+    "date": "2017-01-31",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_00_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_00_00_00/exports/msp430-gcc-support-files-1.198.zip",
+    "md5": "89c2c778da4ad34bbe2ae472cc3a3d99",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.200",
+    "date": "2017-06-10",
+    "date_source": "release page of Code Composer Studio 7.2.0",
+    "release_page": "https://www.ti.com/tool/download/CCSTUDIO/7.2.0.00013",
+    "manual": true,
+    "source": "https://software-dl.ti.com/ccs/esd/CCSv7/CCS_7_2_0/exports/CCS7.2.0.00013_linux-x64.tar.gz",
+    "md5": "7c89745cd4f7067f9ba7b8851b4db0cf"
+  },
+  {
+    "version": "1.201",
+    "date": "2017-09-18",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_01_00_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_01_00_00/exports/msp430-gcc-support-files-1.201.zip",
+    "md5": "4692cf89b462fded692709d4c0d7517c",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.203",
+    "date": "2017-12-08",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_01_01_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_01_01_00/exports/msp430-gcc-support-files-1.203.zip",
+    "md5": "eb6a229cab37fc9cf985e68ec150acdd",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.204",
+    "date": "2018-03-08",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_01_02_00/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/5_01_02_00/exports/msp430-gcc-support-files-1.204.zip",
+    "md5": "0bc0ea88bc90f7b0e63774eec1e6ee6a",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.205",
+    "date": "2018-08-30",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_0_1_0/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_0_1_0/exports/msp430-gcc-support-files-1.205.zip",
+    "md5": "c8edf0c62c4f0e5aa7daf89cae930066",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.206",
+    "date": "2018-12-11",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_1_0_0/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_1_0_0/exports/msp430-gcc-support-files-1.206.zip",
+    "md5": "a8f9c725442ada02756978babfe77d39",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.207",
+    "date": "2019-05-03",
+    "date_source": "release page",
+    "release_page": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_1_1_0/index_FDS.html",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/6_1_1_0/exports/msp430-gcc-support-files-1.207.zip",
+    "md5": "27b6a533378a901be96efb896714b0ec",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.208",
+    "date": "2019-12-12",
+    "date_source": "release page",
+    "release_page": "https://www.ti.com/tool/download/MSP430-GCC-OPENSOURCE/8.3.1.0",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/8_3_1_0/export/msp430-gcc-support-files-1.208.zip",
+    "md5": "868f6c7523d3467ef2bd034aba07ad95",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.209",
+    "date": "2020-03-12",
+    "date_source": "release page",
+    "release_page": "https://www.ti.com/tool/download/MSP430-GCC-OPENSOURCE/8.3.2.2",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/8_3_2_2/export/msp430-gcc-support-files-1.209.zip",
+    "md5": "6b10e874e7b6d9fe192f0c012ff7fc40",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.210",
+    "date": "2020-06-11",
+    "date_source": "release page",
+    "release_page": "https://www.ti.com/tool/download/MSP430-GCC-OPENSOURCE/9.2.0.0",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/9_2_0_0/export/msp430-gcc-support-files-1.210.zip",
+    "md5": "4e1d29ed7e69aee7e8279fae7d62d648",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.211",
+    "date": "2021-02-10",
+    "date_source": "newest file in zip (TI release page states 2020-12-02)",
+    "release_page": "https://www.ti.com/tool/download/MSP430-GCC-OPENSOURCE/9.3.0.1",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/9_3_0_1/export/msp430-gcc-support-files-1.211.zip",
+    "md5": "55172b9b44ef4312726ec6dad9516093",
+    "strip_prefix": "msp430-gcc-support-files/"
+  },
+  {
+    "version": "1.212",
+    "date": "2021-07-22",
+    "date_source": "release page",
+    "release_page": "https://www.ti.com/tool/download/MSP430-GCC-OPENSOURCE/9.3.1.2",
+    "zip": "https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/9_3_1_2/export/msp430-gcc-support-files-1.212.zip",
+    "md5": "1f316453879c0cdea3a83e152eac69c1",
+    "strip_prefix": "msp430-gcc-support-files/"
+  }
+]
