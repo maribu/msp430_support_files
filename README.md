@@ -21,20 +21,23 @@ pages. It is not affiliated with or endorsed by Texas Instruments.
 ### `mirror`
 
 Each commit on `mirror` contains exactly the content of one support files
-zip archive published by TI, byte for byte, with one exception: The top level
-folder differs in the ZIP (e.g. `msp430-gcc-support-files/` or `GCC_RH/`) is
-stripped.
+zip archive published by TI, byte for byte, with one exception: the top level
+folder of the zip archive (e.g. `msp430-gcc-support-files/` or `GCC_RH/`),
+which differs between releases, is stripped. Version 1.200 is the exception:
+it was not published as zip archive and contains the files installed by the
+Code Composer Studio 7.2.0 installer instead (see
+[Importing version 1.200](#importing-version-1200)).
 
 Each commit is tagged `v<version>` with the version of the support files. The
 commit date is the release date (see [releases.json](#releasesjson)). The commit
-message links to the TI release page and the zip archive it was created from,
-along with the archive's MD5 checksum, and contains TI's release notes for that
-version from [`upstream/CHANGELOG.md`](upstream/CHANGELOG.md).
+message links to the TI release page and to the download it was created from
+(the zip archive, or for version 1.200 the installer), along with the
+download's MD5 checksum, and contains TI's release notes for that version from
+[`upstream/CHANGELOG.md`](upstream/CHANGELOG.md).
 
 This branch should not be touched by hand; instead, commits are generated from
 the script in `tools/update-mirror.py` in the `main` branch. The only exception
-is version 1.200, which TI did not publish as zip archive (see
-[Importing version 1.200](#importing-version-1200)).
+is version 1.200, which has to be imported by hand.
 
 ### `main`
 
